@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Compose Base</string>
+
+    <string name="common_back">Quay lại</string>
+    <string name="common_retry">Thử lại</string>
+
+    <string name="error_network">Không có kết nối. Kiểm tra mạng rồi thử lại.</string>
+    <string name="error_server">Máy chủ trả về lỗi (%1$d).</string>
+    <string name="error_unknown">Đã có lỗi xảy ra.</string>
+
+    <string name="posts_title">Bài viết</string>
+    <string name="posts_empty">Chưa có bài viết nào.</string>
+
+    <string name="post_detail_title">Bài viết</string>
+    <string name="post_detail_not_found">Bài viết này không còn nữa.</string>
+
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_theme">Giao diện</string>
+    <string name="settings_theme_system">Theo hệ thống</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+</resources>

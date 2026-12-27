@@ -1,0 +1,34 @@
+package pion.tech.composebase.feature.settings
+
+import pion.tech.composebase.core.mvi.MviViewModel
+import pion.tech.composebase.domain.model.ThemeMode
+import pion.tech.composebase.domain.model.toAppError
+import pion.tech.composebase.domain.usecase.ObserveThemeModeUseCase
+import pion.tech.composebase.domain.usecase.SetThemeModeUseCase
+
+class SettingsViewModel(
+    observeThemeMode: ObserveThemeModeUseCase,
+    private val setThemeMode: SetThemeModeUseCase,
+) : MviViewModel<SettingsState, SettingsIntent, SettingsEffect>(SettingsState()) {
+
+    init {
+        launchSafely(onError = ::showError) {
+            observeThemeMode().collect { setState { copy(themeMode = it) } }
+        }
+    }
+
+    override fun onIntent(intent: SettingsIntent) {
+        when (intent) {
+            is SettingsIntent.ThemeModeClicked -> saveThemeMode(intent.mode)
+            SettingsIntent.BackClicked -> sendEffect(SettingsEffect.NavigateBack)
+        }
+    }
+
+    // The state is not touched here: the observed flow emits the saved value.
+    private fun saveThemeMode(mode: ThemeMode) {
+        launchSafely(onError = ::showError) { setThemeMode(mode) }
+    }
+
+    private fun showError(throwable: Throwable) =
+        sendEffect(SettingsEffect.ShowError(throwable.toAppError()))
+}
