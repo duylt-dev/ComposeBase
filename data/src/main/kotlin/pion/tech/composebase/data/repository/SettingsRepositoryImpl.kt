@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -13,7 +14,7 @@ import kotlinx.coroutines.flow.map
 import pion.tech.composebase.domain.model.ThemeMode
 import pion.tech.composebase.domain.repository.SettingsRepository
 
-internal class SettingsRepositoryImpl(
+internal class SettingsRepositoryImpl @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) : SettingsRepository {
 

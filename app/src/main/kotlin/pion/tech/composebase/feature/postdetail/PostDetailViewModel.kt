@@ -1,10 +1,15 @@
 package pion.tech.composebase.feature.postdetail
 
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.lifecycle.HiltViewModel
 import pion.tech.composebase.core.mvi.MviViewModel
 import pion.tech.composebase.domain.usecase.ObservePostUseCase
 
-class PostDetailViewModel(
-    postId: Int,
+@HiltViewModel(assistedFactory = PostDetailViewModel.Factory::class)
+class PostDetailViewModel @AssistedInject constructor(
+    @Assisted postId: Int,
     observePost: ObservePostUseCase,
 ) : MviViewModel<PostDetailState, PostDetailIntent, PostDetailEffect>(PostDetailState()) {
 
@@ -18,5 +23,10 @@ class PostDetailViewModel(
         when (intent) {
             PostDetailIntent.BackClicked -> sendEffect(PostDetailEffect.NavigateBack)
         }
+    }
+
+    @AssistedFactory
+    interface Factory {
+        fun create(postId: Int): PostDetailViewModel
     }
 }

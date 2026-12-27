@@ -7,9 +7,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
-import org.koin.compose.viewmodel.koinViewModel
 import pion.tech.composebase.core.mvi.CollectEffects
 import pion.tech.composebase.core.util.toMessage
 
@@ -18,7 +18,7 @@ fun PostsRoute(
     onNavigateToDetail: (Int) -> Unit,
     onNavigateToSettings: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: PostsViewModel = koinViewModel(),
+    viewModel: PostsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }

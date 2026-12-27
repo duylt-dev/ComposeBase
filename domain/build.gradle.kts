@@ -18,4 +18,6 @@ kotlin {
 dependencies {
     // Flow is part of the repository interfaces.
     api(libs.kotlinx.coroutines.core)
+    // Annotations only: use cases are injectable without this module knowing about Hilt.
+    implementation(libs.javax.inject)
 }

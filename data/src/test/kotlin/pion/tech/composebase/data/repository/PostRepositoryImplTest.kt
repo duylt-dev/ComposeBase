@@ -1,5 +1,6 @@
 package pion.tech.composebase.data.repository
 
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -12,6 +13,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
+import pion.tech.composebase.data.cache.CacheConfig
+import pion.tech.composebase.data.cache.CacheRefresher
 import pion.tech.composebase.data.local.dao.PostDao
 import pion.tech.composebase.data.local.entity.PostEntity
 import pion.tech.composebase.data.remote.NetworkConfig
@@ -19,6 +22,9 @@ import pion.tech.composebase.data.remote.api.PostApiService
 import pion.tech.composebase.data.remote.createJson
 import pion.tech.composebase.data.remote.createOkHttpClient
 import pion.tech.composebase.data.remote.createRetrofit
+import pion.tech.composebase.data.testing.DirectTransactionRunner
+import pion.tech.composebase.data.testing.InMemoryCacheMetadataDao
+import pion.tech.composebase.data.testing.MutableClock
 import pion.tech.composebase.domain.model.AppError
 import pion.tech.composebase.domain.model.AppException
 import pion.tech.composebase.domain.model.Post
@@ -35,7 +41,13 @@ class PostRepositoryImplTest {
         server.start()
         val config = NetworkConfig(server.url("/").toString(), isLoggingEnabled = false)
         val retrofit = createRetrofit(config, createOkHttpClient(config), createJson())
-        repository = PostRepositoryImpl(retrofit.create(PostApiService::class.java), dao)
+        val cache = CacheRefresher(
+            metadataDao = InMemoryCacheMetadataDao(),
+            transaction = DirectTransactionRunner,
+            config = CacheConfig(isEnabled = true, defaultMaxAge = 30.minutes),
+            clock = MutableClock(),
+        )
+        repository = PostRepositoryImpl(retrofit.create(PostApiService::class.java), dao, cache)
     }
 
     @After
@@ -47,7 +59,7 @@ class PostRepositoryImplTest {
             MockResponse(body = """[{"userId":7,"id":1,"title":"Hello","body":"World"}]"""),
         )
 
-        repository.refreshPosts()
+        repository.refreshPosts(force = false)
 
         assertEquals("/posts", server.takeRequest().url.encodedPath)
         assertEquals(listOf(Post(1, "Hello", "World")), repository.observePosts().first())
@@ -76,9 +88,21 @@ class PostRepositoryImplTest {
         assertEquals(AppError.Unknown, refreshError())
     }
 
+    @Test
+    fun `a fresh cache is not fetched again unless forced`() = runTest {
+        repeat(2) { server.enqueue(MockResponse(body = "[]")) }
+
+        repository.refreshPosts(force = false)
+        repository.refreshPosts(force = false)
+        assertEquals(1, server.requestCount)
+
+        repository.refreshPosts(force = true)
+        assertEquals(2, server.requestCount)
+    }
+
     private suspend fun refreshError(): AppError? {
         try {
-            repository.refreshPosts()
+            repository.refreshPosts(force = false)
         } catch (exception: AppException) {
             return exception.error
         }

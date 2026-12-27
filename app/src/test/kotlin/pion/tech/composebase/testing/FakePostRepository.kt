@@ -11,14 +11,17 @@ class FakePostRepository(cached: List<Post> = emptyList()) : PostRepository {
     val cache = MutableStateFlow(cached)
     var refreshCount = 0
         private set
+    var lastForce: Boolean? = null
+        private set
 
     /** What the next refresh returns. Leave it incomplete to keep the refresh in flight. */
     var response = CompletableDeferred(cached)
 
     override fun observePosts(): Flow<List<Post>> = cache
     override fun observePost(id: Int): Flow<Post?> = cache.map { posts -> posts.find { it.id == id } }
-    override suspend fun refreshPosts() {
+    override suspend fun refreshPosts(force: Boolean) {
         refreshCount++
+        lastForce = force
         cache.value = response.await()
     }
 

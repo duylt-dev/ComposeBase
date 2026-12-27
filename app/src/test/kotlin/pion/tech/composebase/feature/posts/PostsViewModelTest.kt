@@ -100,6 +100,17 @@ class PostsViewModelTest {
     }
 
     @Test
+    fun `opening the screen respects the cache, pulling to refresh does not`() = runTest {
+        val repository = FakePostRepository(listOf(post))
+        val viewModel = viewModel(repository)
+        assertEquals(false, repository.lastForce)
+
+        viewModel.onIntent(PostsIntent.RefreshRequested)
+
+        assertEquals(true, repository.lastForce)
+    }
+
+    @Test
     fun `clicks navigate`() = runTest {
         val viewModel = viewModel(FakePostRepository(listOf(post)))
 

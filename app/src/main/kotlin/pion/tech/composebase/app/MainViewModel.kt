@@ -1,10 +1,13 @@
 package pion.tech.composebase.app
 
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import pion.tech.composebase.core.mvi.MviViewModel
 import pion.tech.composebase.domain.model.ThemeMode
 import pion.tech.composebase.domain.usecase.ObserveThemeModeUseCase
 
-class MainViewModel(
+@HiltViewModel
+class MainViewModel @Inject constructor(
     observeThemeMode: ObserveThemeModeUseCase,
 ) : MviViewModel<MainState, MainIntent, MainEffect>(MainState()) {
 

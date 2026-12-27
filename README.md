@@ -50,13 +50,13 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
 |---|---|
 | UI | Jetpack Compose, Material 3 |
 | Điều hướng | Navigation Compose, route kiểu `@Serializable` |
-| DI | Koin |
+| DI | Hilt (KSP) |
 | API | Retrofit, OkHttp, kotlinx.serialization |
 | Database | Room |
 | Cài đặt | DataStore Preferences |
 | Bất đồng bộ | Coroutines, Flow |
 | Log | Timber (chỉ ghi ở bản debug) |
-| Test | JUnit 4, Turbine, MockWebServer, koin-test |
+| Test | JUnit 4, Turbine, MockWebServer |
 
 Mọi version nằm trong `gradle/libs.versions.toml`.
 
@@ -72,12 +72,12 @@ Mọi version nằm trong `gradle/libs.versions.toml`.
 
 ```
 app/src/main/kotlin/pion/tech/composebase/
-├── app/            Application, MainActivity
+├── app/            GlobalApp (Application, hạn cache), MainActivity
 ├── core/
 │   ├── mvi/            MviViewModel, CollectEffects
 │   ├── designsystem/   theme (màu, chữ, khoảng cách) và component dùng chung
 │   └── util/           đổi AppError thành thông báo cho người dùng
-├── di/             AppModule: toàn bộ dependency của app
+├── di/             AppModule: cấu hình app cung cấp cho :data
 ├── navigation/     AppDestinations, AppNavHost
 └── feature/
     ├── posts/          danh sách: gọi API, cache, kéo để làm mới, xử lý lỗi
@@ -86,6 +86,7 @@ app/src/main/kotlin/pion/tech/composebase/
 
 data/src/main/kotlin/pion/tech/composebase/data/
 ├── remote/         NetworkFactory, apiCall, api/ (Retrofit), dto/
+├── cache/          CacheRefresher (đường duy nhất ghi dữ liệu API vào Room), CacheConfig
 ├── local/          AppDatabase, dao/, entity/
 ├── mapper/         DTO → Entity → model của domain
 ├── repository/     cài đặt repository
@@ -130,20 +131,27 @@ internal interface PostApiService {
 }
 ```
 
-**2. Đăng ký service** trong `DataModule.kt`:
+**2. Đăng ký service** trong `NetworkModule` (`DataModule.kt`):
 
 ```kotlin
-single<PostApiService> { get<Retrofit>().create(PostApiService::class.java) }
+@Provides
+@Singleton
+fun providePostApiService(retrofit: Retrofit): PostApiService =
+    retrofit.create(PostApiService::class.java)
 ```
 
-**3. Gọi trong repository**, luôn bọc bằng `apiCall`:
+**3. Gọi trong repository** qua `CacheRefresher`:
 
 ```kotlin
-override suspend fun refreshPosts() {
-    val posts = apiCall { api.getPosts() }
-    dao.replaceAll(posts.map { it.toEntity() })
-}
+override suspend fun refreshPosts(force: Boolean) = cache.refresh(
+    key = CACHE_KEY,
+    force = force,
+    fetch = { api.getPosts() },
+    save = { posts -> dao.replaceAll(posts.map { it.toEntity() }) },
+)
 ```
+
+`CacheRefresher` tự bọc lời gọi bằng `apiCall`. Lời gọi không cần cache (gửi form, đăng nhập) thì dùng thẳng `apiCall { ... }`.
 
 `apiCall` đổi mọi lỗi thành `AppException` chứa một `AppError`:
 
@@ -157,14 +165,36 @@ Trong ViewModel, lấy lỗi bằng `throwable.toAppError()`; ở UI, hiển th�
 
 Header chung hoặc token thì thêm interceptor trong `NetworkFactory.kt`. Log request chỉ bật ở bản debug.
 
-Với dữ liệu có cache, UI luôn đọc từ Room, còn API chỉ ghi vào Room. Nhờ vậy app vẫn hiển thị dữ liệu cũ khi mất mạng.
+## Dữ liệu và cache
+
+Mỗi loại dữ liệu chỉ có một nguồn duy nhất (SSOT): dữ liệu từ API nằm trong Room, cài đặt nằm trong DataStore.
+
+```
+API ──> CacheRefresher ──> Room ── Flow ──> Repository ──> UseCase ──> ViewModel ──> UI
+```
+
+- UI luôn đọc từ Room. Repository không trả thẳng kết quả API ra ngoài.
+- Sau khi ghi, ViewModel không tự sửa state: Flow sẽ phát giá trị mới.
+- Mất mạng hoặc API lỗi thì dữ liệu cũ vẫn được giữ và hiển thị.
+
+Khi nào API được gọi:
+
+| Tình huống | Release | Debug |
+|---|---|---|
+| Mở màn hình, dữ liệu còn hạn | Không gọi | Gọi |
+| Mở màn hình, dữ liệu hết hạn hoặc chưa có | Gọi | Gọi |
+| Kéo để làm mới, bấm thử lại (`force = true`) | Gọi | Gọi |
+
+Hạn mặc định là 30 phút, sửa tại `CACHE_MAX_AGE` trong `GlobalApp.kt`. Repository cần hạn riêng thì truyền `maxAge` vào `cache.refresh(...)`. Để thử cache ở bản debug, tạm đặt `isEnabled = true` trong `AppModule.kt`.
+
+`key` phải khác nhau cho từng tập dữ liệu và chứa cả tham số của request, ví dụ `"posts/user/7"`. Trùng key thì tập dữ liệu thứ hai bị coi là còn hạn dù chưa từng được tải.
 
 ## Thêm một màn hình
 
 1. `:domain`: thêm model, interface repository và use case.
-2. `:data`: thêm API, DTO, entity, mapper và repository; đăng ký trong `DataModule.kt`.
+2. `:data`: thêm API, DTO, entity, mapper và repository; đăng ký API và DAO bằng `@Provides`, repository bằng `@Binds` trong `DataModule.kt`.
 3. `:app`: tạo package trong `feature/` với bốn file ở trên. `feature/posts` là mẫu để làm theo.
-4. Đăng ký use case và ViewModel trong `di/AppModule.kt`.
+4. Use case dùng `@Inject constructor`, ViewModel dùng `@HiltViewModel` và `@Inject constructor`; không cần đăng ký thêm. ViewModel nhận tham số điều hướng thì dùng `@AssistedInject`, theo mẫu `PostDetailViewModel`.
 5. Thêm destination trong `AppDestinations.kt` và `composable<...>` trong `AppNavHost.kt`.
 6. Thêm chuỗi vào cả `values` và `values-vi`.
 7. Viết test cho ViewModel, theo mẫu `PostsViewModelTest`.
@@ -176,8 +206,9 @@ Khi thay đổi một entity của Room: tăng `version` trong `AppDatabase`, vi
 | Vị trí | Kiểm tra |
 |---|---|
 | `app/src/test/.../feature` | ViewModel, dùng repository giả trong `testing/` |
-| `app/src/test/.../di` | Mọi dependency trong Koin đều được khai báo |
-| `data/src/test` | Repository, với Retrofit thật gọi tới MockWebServer |
+| `data/src/test` | Repository, với Retrofit thật gọi tới MockWebServer; hạn cache |
+
+Hilt kiểm tra dependency lúc build: thiếu khai báo thì không biên dịch được.
 
 Test ViewModel cần `MainDispatcherRule`, vì `Dispatchers.Main` không có trên JVM.
 

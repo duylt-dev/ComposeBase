@@ -6,10 +6,20 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
+import dagger.Binds
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import java.time.Clock
+import javax.inject.Singleton
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
-import org.koin.dsl.module
 import pion.tech.composebase.data.local.AppDatabase
+import pion.tech.composebase.data.local.RoomTransactionRunner
+import pion.tech.composebase.data.local.TransactionRunner
+import pion.tech.composebase.data.local.dao.CacheMetadataDao
 import pion.tech.composebase.data.local.dao.PostDao
 import pion.tech.composebase.data.remote.NetworkConfig
 import pion.tech.composebase.data.remote.api.PostApiService
@@ -22,30 +32,65 @@ import pion.tech.composebase.domain.repository.PostRepository
 import pion.tech.composebase.domain.repository.SettingsRepository
 import retrofit2.Retrofit
 
-private val networkModule = module {
-    single<Json> { createJson() }
-    single<OkHttpClient> { createOkHttpClient(get<NetworkConfig>()) }
-    single<Retrofit> { createRetrofit(get(), get(), get()) }
-    single<PostApiService> { get<Retrofit>().create(PostApiService::class.java) }
+// :app must also provide NetworkConfig and CacheConfig.
+
+@Module
+@InstallIn(SingletonComponent::class)
+internal object NetworkModule {
+    @Provides
+    @Singleton
+    fun provideJson(): Json = createJson()
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(config: NetworkConfig): OkHttpClient = createOkHttpClient(config)
+
+    @Provides
+    @Singleton
+    fun provideRetrofit(config: NetworkConfig, client: OkHttpClient, json: Json): Retrofit =
+        createRetrofit(config, client, json)
+
+    @Provides
+    @Singleton
+    fun providePostApiService(retrofit: Retrofit): PostApiService =
+        retrofit.create(PostApiService::class.java)
 }
 
-private val localModule = module {
-    single<AppDatabase> {
-        Room.databaseBuilder(get<Context>(), AppDatabase::class.java, AppDatabase.NAME).build()
-    }
-    single<PostDao> { get<AppDatabase>().postDao() }
-    single<DataStore<Preferences>> {
-        val context = get<Context>()
+@Module
+@InstallIn(SingletonComponent::class)
+internal object LocalModule {
+    @Provides
+    @Singleton
+    fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
+        Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME).build()
+
+    @Provides
+    fun providePostDao(database: AppDatabase): PostDao = database.postDao()
+
+    @Provides
+    fun provideCacheMetadataDao(database: AppDatabase): CacheMetadataDao = database.cacheMetadataDao()
+
+    // Must stay a singleton: DataStore throws when one file has two instances.
+    @Provides
+    @Singleton
+    fun provideDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
         PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("settings") }
-    }
+
+    @Provides
+    fun provideClock(): Clock = Clock.systemUTC()
 }
 
-private val repositoryModule = module {
-    single<PostRepository> { PostRepositoryImpl(get(), get()) }
-    single<SettingsRepository> { SettingsRepositoryImpl(get()) }
-}
+@Module
+@InstallIn(SingletonComponent::class)
+internal interface BindingModule {
+    @Binds
+    fun bindTransactionRunner(impl: RoomTransactionRunner): TransactionRunner
 
-/** Everything :data offers. :app must also provide a [NetworkConfig]. */
-val dataModule = module {
-    includes(networkModule, localModule, repositoryModule)
+    @Binds
+    @Singleton
+    fun bindPostRepository(impl: PostRepositoryImpl): PostRepository
+
+    @Binds
+    @Singleton
+    fun bindSettingsRepository(impl: SettingsRepositoryImpl): SettingsRepository
 }

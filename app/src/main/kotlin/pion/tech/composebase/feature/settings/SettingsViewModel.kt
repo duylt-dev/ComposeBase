@@ -1,12 +1,15 @@
 package pion.tech.composebase.feature.settings
 
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import pion.tech.composebase.core.mvi.MviViewModel
 import pion.tech.composebase.domain.model.ThemeMode
 import pion.tech.composebase.domain.model.toAppError
 import pion.tech.composebase.domain.usecase.ObserveThemeModeUseCase
 import pion.tech.composebase.domain.usecase.SetThemeModeUseCase
 
-class SettingsViewModel(
+@HiltViewModel
+class SettingsViewModel @Inject constructor(
     observeThemeMode: ObserveThemeModeUseCase,
     private val setThemeMode: SetThemeModeUseCase,
 ) : MviViewModel<SettingsState, SettingsIntent, SettingsEffect>(SettingsState()) {
