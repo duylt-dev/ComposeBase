@@ -13,7 +13,7 @@ if ! git diff --quiet; then
 fi
 
 # A new file left out of the commit would pass here and break the build for everyone else.
-untracked=$(git ls-files --others --exclude-standard -- app data domain lint-rules config gradle)
+untracked=$(git ls-files --others --exclude-standard -- app data domain mock lint-rules config gradle)
 if [ -n "$untracked" ]; then
     echo "pre-commit: new files are not staged:" >&2
     echo "$untracked" >&2

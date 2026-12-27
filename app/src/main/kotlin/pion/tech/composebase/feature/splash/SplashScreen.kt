@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -25,6 +24,7 @@ import pion.tech.composebase.core.designsystem.theme.Spacing
 /** Uses the colour and logo of the system splash screen, so the change between them is not visible. */
 @Composable
 internal fun SplashScreen(modifier: Modifier = Modifier) {
+    val contentColor = colorResource(R.color.splash_content)
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -40,9 +40,9 @@ internal fun SplashScreen(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineMedium,
-            color = Color.White,
+            color = contentColor,
         )
-        LinearProgressIndicator(color = Color.White, trackColor = Color.White.copy(alpha = 0.3f))
+        LinearProgressIndicator(color = contentColor, trackColor = contentColor.copy(alpha = 0.3f))
     }
 }
 

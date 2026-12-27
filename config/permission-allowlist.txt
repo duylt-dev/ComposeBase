@@ -1,0 +1,2 @@
+# Permissions the app may ask for, one per line. A new one changes the store listing: a developer decides.
+android.permission.INTERNET

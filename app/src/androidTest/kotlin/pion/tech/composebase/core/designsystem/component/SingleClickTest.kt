@@ -23,6 +23,21 @@ class SingleClickTest {
     }
 
     @Test
+    fun appOutlinedButton_runsOnce() = assertSpamRunsOnce {
+        AppOutlinedButton(onClick = { clicks++ }) { Text(LABEL) }
+    }
+
+    @Test
+    fun appTextButton_runsOnce() = assertSpamRunsOnce {
+        AppTextButton(text = LABEL, onClick = { clicks++ })
+    }
+
+    @Test
+    fun repeatableButton_runsEveryTap() = assertSpamRuns(times = TAPS) {
+        AppButton(onClick = { clicks++ }, isRepeatable = true) { Text(LABEL) }
+    }
+
+    @Test
     fun appIconButton_runsOnce() = assertSpamRunsOnce {
         AppIconButton(onClick = { clicks++ }) { Text(LABEL) }
     }
@@ -37,14 +52,17 @@ class SingleClickTest {
         Text(LABEL, Modifier.singleClickable { clicks++ })
     }
 
-    private fun assertSpamRunsOnce(content: @Composable () -> Unit) {
+    private fun assertSpamRunsOnce(content: @Composable () -> Unit) = assertSpamRuns(times = 1, content)
+
+    private fun assertSpamRuns(times: Int, content: @Composable () -> Unit) {
         compose.setContent(content)
         /** One batch, so all taps land well inside the guard's interval. */
-        compose.onNodeWithText(LABEL).performTouchInput { repeat(5) { click() } }
-        compose.runOnIdle { assertEquals(1, clicks) }
+        compose.onNodeWithText(LABEL).performTouchInput { repeat(TAPS) { click() } }
+        compose.runOnIdle { assertEquals(times, clicks) }
     }
 
     private companion object {
         const val LABEL = "Tap"
+        const val TAPS = 5
     }
 }

@@ -18,6 +18,8 @@ class PionRuleSetProvider : RuleSetProvider {
             ::MviViewModelShape,
             ::MviScreenPurity,
             ::LazyItemsNeedKey,
+            ::NoHardcodedUi,
+            ::DesignSystemComponents,
         ),
     )
 }

@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -17,7 +20,7 @@ import pion.tech.composebase.core.util.ClickGuard
 /**
  * Wraps [onClick] so that rapid taps run it once. For components without an App* version.
  *
- * Each component guards only itself. Buttons meant to be tapped fast (+/-, keypad) use Material directly.
+ * Each component guards only itself. Buttons meant to be tapped fast (+/-, keypad) pass `isRepeatable = true`.
  */
 @Composable
 fun rememberSingleClick(onClick: () -> Unit): () -> Unit {
@@ -45,9 +48,26 @@ fun AppButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    isRepeatable: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
     Button(
+        onClick = if (isRepeatable) onClick else rememberSingleClick(onClick),
+        modifier = modifier,
+        enabled = enabled,
+        content = content,
+    )
+}
+
+/** The second choice next to an [AppButton]. */
+@Composable
+fun AppOutlinedButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable RowScope.() -> Unit,
+) {
+    OutlinedButton(
         onClick = rememberSingleClick(onClick),
         modifier = modifier,
         enabled = enabled,
@@ -55,15 +75,27 @@ fun AppButton(
     )
 }
 
+/** A link or a dialog button. */
+@Composable
+fun AppTextButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    TextButton(onClick = rememberSingleClick(onClick), modifier = modifier, enabled = enabled) { Text(text) }
+}
+
 @Composable
 fun AppIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    isRepeatable: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     IconButton(
-        onClick = rememberSingleClick(onClick),
+        onClick = if (isRepeatable) onClick else rememberSingleClick(onClick),
         modifier = modifier,
         enabled = enabled,
         content = content,

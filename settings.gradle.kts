@@ -25,4 +25,5 @@ rootProject.name = "ComposeBase"
 include(":app")
 include(":domain")
 include(":data")
+include(":mock")
 include(":lint-rules")

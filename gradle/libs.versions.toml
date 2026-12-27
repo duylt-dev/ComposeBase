@@ -21,6 +21,8 @@ navigation = "2.10.2"
 room = "2.8.5"
 
 # Kotlin / third party
+# 3.7 needs Compose 1.13 and compileSdk 37.1. Raise it together with composeBom.
+coil = "3.6.3"
 coroutines = "1.11.0"
 hilt = "2.61"
 hiltCompose = "1.4.0"
@@ -58,6 +60,9 @@ androidx-navigation-compose = { module = "androidx.navigation:navigation-compose
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }

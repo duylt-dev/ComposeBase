@@ -12,7 +12,7 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
-val sourceModules = listOf("app", "data", "domain", "lint-rules")
+val sourceModules = listOf("app", "data", "domain", "mock", "lint-rules")
 
 /** One run over every module. The rules need no compiled classes, so it takes seconds. */
 detekt {
@@ -62,6 +62,7 @@ tasks.register("gate") {
     dependsOn(
         "detekt",
         checkImages,
+        ":lint-rules:checkGuardrails",
         ":app:lintDebug",
         ":app:assembleDebug",
         ":app:testDebugUnitTest",

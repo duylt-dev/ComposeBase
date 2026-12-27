@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts still being tried out, in one language. Each needs translatable="false".
+     bundleRelease fails while any is left: move it to strings.xml and translate it first. -->
+<resources>
+</resources>

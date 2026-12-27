@@ -1,0 +1,2 @@
+# Files that may switch a check off (@Suppress, @SuppressLint, tools:ignore), one path from the project root per line.
+# Say why above each one. Only a developer adds a line here.

@@ -9,6 +9,7 @@ Hook tự cài khi build app lần đầu sau khi clone. Kiểm tra bằng `git 
 | Bước | Nội dung |
 |---|---|
 | `detekt` | Quy tắc code ở bảng dưới, định dạng (ktlint), quy tắc Compose |
+| `checkGuardrails` | Bảng [Hàng rào](#hàng-rào) ở dưới |
 | `checkImages` | Không có PNG, JPG, BMP trong `res/` |
 | `lintDebug` | Android lint: thiếu bản dịch, sai API level, sai quyền |
 | `assembleDebug` | Build được |
@@ -29,9 +30,9 @@ Hook kiểm tra file trên ổ đĩa, nên file trên ổ đĩa phải giống f
 
 ## Gate trên GitHub
 
-`.github/workflows/gate.yml` chạy lại đúng `./gradlew gate` cho mỗi pull request và mỗi lần push lên `main`, `develop`. Nhờ vậy commit bỏ qua hook vẫn bị phát hiện.
+`.github/workflows/gate.yml` chạy lại đúng `./gradlew gate`, và chạy UI test trên emulator (`ui-test`), cho mỗi pull request và mỗi lần push lên `main`, `develop`. Cả hai phải xanh thì pull request mới gộp được. Nhờ vậy commit bỏ qua hook vẫn bị phát hiện.
 
-Khi bị lỗi: mở tab **Actions**, chọn lần chạy bị đỏ. Báo cáo chi tiết nằm trong file `gate-reports` ở cuối trang, giữ 7 ngày. Chạy `./gradlew gate` trên máy sẽ ra cùng lỗi.
+Khi bị lỗi: mở tab **Actions**, chọn lần chạy bị đỏ. Báo cáo chi tiết nằm trong file `gate-reports` hoặc `ui-test-reports` ở cuối trang, giữ 7 ngày. Chạy `./gradlew gate` trên máy sẽ ra cùng lỗi.
 
 ## Quy tắc riêng của Pion
 
@@ -46,6 +47,24 @@ Code nằm trong module `:lint-rules`, bật tắt trong `config/detekt/detekt.y
 | `MviViewModelShape` | ViewModel kế thừa `MviViewModel`, chỉ `onIntent` là public, không tự tạo `MutableStateFlow`, không import `android.*`, `androidx.compose.*`, `androidx.navigation.*` |
 | `MviScreenPurity` | `XScreen.kt` không nhận ViewModel, không dùng Hilt, Navigation, Lifecycle |
 | `LazyItemsNeedKey` | `items`, `itemsIndexed` của list phải có `key` |
+| `NoHardcodedUi` | Trong `feature/`: chữ lấy từ `strings.xml`, màu từ theme, khoảng cách từ `Spacing`. Kích thước riêng phải có tên: `private val LogoSize = 160.dp`. Preview được miễn |
+| `DesignSystemComponents` | Trong `feature/`: dùng `AppButton`, `AppTextField`, `AppDialog`... thay cho bản gốc của Material |
+
+### Hàng rào
+
+`checkGuardrails` kiểm tra những thứ detekt không thấy. Code nằm trong `lint-rules/.../guard`.
+
+| Bị chặn | Cách sửa |
+|---|---|
+| `@Suppress`, `@SuppressLint`, `tools:ignore` | Sửa code. Ngoại lệ phải có trong `config/suppress-allowlist.txt` |
+| ViewModel trong `feature/` không có `XViewModelTest.kt`, test có `@Ignore` | Viết test, sửa test |
+| Chuỗi giống API key, token, mật khẩu | Xoá khỏi code; key đã đẩy lên GitHub thì phải đổi key |
+| Quyền mới trong `AndroidManifest.xml` | Dev duyệt rồi thêm vào `config/permission-allowlist.txt` |
+| `fallbackToDestructiveMigration` | Viết migration cho Room |
+
+Kiểm tra key dựa trên mẫu chữ nên không bắt được mọi trường hợp. Quyền do thư viện tự thêm cũng không bị phát hiện; người duyệt cần để ý khi có thư viện mới.
+
+`checkStoreReady` chạy trước `bundleRelease`: chặn khi còn dữ liệu trong `:mock`, chuỗi nháp hoặc địa chỉ mẫu.
 
 ### Clean Architecture
 
@@ -53,6 +72,7 @@ Code nằm trong module `:lint-rules`, bật tắt trong `config/detekt/detekt.y
 |---|---|
 | `domain` | `domain` |
 | `data` | `data`, `domain` |
+| `mock` | `mock`, `domain` |
 | `core` | `core`, `domain` |
 | `feature.x` | `feature.x`, `core`, `domain`; không import feature khác |
 | `navigation` | `navigation`, `feature`, `core`, `domain` |
@@ -87,7 +107,7 @@ Cần giải thích một đoạn ở giữa hàm thường là dấu hiệu nê
 ## Khi một quy tắc không phù hợp
 
 1. Đọc lại thông báo: đa số trường hợp là code nên tách nhỏ hơn.
-2. Ngoại lệ cho một chỗ: `@Suppress("TênQuyTắc")` trên khai báo, hoặc `@file:Suppress("TênQuyTắc")` ở đầu file, kèm doc comment nêu lý do.
+2. Ngoại lệ cho một chỗ: dev thêm file vào `config/suppress-allowlist.txt` kèm lý do, rồi đặt `@Suppress("TênQuyTắc")` trên khai báo.
 3. Quy tắc sai với cả team: sửa `config/detekt/detekt.yml` trong một pull request riêng.
 
 Không commit bằng `--no-verify`.

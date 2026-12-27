@@ -34,8 +34,10 @@ Lần chạy lại đó gọi là **recomposition**. Nó có thể xảy ra rấ
 | `RecyclerView` + Adapter + DiffUtil | `LazyColumn` + `items(list, key = { it.id })` |
 | `ScrollView` | `Modifier.verticalScroll(rememberScrollState())` |
 | `visibility = GONE` | `if (condition) { ... }` |
-| `TextView`, `EditText`, `ImageView` | `Text`, `TextField`, `Image` / `Icon` |
-| `setOnClickListener` | `AppButton`, `AppIconButton`, `AppCard`, `Modifier.singleClickable` |
+| `TextView`, `EditText`, `ImageView` | `Text`, `AppTextField`, `Image` / `Icon` |
+| Glide, Picasso | `AppImage` |
+| `AlertDialog`, `BottomSheetDialog`, `TabLayout` | `AppDialog`, `AppBottomSheet`, `AppTabs` |
+| `setOnClickListener` | `AppButton`, `AppOutlinedButton`, `AppTextButton`, `AppIconButton`, `AppCard`, `Modifier.singleClickable` |
 | `styles.xml`, `dimens.xml` | `AppTheme`, `MaterialTheme.typography`, `Spacing` |
 | `LiveData.observe` | `collectAsStateWithLifecycle()` |
 | `SingleLiveEvent` | Effect + `CollectEffects` |
@@ -47,7 +49,7 @@ Lần chạy lại đó gọi là **recomposition**. Nó có thể xảy ra rấ
 Dùng component có tiền tố `App` là đã được chặn: sau một lần bấm được nhận, nút bỏ qua các lần bấm tiếp theo trong 500 ms.
 
 ```kotlin
-AppButton(onClick = { onIntent(LoginIntent.SubmitClicked) }) { Text("Đăng nhập") }
+AppButton(onClick = { onIntent(LoginIntent.SubmitClicked) }) { Text(stringResource(R.string.login)) }
 
 Row(Modifier.singleClickable { onIntent(ProfileIntent.AvatarClicked) }) { ... }
 
@@ -56,7 +58,7 @@ FloatingActionButton(onClick = rememberSingleClick { onIntent(NotesIntent.AddCli
 ```
 
 - Mỗi nút tự chặn riêng, không ảnh hưởng nút khác.
-- Nút cần bấm nhanh (tăng/giảm số lượng, bàn phím số) dùng thẳng `Button`, `IconButton` của Material.
+- Nút cần bấm nhanh (tăng/giảm số lượng, bàn phím số) truyền `isRepeatable = true` cho `AppButton`, `AppIconButton`.
 - Đổi thời gian chặn tại `SINGLE_CLICK_INTERVAL` trong `core/util/ClickGuard.kt`.
 
 **Chặn click không thay được cờ loading.** API có thể chạy 3 giây, nút chỉ chặn 0,5 giây. Mọi việc gửi dữ liệu phải tự chặn trong ViewModel:

@@ -26,11 +26,9 @@ import pion.tech.composebase.data.remote.createOkHttpClient
 import pion.tech.composebase.data.remote.createRetrofit
 import pion.tech.composebase.data.repository.LanguageRepositoryImpl
 import pion.tech.composebase.data.repository.PostRepositoryImpl
-import pion.tech.composebase.data.repository.SamplePremiumRepository
 import pion.tech.composebase.data.repository.SettingsRepositoryImpl
 import pion.tech.composebase.domain.repository.LanguageRepository
 import pion.tech.composebase.domain.repository.PostRepository
-import pion.tech.composebase.domain.repository.PremiumRepository
 import pion.tech.composebase.domain.repository.SettingsRepository
 import retrofit2.Retrofit
 import java.time.Clock
@@ -99,7 +97,4 @@ internal interface BindingModule {
 
     @Binds
     fun bindLanguageRepository(impl: LanguageRepositoryImpl): LanguageRepository
-
-    @Binds
-    fun bindPremiumRepository(impl: SamplePremiumRepository): PremiumRepository
 }

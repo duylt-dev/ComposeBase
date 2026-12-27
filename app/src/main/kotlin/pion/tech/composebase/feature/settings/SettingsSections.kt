@@ -6,11 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,6 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import pion.tech.composebase.R
+import pion.tech.composebase.core.designsystem.component.AppDialog
 import pion.tech.composebase.core.designsystem.component.singleClickable
 import pion.tech.composebase.core.designsystem.theme.Spacing
 
@@ -83,11 +82,12 @@ internal fun SettingsInfoDialog(dialog: SettingsDialog, onDismiss: () -> Unit, m
         SettingsDialog.DEVELOPER -> R.string.settings_developer to R.string.settings_developer_info
         SettingsDialog.ADVERTISEMENT -> R.string.settings_advertisement to R.string.settings_advertisement_info
     }
-    AlertDialog(
-        onDismissRequest = onDismiss,
+    AppDialog(
+        title = stringResource(title),
+        text = stringResource(body),
+        confirmText = stringResource(R.string.common_close),
+        onConfirm = onDismiss,
+        onDismiss = onDismiss,
         modifier = modifier,
-        title = { Text(stringResource(title)) },
-        text = { Text(stringResource(body)) },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) } },
     )
 }

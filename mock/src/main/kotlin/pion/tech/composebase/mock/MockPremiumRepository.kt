@@ -1,4 +1,4 @@
-package pion.tech.composebase.data.repository
+package pion.tech.composebase.mock
 
 import pion.tech.composebase.domain.model.PlanPeriod
 import pion.tech.composebase.domain.model.PremiumPlan
@@ -8,9 +8,9 @@ import javax.inject.Inject
 /**
  * Sample plans for the paywall UI. Nothing here is sold.
  *
- * A real app writes another [PremiumRepository] on top of its billing SDK and binds it in `DataModule.kt`.
+ * A real app writes another [PremiumRepository] on top of its billing SDK in :data.
  */
-internal class SamplePremiumRepository @Inject constructor() : PremiumRepository {
+internal class MockPremiumRepository @Inject constructor() : PremiumRepository {
 
     override suspend fun getPlans(): List<PremiumPlan> = listOf(
         PremiumPlan(id = "weekly", period = PlanPeriod.WEEKLY, price = "$2.99", freeTrialDays = 3),

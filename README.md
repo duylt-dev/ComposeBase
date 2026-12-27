@@ -9,6 +9,8 @@ Lần đầu dùng Compose? Đọc theo thứ tự:
 3. [Hiệu năng](docs/huong-dan-hieu-nang.md): list mượt, tránh vẽ lại thừa, chọn định dạng ảnh.
 4. [Lint và gate](docs/huong-dan-lint.md): các quy tắc code và cách sửa khi bị chặn commit.
 
+BA và PO dựng màn hình bằng AI: đọc [Hướng dẫn cho BA và PO](docs/huong-dan-ba-po.md). Quy tắc cho công cụ AI nằm trong `AGENTS.md`.
+
 ## Yêu cầu
 
 | Mục | Giá trị |
@@ -33,11 +35,13 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
 | Build debug | `./gradlew assembleDebug` |
 | Chạy unit test | `./gradlew testDebugUnitTest` |
 | Chạy UI test (cần thiết bị) | `./gradlew :app:connectedDebugAndroidTest` |
+| Tạo màn hình mới | `scripts/new-screen.sh PromoList` |
 | Stress test (cần thiết bị) | `scripts/stress-test.sh` |
 | Kiểm tra code | `./gradlew detekt` |
 | Tự sửa định dạng | `./gradlew detekt --auto-correct` |
 | Toàn bộ kiểm tra trước commit | `./gradlew gate` |
 | Build release (R8, chưa ký) | `./gradlew assembleRelease` |
+| Còn gì phải xong trước khi lên store? | `./gradlew :lint-rules:checkStoreReady` |
 
 ## Tạo app mới từ base
 
@@ -56,6 +60,13 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
 7. Thêm cấu hình ký cho bản release. Không commit keystore và mật khẩu; `.gitignore` đã chặn `*.jks`, `*.keystore`, `keystore.properties`.
 8. Khi đã có màn hình thật, xoá phần mẫu: `feature/posts`, `feature/postdetail` và các file có tên `Post*` ở `:domain`, `:data`.
 9. Viết lại README cho app mới, rồi chạy `./gradlew gate` lần nữa.
+10. Đổi người duyệt trong `.github/CODEOWNERS`, đẩy `main` và `develop` lên GitHub, rồi khoá hai nhánh:
+
+    ```bash
+    scripts/setup-github.sh <owner>/<repo>
+    ```
+
+    Cấu hình khoá nhánh không đi theo code, nên repo nào cũng phải chạy lại. Repo private cần gói GitHub trả phí. Người được cấp quyền admin bỏ qua được khoá, nên BA và PO chỉ nhận quyền Write.
 
 ## Công nghệ
 
@@ -67,6 +78,7 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
 | API | Retrofit, OkHttp, kotlinx.serialization |
 | Database | Room |
 | Cài đặt | DataStore Preferences |
+| Ảnh từ mạng | Coil 3, qua `AppImage` |
 | Bất đồng bộ | Coroutines, Flow |
 | Log | Timber (chỉ ghi ở bản debug) |
 | Kiểm tra code | detekt 2 (alpha), ktlint, compose-rules, quy tắc riêng trong `:lint-rules` |
@@ -80,10 +92,11 @@ Mọi version nằm trong `gradle/libs.versions.toml`.
 :app     UI, ViewModel, điều hướng, khởi tạo DI
 :domain  Model, use case, interface repository (Kotlin thuần, không có Android)
 :data    Gọi API, Room, DataStore, cài đặt các repository
-:lint-rules  Quy tắc detekt riêng của Pion, không nằm trong app
+:mock    Dữ liệu mẫu cho màn hình chưa có API
+:lint-rules  Quy tắc detekt và kiểm tra riêng của Pion, không nằm trong app
 ```
 
-`:app` và `:data` phụ thuộc `:domain`; `:domain` không phụ thuộc module nào. `:app` có khai báo `:data`, nhưng chỉ `di/` được dùng. Màn hình và ViewModel chỉ làm việc với `:domain`.
+`:app`, `:data` và `:mock` phụ thuộc `:domain`; `:domain` không phụ thuộc module nào. `:app` có khai báo `:data`, nhưng chỉ `di/` được dùng. Màn hình và ViewModel chỉ làm việc với `:domain`.
 
 ```
 app/src/main/kotlin/pion/tech/composebase/
@@ -136,21 +149,26 @@ Quy tắc:
 - ViewModel không import `androidx.compose.*` hay `Context`.
 - Chạy coroutine bằng `launchSafely`. `onError` phải tắt mọi cờ loading đã bật, nếu không màn hình sẽ kẹt ở trạng thái loading.
 - Điều hướng luôn đi qua Effect. Chỉ `AppNavHost` biết màn hình nào mở màn hình nào, và chỉ dùng các hàm trong `NavigationActions.kt`.
-- Nút bấm dùng `AppButton`, `AppIconButton`, `AppCard` hoặc `Modifier.singleClickable` để chặn spam click. Việc gửi dữ liệu vẫn cần cờ loading trong ViewModel.
+- Màn hình dùng component `App*`, không dùng bản gốc của Material: lint chặn. Nút bấm dùng `AppButton`, `AppIconButton`, `AppCard` hoặc `Modifier.singleClickable` để chặn spam click. Việc gửi dữ liệu vẫn cần cờ loading trong ViewModel.
 
 ## Ngôn ngữ
 
 App có 24 ngôn ngữ, đổi được trong app và trong cài đặt hệ thống (Android 13 trở lên). Bản dịch chưa được người bản ngữ kiểm tra; cần duyệt lại trước khi phát hành.
 
+- **Chuỗi đang thử:** để trong `values/strings_draft.xml` với `translatable="false"`, một ngôn ngữ là đủ. `bundleRelease` báo lỗi khi file này còn chuỗi.
 - **Thêm chuỗi:** thêm vào `values` và cả 23 thư mục `values-xx`. Thiếu một ngôn ngữ, gate sẽ báo lỗi `MissingTranslation`.
 - **Thêm ngôn ngữ:** thêm một dòng trong `SupportedLanguages.kt` và thư mục `values-<tag>`.
 - **Bỏ ngôn ngữ:** xoá cả hai.
 
 ## IAP
 
-Màn hình Premium mới có giao diện. Giá là dữ liệu mẫu trong `SamplePremiumRepository`; bấm mua hoặc khôi phục chỉ hiện thông báo chưa hỗ trợ.
+Màn hình Premium mới có giao diện. Giá là dữ liệu mẫu trong `MockPremiumRepository` (`:mock`); bấm mua hoặc khôi phục chỉ hiện thông báo chưa hỗ trợ.
 
-Khi gắn Google Play Billing: viết một class mới cài đặt `PremiumRepository`, đổi dòng `@Binds` trong `DataModule.kt`, rồi thêm use case mua và khôi phục cho `IapViewModel`. Không phát hành app khi vẫn còn giá mẫu.
+Khi gắn Google Play Billing: viết một class mới cài đặt `PremiumRepository` trong `:data`, chuyển dòng `@Binds` từ `MockModule.kt` sang `DataModule.kt`, rồi thêm use case mua và khôi phục cho `IapViewModel`. `bundleRelease` báo lỗi khi vẫn còn giá mẫu.
+
+## Dữ liệu mẫu
+
+Màn hình chưa có API thì lấy dữ liệu từ module `:mock`: khai báo interface trong `:domain`, viết `MockXRepository`, gắn vào `MockModule.kt`. Màn hình và ViewModel không biết dữ liệu là mẫu, nên khi có API chỉ cần viết bản thật trong `:data` và chuyển dòng `@Binds`.
 
 ## Gọi API
 
@@ -227,12 +245,12 @@ Hạn mặc định là 30 phút, sửa tại `CACHE_MAX_AGE` trong `GlobalApp.k
 
 1. `:domain`: thêm model, interface repository và use case.
 2. `:data`: thêm API, DTO, entity, mapper và repository; đăng ký API và DAO bằng `@Provides`, repository bằng `@Binds` trong `DataModule.kt`.
-3. `:app`: tạo package trong `feature/` với bốn file ở trên. `feature/posts` là mẫu để làm theo.
+3. `:app`: chạy `scripts/new-screen.sh <Tên>`. Script tạo bốn file ở trên, test, tiêu đề nháp và khai báo điều hướng. `feature/posts` là mẫu để làm theo.
 4. Use case dùng `@Inject constructor`, ViewModel dùng `@HiltViewModel` và `@Inject constructor`; không cần đăng ký thêm. ViewModel nhận tham số điều hướng thì dùng `@AssistedInject`, theo mẫu `PostDetailViewModel`.
-5. Thêm destination trong `AppDestinations.kt` và `composable<...>` trong `AppNavHost.kt`.
+5. Mở màn hình mới từ màn hình khác trong `AppNavHost.kt`. Có tham số thì đổi destination thành `data class`.
 6. Thêm chuỗi cho cả 24 ngôn ngữ.
 7. Ảnh: vẽ được thì dùng vector XML, không thì WebP. PNG và JPG bị gate chặn.
-8. Viết test cho ViewModel, theo mẫu `PostsViewModelTest`.
+8. Viết thêm test cho ViewModel, theo mẫu `PostsViewModelTest`. Thiếu test thì gate báo lỗi.
 
 Khi thay đổi một entity của Room: tăng `version` trong `AppDatabase`, viết migration và commit file schema mới trong `data/schemas/`. Thiếu migration thì app của người dùng cũ sẽ crash khi cập nhật.
 
@@ -269,5 +287,6 @@ scripts/stress-test.sh 20000 42     # 20000 thao tác, seed 42
 - Làm việc trên `develop`, `main` là bản ổn định.
 - Commit theo Conventional Commits: `feat(posts): add search`.
 - Mỗi commit tự chạy `./gradlew gate`; có lỗi thì commit bị chặn. Hook tự cài ở lần build đầu tiên. Chi tiết: [Lint và gate](docs/huong-dan-lint.md).
-- GitHub Actions chạy lại `./gradlew gate` cho mỗi pull request và mỗi lần push lên `main`, `develop`.
+- `main` và `develop` bị khoá: thay đổi vào bằng pull request, có `gate` và `ui-test` xanh, được dev trong `.github/CODEOWNERS` duyệt. Admin bỏ qua được.
+- GitHub Actions chạy `./gradlew gate` và UI test trên emulator cho mỗi pull request và mỗi lần push lên `main`, `develop`. Pull request có kèm file APK để cài thử, trong mục Artifacts.
 - Không dùng `git commit --no-verify`.

@@ -23,6 +23,12 @@ pion:
     excludes: ['**/lint-rules/**', '**/test/**', '**/androidTest/**']
   LazyItemsNeedKey:
     active: true
+  NoHardcodedUi:
+    active: true
+    includes: ['**/src/main/**/feature/**']
+  DesignSystemComponents:
+    active: true
+    includes: ['**/src/main/**/feature/**']
 
 # The measurable part of SOLID: one job per class, small interfaces, few dependencies.
 complexity:

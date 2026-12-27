@@ -84,6 +84,8 @@ dependencies {
     implementation(project(":domain"))
     /** Only di/ may use :data. Screens and ViewModels depend on :domain. */
     implementation(project(":data"))
+    /** Sample data for screens without an API yet. No code imports it: Hilt finds the bindings. */
+    implementation(project(":mock"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
@@ -105,6 +107,8 @@ dependencies {
     implementation(libs.hilt.lifecycle.viewmodel.compose)
     ksp(libs.hilt.compiler)
     implementation(libs.timber)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
@@ -119,3 +123,6 @@ dependencies {
 }
 
 tasks.named("preBuild") { dependsOn(":installGitHooks") }
+
+/** Only the store bundle: `assembleRelease` stays usable for testing R8 with mock data. */
+tasks.matching { it.name == "bundleRelease" }.configureEach { dependsOn(":lint-rules:checkStoreReady") }

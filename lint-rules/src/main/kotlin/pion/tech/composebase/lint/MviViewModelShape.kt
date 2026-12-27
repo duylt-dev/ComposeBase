@@ -14,7 +14,13 @@ import org.jetbrains.kotlin.psi.KtProperty
 class MviViewModelShape(config: Config) : Rule(config, "One state, one entry point, no UI types.") {
 
     override fun visitKtFile(file: KtFile) {
-        if (!file.baseName.endsWith("ViewModel") || file.baseName == BASE_CLASS) return
+        if (file.baseName == BASE_CLASS) return
+        if (!file.baseName.endsWith("ViewModel")) {
+            file.declarations.filterIsInstance<KtClass>().filter { it.isViewModel() }.forEach {
+                reportAt(it, "`${it.name}` is a ViewModel: name the class and its file `XViewModel`.")
+            }
+            return
+        }
         reportImports(file, FORBIDDEN_IMPORTS)
         super.visitKtFile(file)
     }
@@ -47,11 +53,14 @@ class MviViewModelShape(config: Config) : Rule(config, "One state, one entry poi
         }
     }
 
+    private fun KtClass.isViewModel() = VIEW_MODEL_TYPES.any(::hasSuperType)
+
     private fun KtModifierListOwner.isExposed() =
         !hasModifier(KtTokens.PRIVATE_KEYWORD) && !hasModifier(KtTokens.PROTECTED_KEYWORD)
 
     private companion object {
         const val BASE_CLASS = "MviViewModel"
+        val VIEW_MODEL_TYPES = setOf(BASE_CLASS, "ViewModel", "AndroidViewModel")
         val STREAM_FACTORIES = setOf("MutableStateFlow", "MutableSharedFlow", "Channel", "mutableStateOf")
         const val NO_UI = "a ViewModel must run in a plain JVM test."
         val FORBIDDEN_IMPORTS = mapOf(

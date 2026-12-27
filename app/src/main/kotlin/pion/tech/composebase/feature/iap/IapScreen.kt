@@ -14,7 +14,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -26,8 +25,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import pion.tech.composebase.R
 import pion.tech.composebase.core.designsystem.component.AppButton
 import pion.tech.composebase.core.designsystem.component.AppIconButton
+import pion.tech.composebase.core.designsystem.component.AppTextButton
 import pion.tech.composebase.core.designsystem.component.AppTopBar
-import pion.tech.composebase.core.designsystem.component.rememberSingleClick
 import pion.tech.composebase.core.designsystem.theme.AppTheme
 import pion.tech.composebase.core.designsystem.theme.Spacing
 import pion.tech.composebase.domain.model.PlanPeriod
@@ -94,7 +93,7 @@ private fun IapBottomBar(
             enabled = canBuy,
             modifier = Modifier.fillMaxWidth(),
         ) { Text(stringResource(R.string.common_continue)) }
-        LinkButton(text = stringResource(R.string.iap_continue_free), onClick = { onIntent(IapIntent.CloseClicked) })
+        AppTextButton(text = stringResource(R.string.iap_continue_free), onClick = { onIntent(IapIntent.CloseClicked) })
         Text(
             text = stringResource(R.string.iap_renew_note),
             style = MaterialTheme.typography.bodySmall,
@@ -102,15 +101,10 @@ private fun IapBottomBar(
             textAlign = TextAlign.Center,
         )
         Row {
-            LinkButton(text = stringResource(R.string.iap_restore), onClick = { onIntent(IapIntent.RestoreClicked) })
-            LinkButton(text = stringResource(R.string.iap_terms), onClick = { onIntent(IapIntent.TermsClicked) })
+            AppTextButton(text = stringResource(R.string.iap_restore), onClick = { onIntent(IapIntent.RestoreClicked) })
+            AppTextButton(text = stringResource(R.string.iap_terms), onClick = { onIntent(IapIntent.TermsClicked) })
         }
     }
-}
-
-@Composable
-private fun LinkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    TextButton(onClick = rememberSingleClick(onClick), modifier = modifier) { Text(text) }
 }
 
 @PreviewLightDark

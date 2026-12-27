@@ -1,0 +1,3 @@
+# A developer approves every pull request, also when it only touches a screen: BA and PO must not approve each other.
+# A new app: replace @duylt-dev with its developers, separated by spaces.
+* @duylt-dev

@@ -53,6 +53,7 @@ class LayerBoundary(config: Config) : Rule(config, "Dependencies point inwards, 
         val ALLOWED_TARGETS = mapOf(
             "domain" to setOf("domain"),
             "data" to setOf("data", "domain"),
+            "mock" to setOf("mock", "domain"),
             "core" to setOf("core", "domain"),
             FEATURE to setOf(FEATURE, "core", "domain"),
             "navigation" to setOf("navigation", FEATURE, "core", "domain"),
