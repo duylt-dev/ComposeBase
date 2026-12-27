@@ -41,21 +41,21 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
 
 ## Tạo app mới từ base
 
-1. Clone repo, xoá thư mục `.git`, chạy `git init` để bắt đầu lịch sử mới.
-2. Đổi tên project: `rootProject.name` trong `settings.gradle.kts`.
-3. Đổi package `pion.tech.composebase` trên toàn project, ở cả thư mục và nội dung file. Các chỗ ngoài code Kotlin:
-   - `namespace` trong `app/build.gradle.kts` và `data/build.gradle.kts`
-   - `applicationId` trong `app/build.gradle.kts`
-   - `compose-stability.conf`
-   - `rootPackage` trong `config/detekt/detekt.yml`; package và file trong `META-INF/services` của `:lint-rules`
-   - `APP_ID` trong `scripts/stress-test.sh`
-   - thư mục schema trong `data/schemas/`: xoá đi, lần build sau sẽ sinh lại
+1. Clone repo, rồi chạy script đổi tên với package, tên project và tên app hiện trên điện thoại:
+
+   ```bash
+   scripts/rename-project.sh pion.tech.photoeditor PhotoEditor "Photo Editor"
+   ```
+
+   Script đổi package và `applicationId` ở mọi module, chuyển thư mục code và schema Room, đổi `rootProject.name` và `app_name`, rồi sắp xếp lại import. Gõ nhầm tên thì hoàn tác bằng `git reset --hard && git clean -fd` rồi chạy lại.
+2. Chạy `./gradlew gate` để chắc chắn project mới build được.
+3. Xoá thư mục `.git`, chạy `git init` để bắt đầu lịch sử mới. Làm sau bước 1, vì script cần git.
 4. Đổi `BASE_URL` trong `app/build.gradle.kts`. Giá trị phải kết thúc bằng `/`.
-5. Đổi `app_name` trong `values/strings.xml` (chỉ có ở file này). Thay hai link mẫu trong `core/util/AppLinks.kt`.
+5. Thay hai link mẫu trong `core/util/AppLinks.kt`.
 6. Đổi icon (`ic_launcher_foreground.xml`, `colors.xml`) và màu thương hiệu (`core/designsystem/theme/Color.kt`).
 7. Thêm cấu hình ký cho bản release. Không commit keystore và mật khẩu; `.gitignore` đã chặn `*.jks`, `*.keystore`, `keystore.properties`.
 8. Khi đã có màn hình thật, xoá phần mẫu: `feature/posts`, `feature/postdetail` và các file có tên `Post*` ở `:domain`, `:data`.
-9. Chạy `./gradlew gate` để chắc chắn không sót chỗ nào.
+9. Viết lại README cho app mới, rồi chạy `./gradlew gate` lần nữa.
 
 ## Công nghệ
 
@@ -262,7 +262,6 @@ scripts/stress-test.sh 20000 42     # 20000 thao tác, seed 42
 - Có nhiều thiết bị đang kết nối thì thêm `ANDROID_SERIAL=<id>` phía trước, cho cả hai lệnh.
 - Khi lỗi, script in ra lệnh kèm seed để gửi lại đúng chuỗi thao tác đó. Log nằm trong `build/stress-test/`.
 - Nên chạy trên emulator: thao tác ngẫu nhiên có thể kéo thanh thông báo xuống và đổi cài đặt của máy.
-- App đã đổi package thì sửa `APP_ID` trong script.
 - Script không phát hiện được màn hình bị chồng; phần đó do UI test kiểm tra.
 
 ## Git
@@ -270,4 +269,5 @@ scripts/stress-test.sh 20000 42     # 20000 thao tác, seed 42
 - Làm việc trên `develop`, `main` là bản ổn định.
 - Commit theo Conventional Commits: `feat(posts): add search`.
 - Mỗi commit tự chạy `./gradlew gate`; có lỗi thì commit bị chặn. Hook tự cài ở lần build đầu tiên. Chi tiết: [Lint và gate](docs/huong-dan-lint.md).
+- GitHub Actions chạy lại `./gradlew gate` cho mỗi pull request và mỗi lần push lên `main`, `develop`.
 - Không dùng `git commit --no-verify`.

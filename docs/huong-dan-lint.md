@@ -27,6 +27,12 @@ Hook kiểm tra file trên ổ đĩa, nên file trên ổ đĩa phải giống f
 - Còn thay đổi chưa `git add`: hook từ chối. Thêm vào commit, hoặc cất đi bằng `git stash --keep-index`.
 - Có file mới trong các module mà chưa `git add`: hook từ chối, vì commit thiếu file sẽ làm hỏng build của người khác.
 
+## Gate trên GitHub
+
+`.github/workflows/gate.yml` chạy lại đúng `./gradlew gate` cho mỗi pull request và mỗi lần push lên `main`, `develop`. Nhờ vậy commit bỏ qua hook vẫn bị phát hiện.
+
+Khi bị lỗi: mở tab **Actions**, chọn lần chạy bị đỏ. Báo cáo chi tiết nằm trong file `gate-reports` ở cuối trang, giữ 7 ngày. Chạy `./gradlew gate` trên máy sẽ ra cùng lỗi.
+
 ## Quy tắc riêng của Pion
 
 Code nằm trong module `:lint-rules`, bật tắt trong `config/detekt/detekt.yml`.
@@ -53,7 +59,7 @@ Code nằm trong module `:lint-rules`, bật tắt trong `config/detekt/detekt.y
 | `app` | `app`, `navigation`, `core`, `domain` |
 | `di` | `di`, `app`, `data`, `core`, `domain` |
 
-Đổi package của app thì sửa cả `rootPackage` trong `detekt.yml`. Quên sửa, gate sẽ báo lỗi ở mọi file.
+Đổi package bằng `scripts/rename-project.sh`, script sửa luôn `rootPackage` trong `detekt.yml`. Đổi tay mà quên chỗ này, gate sẽ báo lỗi ở mọi file.
 
 ### SOLID
 

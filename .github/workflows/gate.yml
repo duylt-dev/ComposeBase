@@ -1,0 +1,41 @@
+name: Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # The oldest JDK the README promises to support.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      # The same task as the pre-commit hook. AGP downloads a missing SDK platform itself.
+      - run: ./gradlew gate
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: gate-reports
+          path: |
+            build/reports/
+            */build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
