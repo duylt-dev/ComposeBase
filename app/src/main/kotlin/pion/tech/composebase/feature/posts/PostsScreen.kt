@@ -8,10 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -27,6 +25,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import pion.tech.composebase.R
+import pion.tech.composebase.core.designsystem.component.AppCard
+import pion.tech.composebase.core.designsystem.component.AppIconButton
 import pion.tech.composebase.core.designsystem.component.AppTopBar
 import pion.tech.composebase.core.designsystem.component.LoadingContent
 import pion.tech.composebase.core.designsystem.component.MessageContent
@@ -49,7 +49,7 @@ internal fun PostsScreen(
             AppTopBar(
                 title = stringResource(R.string.posts_title),
                 actions = {
-                    IconButton(onClick = { onIntent(PostsIntent.SettingsClicked) }) {
+                    AppIconButton(onClick = { onIntent(PostsIntent.SettingsClicked) }) {
                         Icon(
                             painter = painterResource(R.drawable.ic_settings),
                             contentDescription = stringResource(R.string.settings_title),
@@ -100,7 +100,7 @@ private fun PostList(
 
 @Composable
 private fun PostCard(post: Post, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
+    AppCard(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(Spacing.medium),
             verticalArrangement = Arrangement.spacedBy(Spacing.small),

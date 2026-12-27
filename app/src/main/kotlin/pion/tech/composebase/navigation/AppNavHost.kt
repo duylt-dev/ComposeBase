@@ -2,8 +2,6 @@ package pion.tech.composebase.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -24,27 +22,20 @@ fun AppNavHost(
         startDestination = PostsDestination,
         modifier = modifier,
     ) {
-        composable<PostsDestination> {
+        composable<PostsDestination> { entry ->
             PostsRoute(
-                onNavigateToDetail = { navController.navigateOnce(PostDetailDestination(it)) },
-                onNavigateToSettings = { navController.navigateOnce(SettingsDestination) },
+                onNavigateToDetail = { navController.navigateFrom(entry, PostDetailDestination(it)) },
+                onNavigateToSettings = { navController.navigateFrom(entry, SettingsDestination) },
             )
         }
         composable<PostDetailDestination> { entry ->
             PostDetailRoute(
                 postId = entry.toRoute<PostDetailDestination>().postId,
-                onNavigateBack = dropUnlessResumed { navController.popBackStack() },
+                onNavigateBack = { navController.navigateBackFrom(entry) },
             )
         }
-        composable<SettingsDestination> {
-            SettingsRoute(onNavigateBack = dropUnlessResumed { navController.popBackStack() })
+        composable<SettingsDestination> { entry ->
+            SettingsRoute(onNavigateBack = { navController.navigateBackFrom(entry) })
         }
-    }
-}
-
-/** Ignores the second tap of a double tap, which would open the same screen twice. */
-private fun NavHostController.navigateOnce(destination: Any) {
-    if (currentBackStackEntry?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) == true) {
-        navigate(destination)
     }
 }
