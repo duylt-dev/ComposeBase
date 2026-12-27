@@ -2,6 +2,11 @@
 
 Base Android của Pion: Kotlin, Jetpack Compose, MVI và Clean Architecture. Dùng repo này làm điểm bắt đầu cho app mới. Base có sẵn network, database, cài đặt, điều hướng, theme và ba màn hình mẫu có test.
 
+Lần đầu dùng Compose? Đọc theo thứ tự:
+
+1. [Compose cho dev quen XML](docs/huong-dan-compose.md): bảng đổi từ XML, chặn spam click, lỗi hay gặp.
+2. [Hướng dẫn điều hướng](docs/huong-dan-navigation.md): mở, thay, đóng màn hình mà không bị chồng.
+
 ## Yêu cầu
 
 | Mục | Giá trị |
@@ -25,6 +30,8 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
 |---|---|
 | Build debug | `./gradlew assembleDebug` |
 | Chạy unit test | `./gradlew testDebugUnitTest` |
+| Chạy UI test (cần thiết bị) | `./gradlew :app:connectedDebugAndroidTest` |
+| Stress test (cần thiết bị) | `scripts/stress-test.sh` |
 | Kiểm tra lint | `./gradlew lintDebug` |
 | Build release (R8, chưa ký) | `./gradlew assembleRelease` |
 
@@ -36,6 +43,7 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
    - `namespace` trong `app/build.gradle.kts` và `data/build.gradle.kts`
    - `applicationId` trong `app/build.gradle.kts`
    - `compose-stability.conf`
+   - `APP_ID` trong `scripts/stress-test.sh`
    - thư mục schema trong `data/schemas/`: xoá đi, lần build sau sẽ sinh lại
 4. Đổi `BASE_URL` trong `app/build.gradle.kts`. Giá trị phải kết thúc bằng `/`.
 5. Đổi `app_name` trong `values/strings.xml` và `values-vi/strings.xml`.
@@ -56,7 +64,7 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
 | Cài đặt | DataStore Preferences |
 | Bất đồng bộ | Coroutines, Flow |
 | Log | Timber (chỉ ghi ở bản debug) |
-| Test | JUnit 4, Turbine, MockWebServer |
+| Test | JUnit 4, Turbine, MockWebServer, Compose UI Test |
 
 Mọi version nằm trong `gradle/libs.versions.toml`.
 
@@ -76,9 +84,9 @@ app/src/main/kotlin/pion/tech/composebase/
 ├── core/
 │   ├── mvi/            MviViewModel, CollectEffects
 │   ├── designsystem/   theme (màu, chữ, khoảng cách) và component dùng chung
-│   └── util/           đổi AppError thành thông báo cho người dùng
+│   └── util/           đổi AppError thành thông báo cho người dùng, ClickGuard
 ├── di/             AppModule: cấu hình app cung cấp cho :data
-├── navigation/     AppDestinations, AppNavHost
+├── navigation/     AppDestinations, AppNavHost, NavigationActions
 └── feature/
     ├── posts/          danh sách: gọi API, cache, kéo để làm mới, xử lý lỗi
     ├── postdetail/     chi tiết: nhận tham số khi điều hướng
@@ -116,7 +124,8 @@ Quy tắc:
 - Đặt tên Intent theo hành động của người dùng (`PostClicked`), không theo thay đổi state (`SetLoading`).
 - ViewModel không import `androidx.compose.*` hay `Context`.
 - Chạy coroutine bằng `launchSafely`. `onError` phải tắt mọi cờ loading đã bật, nếu không màn hình sẽ kẹt ở trạng thái loading.
-- Điều hướng luôn đi qua Effect. Chỉ `AppNavHost` biết màn hình nào mở màn hình nào.
+- Điều hướng luôn đi qua Effect. Chỉ `AppNavHost` biết màn hình nào mở màn hình nào, và chỉ dùng các hàm trong `NavigationActions.kt`.
+- Nút bấm dùng `AppButton`, `AppIconButton`, `AppCard` hoặc `Modifier.singleClickable` để chặn spam click. Việc gửi dữ liệu vẫn cần cờ loading trong ViewModel.
 
 ## Gọi API
 
@@ -207,10 +216,27 @@ Khi thay đổi một entity của Room: tăng `version` trong `AppDatabase`, vi
 |---|---|
 | `app/src/test/.../feature` | ViewModel, dùng repository giả trong `testing/` |
 | `data/src/test` | Repository, với Retrofit thật gọi tới MockWebServer; hạn cache |
+| `app/src/androidTest` | Spam click, back stack; chạy trên thiết bị thật hoặc emulator |
 
 Hilt kiểm tra dependency lúc build: thiếu khai báo thì không biên dịch được.
 
 Test ViewModel cần `MainDispatcherRule`, vì `Dispatchers.Main` không có trên JVM.
+
+### Stress test
+
+Script gửi thao tác ngẫu nhiên (chạm, vuốt, Back) vào app debug và báo lỗi nếu app crash hoặc bị treo (ANR):
+
+```bash
+./gradlew :app:installDebug
+scripts/stress-test.sh              # 5000 thao tác
+scripts/stress-test.sh 20000 42     # 20000 thao tác, seed 42
+```
+
+- Có nhiều thiết bị đang kết nối thì thêm `ANDROID_SERIAL=<id>` phía trước, cho cả hai lệnh.
+- Khi lỗi, script in ra lệnh kèm seed để gửi lại đúng chuỗi thao tác đó. Log nằm trong `build/stress-test/`.
+- Nên chạy trên emulator: thao tác ngẫu nhiên có thể kéo thanh thông báo xuống và đổi cài đặt của máy.
+- App đã đổi package thì sửa `APP_ID` trong script.
+- Script không phát hiện được màn hình bị chồng; phần đó do UI test kiểm tra.
 
 ## Git
 
