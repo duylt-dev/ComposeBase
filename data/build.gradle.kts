@@ -27,7 +27,7 @@ kotlin {
     }
 }
 
-// Exported schemas are committed: they are what a migration is written and checked against.
+/** Exported schemas are committed: they are what a migration is written and checked against. */
 room {
     schemaDirectory("$projectDir/schemas")
 }
@@ -41,6 +41,7 @@ dependencies {
     implementation(libs.retrofit.converter.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.json)
 
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)

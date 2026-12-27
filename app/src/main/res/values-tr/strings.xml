@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Geri</string>
+    <string name="common_close">Kapat</string>
+    <string name="common_continue">Devam</string>
+    <string name="common_next">İleri</string>
+    <string name="common_retry">Tekrar dene</string>
+
+    <string name="error_network">Bağlantı yok. Ağınızı kontrol edip tekrar deneyin.</string>
+    <string name="error_no_browser">Bu bağlantıyı açabilecek uygulama yok.</string>
+    <string name="error_server">Sunucu bir hata döndürdü (%1$d).</string>
+    <string name="error_unknown">Bir şeyler ters gitti.</string>
+
+    <string name="posts_title">Gönderiler</string>
+    <string name="posts_empty">Henüz gönderi yok.</string>
+
+    <string name="post_detail_title">Gönderi</string>
+    <string name="post_detail_not_found">Bu gönderi artık mevcut değil.</string>
+
+    <string name="language_title">Dilinizi seçin</string>
+
+    <string name="onboarding_welcome_title">Hoş geldiniz</string>
+    <string name="onboarding_welcome_body">İhtiyacınız olan her şey tek ve basit bir uygulamada.</string>
+    <string name="onboarding_offline_title">Çevrimdışı çalışır</string>
+    <string name="onboarding_offline_body">Kaydedilen içerikler bağlantı olmadan da kullanılabilir.</string>
+    <string name="onboarding_personal_title">Size özel</string>
+    <string name="onboarding_personal_body">Dili ve temayı istediğiniz zaman değiştirin.</string>
+    <string name="onboarding_start">Başla</string>
+
+    <string name="iap_title">Premium\'a geç</string>
+    <string name="iap_subtitle">Uygulamanın sunduğu her şeyin kilidini açın.</string>
+    <string name="iap_benefit_no_ads">Reklamsız</string>
+    <string name="iap_benefit_all_features">Tüm özellikler açık</string>
+    <string name="iap_benefit_support">Öncelikli destek</string>
+    <string name="iap_weekly">Haftalık</string>
+    <string name="iap_monthly">Aylık</string>
+    <string name="iap_yearly">Yıllık</string>
+    <string name="iap_lifetime">Ömür boyu</string>
+    <string name="iap_free_trial">Ücretsiz deneme, gün: %1$d</string>
+    <string name="iap_continue_free">Ücretsiz devam et</string>
+    <string name="iap_renew_note">Abonelikler otomatik olarak yenilenir. Google Play\'den istediğiniz zaman iptal edebilirsiniz.</string>
+    <string name="iap_restore">Geri yükle</string>
+    <string name="iap_terms">Kullanım şartları</string>
+    <string name="iap_unavailable">Satın alma henüz kullanılamıyor.</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistemi izle</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_developer">Geliştirici</string>
+    <string name="settings_advertisement">Reklam</string>
+    <string name="settings_advertisement_info">Reklamlar bu uygulamanın ücretsiz kalmasına yardımcı olur. Kaldırmak için Premium\'a geçin.</string>
+    <string name="settings_privacy_policy">Gizlilik politikası</string>
+    <string name="settings_version">Sürüm %1$s</string>
+</resources>

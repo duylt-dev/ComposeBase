@@ -2,10 +2,10 @@ package pion.tech.composebase.app
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
 import pion.tech.composebase.BuildConfig
 import timber.log.Timber
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
 
 @HiltAndroidApp
 class GlobalApp : Application() {

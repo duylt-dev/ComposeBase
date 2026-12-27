@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_close">Закрыть</string>
+    <string name="common_continue">Продолжить</string>
+    <string name="common_next">Далее</string>
+    <string name="common_retry">Повторить</string>
+
+    <string name="error_network">Нет подключения. Проверьте сеть и повторите попытку.</string>
+    <string name="error_no_browser">Нет приложения, которое может открыть эту ссылку.</string>
+    <string name="error_server">Сервер вернул ошибку (%1$d).</string>
+    <string name="error_unknown">Что-то пошло не так.</string>
+
+    <string name="posts_title">Публикации</string>
+    <string name="posts_empty">Публикаций пока нет.</string>
+
+    <string name="post_detail_title">Публикация</string>
+    <string name="post_detail_not_found">Эта публикация больше недоступна.</string>
+
+    <string name="language_title">Выберите язык</string>
+
+    <string name="onboarding_welcome_title">Добро пожаловать</string>
+    <string name="onboarding_welcome_body">Всё необходимое в одном простом приложении.</string>
+    <string name="onboarding_offline_title">Работает офлайн</string>
+    <string name="onboarding_offline_body">Сохранённые материалы доступны без подключения.</string>
+    <string name="onboarding_personal_title">Настройте под себя</string>
+    <string name="onboarding_personal_body">Меняйте язык и тему в любое время.</string>
+    <string name="onboarding_start">Начать</string>
+
+    <string name="iap_title">Перейти на Premium</string>
+    <string name="iap_subtitle">Откройте все возможности приложения.</string>
+    <string name="iap_benefit_no_ads">Без рекламы</string>
+    <string name="iap_benefit_all_features">Все функции доступны</string>
+    <string name="iap_benefit_support">Приоритетная поддержка</string>
+    <string name="iap_weekly">Неделя</string>
+    <string name="iap_monthly">Месяц</string>
+    <string name="iap_yearly">Год</string>
+    <string name="iap_lifetime">Навсегда</string>
+    <string name="iap_free_trial">Бесплатный период, дней: %1$d</string>
+    <string name="iap_continue_free">Продолжить бесплатно</string>
+    <string name="iap_renew_note">Подписки продлеваются автоматически. Отменить можно в любое время в Google Play.</string>
+    <string name="iap_restore">Восстановить</string>
+    <string name="iap_terms">Условия использования</string>
+    <string name="iap_unavailable">Покупки пока недоступны.</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_developer">Разработчик</string>
+    <string name="settings_advertisement">Реклама</string>
+    <string name="settings_advertisement_info">Реклама помогает приложению оставаться бесплатным. Перейдите на Premium, чтобы её убрать.</string>
+    <string name="settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="settings_version">Версия %1$s</string>
+</resources>

@@ -1,6 +1,5 @@
 package pion.tech.composebase.data.repository
 
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import pion.tech.composebase.data.cache.CacheRefresher
@@ -10,6 +9,7 @@ import pion.tech.composebase.data.mapper.toEntity
 import pion.tech.composebase.data.remote.api.PostApiService
 import pion.tech.composebase.domain.model.Post
 import pion.tech.composebase.domain.repository.PostRepository
+import javax.inject.Inject
 
 /** The database is the single source of truth; the API only fills it. */
 internal class PostRepositoryImpl @Inject constructor(

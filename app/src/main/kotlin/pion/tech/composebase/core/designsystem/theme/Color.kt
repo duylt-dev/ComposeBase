@@ -4,7 +4,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// Replace these two schemes with the brand colours of the new app.
+/** Replace this scheme and [DarkColors] with the brand colours of the new app. */
 internal val LightColors = lightColorScheme(
     primary = Color(0xFF1F4FD8),
     onPrimary = Color(0xFFFFFFFF),

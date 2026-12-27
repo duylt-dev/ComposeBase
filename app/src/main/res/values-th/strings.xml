@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">ย้อนกลับ</string>
+    <string name="common_close">ปิด</string>
+    <string name="common_continue">ดำเนินการต่อ</string>
+    <string name="common_next">ถัดไป</string>
+    <string name="common_retry">ลองอีกครั้ง</string>
+
+    <string name="error_network">ไม่มีการเชื่อมต่อ ตรวจสอบเครือข่ายแล้วลองอีกครั้ง</string>
+    <string name="error_no_browser">ไม่มีแอปที่เปิดลิงก์นี้ได้</string>
+    <string name="error_server">เซิร์ฟเวอร์แสดงข้อผิดพลาด (%1$d)</string>
+    <string name="error_unknown">เกิดข้อผิดพลาดบางอย่าง</string>
+
+    <string name="posts_title">โพสต์</string>
+    <string name="posts_empty">ยังไม่มีโพสต์</string>
+
+    <string name="post_detail_title">โพสต์</string>
+    <string name="post_detail_not_found">โพสต์นี้ไม่มีให้ดูแล้ว</string>
+
+    <string name="language_title">เลือกภาษาของคุณ</string>
+
+    <string name="onboarding_welcome_title">ยินดีต้อนรับ</string>
+    <string name="onboarding_welcome_body">ทุกสิ่งที่คุณต้องการในแอปเดียวที่ใช้งานง่าย</string>
+    <string name="onboarding_offline_title">ใช้งานแบบออฟไลน์ได้</string>
+    <string name="onboarding_offline_body">เนื้อหาที่บันทึกไว้ดูได้แม้ไม่มีการเชื่อมต่อ</string>
+    <string name="onboarding_personal_title">ปรับให้เป็นสไตล์คุณ</string>
+    <string name="onboarding_personal_body">เปลี่ยนภาษาและธีมได้ทุกเมื่อ</string>
+    <string name="onboarding_start">เริ่มต้นใช้งาน</string>
+
+    <string name="iap_title">อัปเกรดเป็น Premium</string>
+    <string name="iap_subtitle">ปลดล็อกทุกสิ่งที่แอปทำได้</string>
+    <string name="iap_benefit_no_ads">ไม่มีโฆษณา</string>
+    <string name="iap_benefit_all_features">ปลดล็อกทุกฟีเจอร์</string>
+    <string name="iap_benefit_support">การสนับสนุนแบบเร่งด่วน</string>
+    <string name="iap_weekly">รายสัปดาห์</string>
+    <string name="iap_monthly">รายเดือน</string>
+    <string name="iap_yearly">รายปี</string>
+    <string name="iap_lifetime">ตลอดชีพ</string>
+    <string name="iap_free_trial">ทดลองใช้ฟรี (วัน): %1$d</string>
+    <string name="iap_continue_free">ใช้งานฟรีต่อไป</string>
+    <string name="iap_renew_note">การสมัครใช้บริการจะต่ออายุโดยอัตโนมัติ ยกเลิกได้ทุกเมื่อใน Google Play</string>
+    <string name="iap_restore">กู้คืน</string>
+    <string name="iap_terms">ข้อกำหนดการใช้งาน</string>
+    <string name="iap_unavailable">ยังไม่เปิดให้ซื้อ</string>
+
+    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_language">ภาษา</string>
+    <string name="settings_theme">ธีม</string>
+    <string name="settings_theme_system">ตามระบบ</string>
+    <string name="settings_theme_light">สว่าง</string>
+    <string name="settings_theme_dark">มืด</string>
+    <string name="settings_developer">นักพัฒนาแอป</string>
+    <string name="settings_advertisement">โฆษณา</string>
+    <string name="settings_advertisement_info">โฆษณาช่วยให้แอปนี้ใช้งานได้ฟรี อัปเกรดเป็น Premium เพื่อนำโฆษณาออก</string>
+    <string name="settings_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="settings_version">เวอร์ชัน %1$s</string>
+</resources>

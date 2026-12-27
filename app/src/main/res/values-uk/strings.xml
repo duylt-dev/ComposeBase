@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_close">Закрити</string>
+    <string name="common_continue">Продовжити</string>
+    <string name="common_next">Далі</string>
+    <string name="common_retry">Повторити</string>
+
+    <string name="error_network">Немає з\'єднання. Перевірте мережу й повторіть спробу.</string>
+    <string name="error_no_browser">Немає застосунку, який може відкрити це посилання.</string>
+    <string name="error_server">Сервер повернув помилку (%1$d).</string>
+    <string name="error_unknown">Щось пішло не так.</string>
+
+    <string name="posts_title">Дописи</string>
+    <string name="posts_empty">Дописів ще немає.</string>
+
+    <string name="post_detail_title">Допис</string>
+    <string name="post_detail_not_found">Цей допис більше не доступний.</string>
+
+    <string name="language_title">Виберіть мову</string>
+
+    <string name="onboarding_welcome_title">Вітаємо</string>
+    <string name="onboarding_welcome_body">Усе потрібне в одному простому застосунку.</string>
+    <string name="onboarding_offline_title">Працює офлайн</string>
+    <string name="onboarding_offline_body">Збережений вміст доступний без з\'єднання.</string>
+    <string name="onboarding_personal_title">Налаштуйте під себе</string>
+    <string name="onboarding_personal_body">Змінюйте мову й тему будь-коли.</string>
+    <string name="onboarding_start">Почати</string>
+
+    <string name="iap_title">Перейти на Premium</string>
+    <string name="iap_subtitle">Відкрийте всі можливості застосунку.</string>
+    <string name="iap_benefit_no_ads">Без реклами</string>
+    <string name="iap_benefit_all_features">Усі функції доступні</string>
+    <string name="iap_benefit_support">Пріоритетна підтримка</string>
+    <string name="iap_weekly">Щотижня</string>
+    <string name="iap_monthly">Щомісяця</string>
+    <string name="iap_yearly">Щороку</string>
+    <string name="iap_lifetime">Назавжди</string>
+    <string name="iap_free_trial">Безкоштовний період, днів: %1$d</string>
+    <string name="iap_continue_free">Продовжити безкоштовно</string>
+    <string name="iap_renew_note">Підписки поновлюються автоматично. Скасувати можна будь-коли в Google Play.</string>
+    <string name="iap_restore">Відновити</string>
+    <string name="iap_terms">Умови використання</string>
+    <string name="iap_unavailable">Покупки ще не доступні.</string>
+
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_language">Мова</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Як у системі</string>
+    <string name="settings_theme_light">Світла</string>
+    <string name="settings_theme_dark">Темна</string>
+    <string name="settings_developer">Розробник</string>
+    <string name="settings_advertisement">Реклама</string>
+    <string name="settings_advertisement_info">Реклама допомагає застосунку залишатися безкоштовним. Перейдіть на Premium, щоб її прибрати.</string>
+    <string name="settings_privacy_policy">Політика конфіденційності</string>
+    <string name="settings_version">Версія %1$s</string>
+</resources>

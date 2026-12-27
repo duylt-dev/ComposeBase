@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">بازگشت</string>
+    <string name="common_close">بستن</string>
+    <string name="common_continue">ادامه</string>
+    <string name="common_next">بعدی</string>
+    <string name="common_retry">تلاش دوباره</string>
+
+    <string name="error_network">اتصال برقرار نیست. شبکه را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="error_no_browser">هیچ برنامه‌ای نمی‌تواند این پیوند را باز کند.</string>
+    <string name="error_server">سرور خطایی برگرداند (%1$d).</string>
+    <string name="error_unknown">مشکلی پیش آمد.</string>
+
+    <string name="posts_title">پست‌ها</string>
+    <string name="posts_empty">هنوز پستی وجود ندارد.</string>
+
+    <string name="post_detail_title">پست</string>
+    <string name="post_detail_not_found">این پست دیگر در دسترس نیست.</string>
+
+    <string name="language_title">زبان خود را انتخاب کنید</string>
+
+    <string name="onboarding_welcome_title">خوش آمدید</string>
+    <string name="onboarding_welcome_body">هر آنچه نیاز دارید در یک برنامه ساده.</string>
+    <string name="onboarding_offline_title">بدون اینترنت کار می‌کند</string>
+    <string name="onboarding_offline_body">محتوای ذخیره‌شده بدون اتصال هم در دسترس است.</string>
+    <string name="onboarding_personal_title">به سلیقه خودتان</string>
+    <string name="onboarding_personal_body">هر زمان خواستید زبان و پوسته را تغییر دهید.</string>
+    <string name="onboarding_start">شروع کنید</string>
+
+    <string name="iap_title">ارتقا به Premium</string>
+    <string name="iap_subtitle">همه امکانات برنامه را باز کنید.</string>
+    <string name="iap_benefit_no_ads">بدون آگهی</string>
+    <string name="iap_benefit_all_features">دسترسی به همه ویژگی‌ها</string>
+    <string name="iap_benefit_support">پشتیبانی اولویت‌دار</string>
+    <string name="iap_weekly">هفتگی</string>
+    <string name="iap_monthly">ماهانه</string>
+    <string name="iap_yearly">سالانه</string>
+    <string name="iap_lifetime">مادام‌العمر</string>
+    <string name="iap_free_trial">دوره آزمایشی رایگان، روز: %1$d</string>
+    <string name="iap_continue_free">ادامه رایگان</string>
+    <string name="iap_renew_note">اشتراک‌ها به‌طور خودکار تمدید می‌شوند. هر زمان خواستید در Google Play لغو کنید.</string>
+    <string name="iap_restore">بازیابی</string>
+    <string name="iap_terms">شرایط استفاده</string>
+    <string name="iap_unavailable">خرید هنوز در دسترس نیست.</string>
+
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_theme">پوسته</string>
+    <string name="settings_theme_system">مطابق سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_developer">توسعه‌دهنده</string>
+    <string name="settings_advertisement">آگهی</string>
+    <string name="settings_advertisement_info">آگهی‌ها به رایگان ماندن این برنامه کمک می‌کنند. برای حذف آن‌ها به Premium ارتقا دهید.</string>
+    <string name="settings_privacy_policy">سیاست حریم خصوصی</string>
+    <string name="settings_version">نسخه %1$s</string>
+</resources>

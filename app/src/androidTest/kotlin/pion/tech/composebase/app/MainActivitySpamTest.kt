@@ -18,20 +18,20 @@ class MainActivitySpamTest {
 
     @Test
     fun spamOpenThenSpamBack_returnsToTheFirstScreen() {
+        compose.passOpeningFlow()
+
         repeat(ROUNDS) {
             spamIcon(R.string.settings_title)
-            compose.onNodeWithText(text(R.string.settings_theme)).assertIsDisplayed()
+            compose.onNodeWithText(compose.text(R.string.settings_theme)).assertIsDisplayed()
 
             spamIcon(R.string.common_back)
-            compose.onNodeWithText(text(R.string.posts_title)).assertIsDisplayed()
+            compose.onNodeWithText(compose.text(R.string.posts_title)).assertIsDisplayed()
         }
     }
 
     private fun spamIcon(@StringRes description: Int) =
-        compose.onNodeWithContentDescription(text(description))
+        compose.onNodeWithContentDescription(compose.text(description))
             .performTouchInput { repeat(5) { click() } }
-
-    private fun text(@StringRes id: Int) = compose.activity.getString(id)
 
     private companion object {
         const val ROUNDS = 5

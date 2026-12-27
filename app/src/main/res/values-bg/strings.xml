@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_close">Затваряне</string>
+    <string name="common_continue">Продължаване</string>
+    <string name="common_next">Напред</string>
+    <string name="common_retry">Опитайте отново</string>
+
+    <string name="error_network">Няма връзка. Проверете мрежата и опитайте отново.</string>
+    <string name="error_no_browser">Няма приложение, което може да отвори тази връзка.</string>
+    <string name="error_server">Сървърът върна грешка (%1$d).</string>
+    <string name="error_unknown">Нещо се обърка.</string>
+
+    <string name="posts_title">Публикации</string>
+    <string name="posts_empty">Все още няма публикации.</string>
+
+    <string name="post_detail_title">Публикация</string>
+    <string name="post_detail_not_found">Тази публикация вече не е налична.</string>
+
+    <string name="language_title">Изберете език</string>
+
+    <string name="onboarding_welcome_title">Добре дошли</string>
+    <string name="onboarding_welcome_body">Всичко необходимо в едно лесно приложение.</string>
+    <string name="onboarding_offline_title">Работи офлайн</string>
+    <string name="onboarding_offline_body">Запазеното съдържание е достъпно и без връзка.</string>
+    <string name="onboarding_personal_title">Настройте го за себе си</string>
+    <string name="onboarding_personal_body">Променяйте езика и темата по всяко време.</string>
+    <string name="onboarding_start">Начало</string>
+
+    <string name="iap_title">Вземете Premium</string>
+    <string name="iap_subtitle">Отключете всичко, което приложението може.</string>
+    <string name="iap_benefit_no_ads">Без реклами</string>
+    <string name="iap_benefit_all_features">Всички функции са отключени</string>
+    <string name="iap_benefit_support">Приоритетна поддръжка</string>
+    <string name="iap_weekly">Седмично</string>
+    <string name="iap_monthly">Месечно</string>
+    <string name="iap_yearly">Годишно</string>
+    <string name="iap_lifetime">Доживотно</string>
+    <string name="iap_free_trial">Безплатен пробен период, дни: %1$d</string>
+    <string name="iap_continue_free">Продължете безплатно</string>
+    <string name="iap_renew_note">Абонаментите се подновяват автоматично. Можете да ги анулирате по всяко време в Google Play.</string>
+    <string name="iap_restore">Възстановяване</string>
+    <string name="iap_terms">Условия за ползване</string>
+    <string name="iap_unavailable">Покупките все още не са налични.</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Език</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Според системата</string>
+    <string name="settings_theme_light">Светла</string>
+    <string name="settings_theme_dark">Тъмна</string>
+    <string name="settings_developer">Програмист</string>
+    <string name="settings_advertisement">Реклами</string>
+    <string name="settings_advertisement_info">Рекламите помагат приложението да остане безплатно. Вземете Premium, за да ги премахнете.</string>
+    <string name="settings_privacy_policy">Политика за поверителност</string>
+    <string name="settings_version">Версия %1$s</string>
+</resources>

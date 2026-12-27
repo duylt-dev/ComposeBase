@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Blocks the commit unless lint, build and unit tests pass. Installed by any app build.
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if git diff --cached --quiet; then exit 0; fi
+
+# Gradle checks the files on disk, so they must be the ones being committed.
+if ! git diff --quiet; then
+    echo "pre-commit: some tracked files have unstaged changes." >&2
+    echo "Stage them (git add) or put them away (git stash --keep-index), then commit again." >&2
+    exit 1
+fi
+
+# A new file left out of the commit would pass here and break the build for everyone else.
+untracked=$(git ls-files --others --exclude-standard -- app data domain lint-rules config gradle)
+if [ -n "$untracked" ]; then
+    echo "pre-commit: new files are not staged:" >&2
+    echo "$untracked" >&2
+    echo "Stage them (git add), or remove them, then commit again." >&2
+    exit 1
+fi
+
+# Git exports these to hooks; a git command inside Gradle must not inherit them.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+
+echo "pre-commit: running ./gradlew gate"
+if ! ./gradlew gate --quiet; then
+    echo "pre-commit: the gate failed, nothing was committed." >&2
+    echo "Formatting only? ./gradlew detekt --auto-correct fixes most of it." >&2
+    exit 1
+fi

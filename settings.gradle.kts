@@ -25,3 +25,4 @@ rootProject.name = "ComposeBase"
 include(":app")
 include(":domain")
 include(":data")
+include(":lint-rules")

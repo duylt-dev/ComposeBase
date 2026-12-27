@@ -2,7 +2,7 @@
 <resources>
 
     <!-- Only the window before the first Compose frame. Everything else is in core/designsystem. -->
-    <style name="Theme.App" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.App" parent="Theme.AppCompat.Light.NoActionBar" />
 
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>

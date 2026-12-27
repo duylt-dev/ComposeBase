@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import pion.tech.composebase.core.mvi.CollectEffects
 import pion.tech.composebase.core.util.toMessage
 
+/** Snackbars get their own coroutine: showSnackbar suspends and would hold back the next effect. */
 @Composable
 fun PostsRoute(
     onNavigateToDetail: (Int) -> Unit,
@@ -29,7 +30,6 @@ fun PostsRoute(
         when (effect) {
             is PostsEffect.NavigateToDetail -> onNavigateToDetail(effect.postId)
             PostsEffect.NavigateToSettings -> onNavigateToSettings()
-            // In its own coroutine: showSnackbar suspends and would hold back the next effect.
             is PostsEffect.ShowError -> scope.launch {
                 snackbarHostState.showSnackbar(effect.error.toMessage(resources))
             }

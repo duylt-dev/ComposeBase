@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Terug</string>
+    <string name="common_close">Sluiten</string>
+    <string name="common_continue">Doorgaan</string>
+    <string name="common_next">Volgende</string>
+    <string name="common_retry">Opnieuw proberen</string>
+
+    <string name="error_network">Geen verbinding. Controleer je netwerk en probeer het opnieuw.</string>
+    <string name="error_no_browser">Geen app kan deze link openen.</string>
+    <string name="error_server">De server gaf een fout (%1$d).</string>
+    <string name="error_unknown">Er is iets misgegaan.</string>
+
+    <string name="posts_title">Berichten</string>
+    <string name="posts_empty">Nog geen berichten.</string>
+
+    <string name="post_detail_title">Bericht</string>
+    <string name="post_detail_not_found">Dit bericht is niet meer beschikbaar.</string>
+
+    <string name="language_title">Kies je taal</string>
+
+    <string name="onboarding_welcome_title">Welkom</string>
+    <string name="onboarding_welcome_body">Alles wat je nodig hebt in één eenvoudige app.</string>
+    <string name="onboarding_offline_title">Werkt offline</string>
+    <string name="onboarding_offline_body">Opgeslagen inhoud blijft beschikbaar zonder verbinding.</string>
+    <string name="onboarding_personal_title">Maak het eigen</string>
+    <string name="onboarding_personal_body">Wijzig de taal en het thema wanneer je wilt.</string>
+    <string name="onboarding_start">Aan de slag</string>
+
+    <string name="iap_title">Neem Premium</string>
+    <string name="iap_subtitle">Ontgrendel alles wat de app kan.</string>
+    <string name="iap_benefit_no_ads">Geen advertenties</string>
+    <string name="iap_benefit_all_features">Alle functies ontgrendeld</string>
+    <string name="iap_benefit_support">Voorrang bij ondersteuning</string>
+    <string name="iap_weekly">Wekelijks</string>
+    <string name="iap_monthly">Maandelijks</string>
+    <string name="iap_yearly">Jaarlijks</string>
+    <string name="iap_lifetime">Levenslang</string>
+    <string name="iap_free_trial">Gratis proefperiode, dagen: %1$d</string>
+    <string name="iap_continue_free">Gratis doorgaan</string>
+    <string name="iap_renew_note">Abonnementen worden automatisch verlengd. Zeg op wanneer je wilt in Google Play.</string>
+    <string name="iap_restore">Herstellen</string>
+    <string name="iap_terms">Gebruiksvoorwaarden</string>
+    <string name="iap_unavailable">Aankopen zijn nog niet beschikbaar.</string>
+
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_language">Taal</string>
+    <string name="settings_theme">Thema</string>
+    <string name="settings_theme_system">Systeem volgen</string>
+    <string name="settings_theme_light">Licht</string>
+    <string name="settings_theme_dark">Donker</string>
+    <string name="settings_developer">Ontwikkelaar</string>
+    <string name="settings_advertisement">Advertenties</string>
+    <string name="settings_advertisement_info">Advertenties helpen deze app gratis te houden. Neem Premium om ze te verwijderen.</string>
+    <string name="settings_privacy_policy">Privacybeleid</string>
+    <string name="settings_version">Versie %1$s</string>
+</resources>

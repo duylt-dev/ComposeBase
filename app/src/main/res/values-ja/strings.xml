@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">戻る</string>
+    <string name="common_close">閉じる</string>
+    <string name="common_continue">続ける</string>
+    <string name="common_next">次へ</string>
+    <string name="common_retry">再試行</string>
+
+    <string name="error_network">接続できません。ネットワークを確認してもう一度お試しください。</string>
+    <string name="error_no_browser">このリンクを開けるアプリがありません。</string>
+    <string name="error_server">サーバーがエラーを返しました（%1$d）。</string>
+    <string name="error_unknown">問題が発生しました。</string>
+
+    <string name="posts_title">投稿</string>
+    <string name="posts_empty">まだ投稿はありません。</string>
+
+    <string name="post_detail_title">投稿</string>
+    <string name="post_detail_not_found">この投稿は表示できなくなりました。</string>
+
+    <string name="language_title">言語を選択</string>
+
+    <string name="onboarding_welcome_title">ようこそ</string>
+    <string name="onboarding_welcome_body">必要なものすべてを、ひとつのシンプルなアプリに。</string>
+    <string name="onboarding_offline_title">オフラインでも使える</string>
+    <string name="onboarding_offline_body">保存したコンテンツは接続なしでも表示できます。</string>
+    <string name="onboarding_personal_title">自分好みに</string>
+    <string name="onboarding_personal_body">言語とテーマはいつでも変更できます。</string>
+    <string name="onboarding_start">始める</string>
+
+    <string name="iap_title">Premium に登録</string>
+    <string name="iap_subtitle">アプリのすべての機能を利用できます。</string>
+    <string name="iap_benefit_no_ads">広告なし</string>
+    <string name="iap_benefit_all_features">すべての機能を利用可能</string>
+    <string name="iap_benefit_support">優先サポート</string>
+    <string name="iap_weekly">週間</string>
+    <string name="iap_monthly">月間</string>
+    <string name="iap_yearly">年間</string>
+    <string name="iap_lifetime">買い切り</string>
+    <string name="iap_free_trial">無料トライアル日数: %1$d</string>
+    <string name="iap_continue_free">無料で続ける</string>
+    <string name="iap_renew_note">定期購入は自動的に更新されます。Google Play でいつでも解約できます。</string>
+    <string name="iap_restore">復元</string>
+    <string name="iap_terms">利用規約</string>
+    <string name="iap_unavailable">購入はまだご利用いただけません。</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_system">システムに従う</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_developer">デベロッパー</string>
+    <string name="settings_advertisement">広告</string>
+    <string name="settings_advertisement_info">広告により、このアプリを無料で提供しています。Premium に登録すると広告を非表示にできます。</string>
+    <string name="settings_privacy_policy">プライバシー ポリシー</string>
+    <string name="settings_version">バージョン %1$s</string>
+</resources>

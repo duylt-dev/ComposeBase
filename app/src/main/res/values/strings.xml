@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Compose Base</string>
+    <string name="app_name" translatable="false">Compose Base</string>
+    <string name="settings_developer_info" translatable="false">Pion Tech\nhttps://piontech.co</string>
 
     <string name="common_back">Back</string>
+    <string name="common_close">Close</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_next">Next</string>
     <string name="common_retry">Try again</string>
 
     <string name="error_network">No connection. Check your network and try again.</string>
+    <string name="error_no_browser">No app can open this link.</string>
     <string name="error_server">The server returned an error (%1$d).</string>
     <string name="error_unknown">Something went wrong.</string>
 
@@ -15,9 +20,41 @@
     <string name="post_detail_title">Post</string>
     <string name="post_detail_not_found">This post is no longer available.</string>
 
+    <string name="language_title">Choose your language</string>
+
+    <string name="onboarding_welcome_title">Welcome</string>
+    <string name="onboarding_welcome_body">Everything you need, in one simple app.</string>
+    <string name="onboarding_offline_title">Works offline</string>
+    <string name="onboarding_offline_body">Saved content stays available without a connection.</string>
+    <string name="onboarding_personal_title">Make it yours</string>
+    <string name="onboarding_personal_body">Change the language and theme at any time.</string>
+    <string name="onboarding_start">Get started</string>
+
+    <string name="iap_title">Go Premium</string>
+    <string name="iap_subtitle">Unlock everything the app can do.</string>
+    <string name="iap_benefit_no_ads">No ads</string>
+    <string name="iap_benefit_all_features">All features unlocked</string>
+    <string name="iap_benefit_support">Priority support</string>
+    <string name="iap_weekly">Weekly</string>
+    <string name="iap_monthly">Monthly</string>
+    <string name="iap_yearly">Yearly</string>
+    <string name="iap_lifetime">Lifetime</string>
+    <string name="iap_free_trial">Free trial, days: %1$d</string>
+    <string name="iap_continue_free">Continue for free</string>
+    <string name="iap_renew_note">Subscriptions renew automatically. Cancel any time in Google Play.</string>
+    <string name="iap_restore">Restore</string>
+    <string name="iap_terms">Terms of use</string>
+    <string name="iap_unavailable">Purchases are not available yet.</string>
+
     <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">Follow system</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_developer">Developer</string>
+    <string name="settings_advertisement">Advertisement</string>
+    <string name="settings_advertisement_info">Ads help keep this app free. Go Premium to remove them.</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_version">Version %1$s</string>
 </resources>

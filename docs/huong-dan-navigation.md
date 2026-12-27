@@ -77,19 +77,33 @@ composable<ProfileDestination> { entry ->
 }
 ```
 
+## Luồng mở app có sẵn
+
+```
+Splash → Language → Onboarding → IAP → Posts (Home)
+```
+
+Luồng nằm trong `openingFlow` của `AppNavHost.kt` và chạy lại ở **mỗi lần mở app**. Mỗi bước dùng `replaceFrom`, nên bấm Back không quay lại bước đã xong:
+
+```kotlin
+composable<OnboardingDestination> { entry ->
+    OnboardingRoute(onFinish = { navController.replaceFrom(entry, IapDestination()) })
+}
+```
+
+- **Bỏ một bước:** cho bước trước `replaceFrom` thẳng tới bước sau.
+- **Bỏ qua bước cho user cũ hoặc user đã mua:** `SplashViewModel` đọc dữ liệu và gửi Effect riêng cho từng đích; `SplashRoute` có một callback cho mỗi đích.
+- **Đổi Home:** thay `PostsDestination` trong `onClose` của IAP.
+
+Language và IAP còn được mở từ Settings, với `isFromSettings = true`. Khi đó, xong việc thì quay lại Settings thay vì đi tiếp.
+
 ## Mẫu cho các luồng thường gặp
 
 Các destination dưới đây chỉ là ví dụ, chưa có trong base.
 
-### Splash → login → home
+### Login → home
 
 ```kotlin
-composable<SplashDestination> {
-    SplashRoute(
-        onLoggedIn = { navController.resetTo(HomeDestination) },
-        onLoggedOut = { navController.resetTo(LoginDestination) },
-    )
-}
 composable<LoginDestination> {
     LoginRoute(onLoginSuccess = { navController.resetTo(HomeDestination) })
 }

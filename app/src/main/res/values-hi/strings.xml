@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">वापस</string>
+    <string name="common_close">बंद करें</string>
+    <string name="common_continue">जारी रखें</string>
+    <string name="common_next">आगे</string>
+    <string name="common_retry">फिर से कोशिश करें</string>
+
+    <string name="error_network">कनेक्शन नहीं है। अपना नेटवर्क जांचें और फिर से कोशिश करें।</string>
+    <string name="error_no_browser">कोई ऐप इस लिंक को नहीं खोल सकता।</string>
+    <string name="error_server">सर्वर ने एक गड़बड़ी लौटाई (%1$d)।</string>
+    <string name="error_unknown">कुछ गड़बड़ हो गई।</string>
+
+    <string name="posts_title">पोस्ट</string>
+    <string name="posts_empty">अभी तक कोई पोस्ट नहीं है।</string>
+
+    <string name="post_detail_title">पोस्ट</string>
+    <string name="post_detail_not_found">यह पोस्ट अब उपलब्ध नहीं है।</string>
+
+    <string name="language_title">अपनी भाषा चुनें</string>
+
+    <string name="onboarding_welcome_title">स्वागत है</string>
+    <string name="onboarding_welcome_body">आपकी ज़रूरत का सब कुछ, एक आसान ऐप में।</string>
+    <string name="onboarding_offline_title">ऑफ़लाइन काम करता है</string>
+    <string name="onboarding_offline_body">सेव किया गया कॉन्टेंट बिना कनेक्शन के भी उपलब्ध रहता है।</string>
+    <string name="onboarding_personal_title">इसे अपना बनाएं</string>
+    <string name="onboarding_personal_body">भाषा और थीम कभी भी बदलें।</string>
+    <string name="onboarding_start">शुरू करें</string>
+
+    <string name="iap_title">Premium लें</string>
+    <string name="iap_subtitle">ऐप की सभी सुविधाएं अनलॉक करें।</string>
+    <string name="iap_benefit_no_ads">कोई विज्ञापन नहीं</string>
+    <string name="iap_benefit_all_features">सभी सुविधाएं अनलॉक</string>
+    <string name="iap_benefit_support">प्राथमिकता सहायता</string>
+    <string name="iap_weekly">साप्ताहिक</string>
+    <string name="iap_monthly">मासिक</string>
+    <string name="iap_yearly">वार्षिक</string>
+    <string name="iap_lifetime">आजीवन</string>
+    <string name="iap_free_trial">मुफ़्त ट्रायल, दिन: %1$d</string>
+    <string name="iap_continue_free">मुफ़्त में जारी रखें</string>
+    <string name="iap_renew_note">सदस्यताएं अपने-आप रिन्यू होती हैं। Google Play में कभी भी रद्द करें।</string>
+    <string name="iap_restore">वापस पाएं</string>
+    <string name="iap_terms">उपयोग की शर्तें</string>
+    <string name="iap_unavailable">खरीदारी अभी उपलब्ध नहीं है।</string>
+
+    <string name="settings_title">सेटिंग</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_system">सिस्टम के अनुसार</string>
+    <string name="settings_theme_light">हल्की</string>
+    <string name="settings_theme_dark">गहरी</string>
+    <string name="settings_developer">डेवलपर</string>
+    <string name="settings_advertisement">विज्ञापन</string>
+    <string name="settings_advertisement_info">विज्ञापन इस ऐप को मुफ़्त रखने में मदद करते हैं। इन्हें हटाने के लिए Premium लें।</string>
+    <string name="settings_privacy_policy">निजता नीति</string>
+    <string name="settings_version">वर्शन %1$s</string>
+</resources>

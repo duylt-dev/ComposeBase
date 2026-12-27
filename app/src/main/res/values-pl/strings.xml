@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Wstecz</string>
+    <string name="common_close">Zamknij</string>
+    <string name="common_continue">Kontynuuj</string>
+    <string name="common_next">Dalej</string>
+    <string name="common_retry">Spróbuj ponownie</string>
+
+    <string name="error_network">Brak połączenia. Sprawdź sieć i spróbuj ponownie.</string>
+    <string name="error_no_browser">Żadna aplikacja nie może otworzyć tego linku.</string>
+    <string name="error_server">Serwer zwrócił błąd (%1$d).</string>
+    <string name="error_unknown">Coś poszło nie tak.</string>
+
+    <string name="posts_title">Posty</string>
+    <string name="posts_empty">Nie ma jeszcze postów.</string>
+
+    <string name="post_detail_title">Post</string>
+    <string name="post_detail_not_found">Ten post nie jest już dostępny.</string>
+
+    <string name="language_title">Wybierz język</string>
+
+    <string name="onboarding_welcome_title">Witamy</string>
+    <string name="onboarding_welcome_body">Wszystko, czego potrzebujesz, w jednej prostej aplikacji.</string>
+    <string name="onboarding_offline_title">Działa offline</string>
+    <string name="onboarding_offline_body">Zapisane treści są dostępne bez połączenia.</string>
+    <string name="onboarding_personal_title">Dopasuj do siebie</string>
+    <string name="onboarding_personal_body">Zmieniaj język i motyw w dowolnym momencie.</string>
+    <string name="onboarding_start">Rozpocznij</string>
+
+    <string name="iap_title">Przejdź na Premium</string>
+    <string name="iap_subtitle">Odblokuj wszystkie możliwości aplikacji.</string>
+    <string name="iap_benefit_no_ads">Bez reklam</string>
+    <string name="iap_benefit_all_features">Wszystkie funkcje odblokowane</string>
+    <string name="iap_benefit_support">Priorytetowa pomoc</string>
+    <string name="iap_weekly">Tygodniowo</string>
+    <string name="iap_monthly">Miesięcznie</string>
+    <string name="iap_yearly">Rocznie</string>
+    <string name="iap_lifetime">Na zawsze</string>
+    <string name="iap_free_trial">Bezpłatny okres próbny, dni: %1$d</string>
+    <string name="iap_continue_free">Kontynuuj za darmo</string>
+    <string name="iap_renew_note">Subskrypcje odnawiają się automatycznie. Anuluj w dowolnym momencie w Google Play.</string>
+    <string name="iap_restore">Przywróć</string>
+    <string name="iap_terms">Warunki korzystania</string>
+    <string name="iap_unavailable">Zakupy nie są jeszcze dostępne.</string>
+
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_language">Język</string>
+    <string name="settings_theme">Motyw</string>
+    <string name="settings_theme_system">Zgodnie z systemem</string>
+    <string name="settings_theme_light">Jasny</string>
+    <string name="settings_theme_dark">Ciemny</string>
+    <string name="settings_developer">Deweloper</string>
+    <string name="settings_advertisement">Reklamy</string>
+    <string name="settings_advertisement_info">Dzięki reklamom ta aplikacja jest bezpłatna. Przejdź na Premium, aby je usunąć.</string>
+    <string name="settings_privacy_policy">Polityka prywatności</string>
+    <string name="settings_version">Wersja %1$s</string>
+</resources>

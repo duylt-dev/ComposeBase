@@ -39,7 +39,7 @@ class SingleClickTest {
 
     private fun assertSpamRunsOnce(content: @Composable () -> Unit) {
         compose.setContent(content)
-        // One batch, so all taps land well inside the guard's interval.
+        /** One batch, so all taps land well inside the guard's interval. */
         compose.onNodeWithText(LABEL).performTouchInput { repeat(5) { click() } }
         compose.runOnIdle { assertEquals(1, clicks) }
     }

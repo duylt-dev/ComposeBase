@@ -1,28 +1,28 @@
 package pion.tech.composebase.feature.settings
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import pion.tech.composebase.BuildConfig
 import pion.tech.composebase.R
 import pion.tech.composebase.core.designsystem.component.AppTopBar
+import pion.tech.composebase.core.designsystem.component.SelectableRow
 import pion.tech.composebase.core.designsystem.theme.AppTheme
 import pion.tech.composebase.core.designsystem.theme.Spacing
 import pion.tech.composebase.domain.model.ThemeMode
@@ -44,39 +44,54 @@ internal fun SettingsScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        Column(modifier = Modifier.padding(innerPadding)) {
-            Text(
-                text = stringResource(R.string.settings_theme),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.small),
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(innerPadding),
+        ) {
+            SettingsMenu(onIntent)
+            HorizontalDivider()
+            ThemeSection(
+                themeMode = state.themeMode,
+                onSelect = { onIntent(SettingsIntent.ThemeModeClicked(it)) },
             )
-            Column(modifier = Modifier.selectableGroup()) {
-                ThemeMode.entries.forEach { mode ->
-                    ThemeModeRow(
-                        mode = mode,
-                        selected = mode == state.themeMode,
-                        onClick = { onIntent(SettingsIntent.ThemeModeClicked(mode)) },
-                    )
-                }
-            }
+            Text(
+                text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(Spacing.large),
+            )
         }
     }
+    state.dialog?.let { SettingsInfoDialog(dialog = it, onDismiss = { onIntent(SettingsIntent.DialogDismissed) }) }
 }
 
 @Composable
-private fun ThemeModeRow(mode: ThemeMode, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(Spacing.medium),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // The whole row is the click target.
-        RadioButton(selected = selected, onClick = null)
-        Text(text = stringResource(mode.labelRes), style = MaterialTheme.typography.bodyLarge)
+private fun ThemeSection(
+    themeMode: ThemeMode,
+    onSelect: (ThemeMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier) {
+        Text(
+            text = stringResource(R.string.settings_theme),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(
+                start = Spacing.medium,
+                end = Spacing.medium,
+                top = Spacing.medium,
+                bottom = Spacing.small,
+            ),
+        )
+        Column(modifier = Modifier.selectableGroup()) {
+            ThemeMode.entries.forEach { mode ->
+                SelectableRow(selected = mode == themeMode, onClick = { onSelect(mode) }) {
+                    Text(text = stringResource(mode.labelRes), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
     }
 }
 

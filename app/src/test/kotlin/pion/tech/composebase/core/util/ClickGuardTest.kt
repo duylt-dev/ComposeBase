@@ -1,10 +1,10 @@
 package pion.tech.composebase.core.util
 
-import kotlin.time.Duration.Companion.milliseconds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 class ClickGuardTest {
     private var time = 0L
@@ -26,6 +26,6 @@ class ClickGuardTest {
             time = it
             guard.tryClick()
         }
-        assertEquals(3, accepted) // at 0, 500 and 1000 ms
+        assertEquals("accepted at 0, 500 and 1000 ms", 3, accepted)
     }
 }

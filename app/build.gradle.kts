@@ -20,7 +20,7 @@ android {
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Must end with "/". Override it per build type when staging and production differ.
+        /** Must end with "/". Override it per build type when staging and production differ. */
         buildConfigField("String", "BASE_URL", "\"https://jsonplaceholder.typicode.com/\"")
     }
 
@@ -46,6 +46,18 @@ android {
         buildConfig = true
     }
 
+    /** Builds the language list of the system settings from the `values-*` folders. */
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    /** Play would deliver only the device language, and the language picker would change nothing. */
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
@@ -61,13 +73,19 @@ composeCompiler {
     stabilityConfigurationFiles.add(
         rootProject.layout.projectDirectory.file("compose-stability.conf"),
     )
+    /** `./gradlew :app:compileDebugKotlin -PcomposeReports --rerun` lists every unstable class and parameter. */
+    if (providers.gradleProperty("composeReports").isPresent) {
+        reportsDestination = layout.buildDirectory.dir("compose-reports")
+        metricsDestination = layout.buildDirectory.dir("compose-reports")
+    }
 }
 
 dependencies {
     implementation(project(":domain"))
-    // Only di/ may use :data. Screens and ViewModels depend on :domain.
+    /** Only di/ may use :data. Screens and ViewModels depend on :domain. */
     implementation(project(":data"))
 
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
@@ -99,3 +117,5 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso.core)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
+
+tasks.named("preBuild") { dependsOn(":installGitHooks") }

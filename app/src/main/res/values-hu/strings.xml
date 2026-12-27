@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Vissza</string>
+    <string name="common_close">Bezárás</string>
+    <string name="common_continue">Folytatás</string>
+    <string name="common_next">Tovább</string>
+    <string name="common_retry">Újra</string>
+
+    <string name="error_network">Nincs kapcsolat. Ellenőrizd a hálózatot, és próbáld újra.</string>
+    <string name="error_no_browser">Egyik alkalmazás sem tudja megnyitni ezt a linket.</string>
+    <string name="error_server">A szerver hibát jelzett (%1$d).</string>
+    <string name="error_unknown">Hiba történt.</string>
+
+    <string name="posts_title">Bejegyzések</string>
+    <string name="posts_empty">Még nincsenek bejegyzések.</string>
+
+    <string name="post_detail_title">Bejegyzés</string>
+    <string name="post_detail_not_found">Ez a bejegyzés már nem érhető el.</string>
+
+    <string name="language_title">Válassz nyelvet</string>
+
+    <string name="onboarding_welcome_title">Üdvözlünk</string>
+    <string name="onboarding_welcome_body">Minden, amire szükséged van, egyetlen egyszerű alkalmazásban.</string>
+    <string name="onboarding_offline_title">Offline is működik</string>
+    <string name="onboarding_offline_body">A mentett tartalom kapcsolat nélkül is elérhető.</string>
+    <string name="onboarding_personal_title">Szabd magadra</string>
+    <string name="onboarding_personal_body">Bármikor módosíthatod a nyelvet és a témát.</string>
+    <string name="onboarding_start">Kezdés</string>
+
+    <string name="iap_title">Váltás Premiumra</string>
+    <string name="iap_subtitle">Használd ki az alkalmazás minden lehetőségét.</string>
+    <string name="iap_benefit_no_ads">Nincsenek hirdetések</string>
+    <string name="iap_benefit_all_features">Minden funkció elérhető</string>
+    <string name="iap_benefit_support">Elsőbbségi támogatás</string>
+    <string name="iap_weekly">Heti</string>
+    <string name="iap_monthly">Havi</string>
+    <string name="iap_yearly">Éves</string>
+    <string name="iap_lifetime">Élethosszig</string>
+    <string name="iap_free_trial">Ingyenes próba, nap: %1$d</string>
+    <string name="iap_continue_free">Folytatás ingyen</string>
+    <string name="iap_renew_note">Az előfizetések automatikusan megújulnak. Bármikor lemondhatod a Google Playen.</string>
+    <string name="iap_restore">Visszaállítás</string>
+    <string name="iap_terms">Felhasználási feltételek</string>
+    <string name="iap_unavailable">A vásárlás még nem érhető el.</string>
+
+    <string name="settings_title">Beállítások</string>
+    <string name="settings_language">Nyelv</string>
+    <string name="settings_theme">Téma</string>
+    <string name="settings_theme_system">Rendszer szerint</string>
+    <string name="settings_theme_light">Világos</string>
+    <string name="settings_theme_dark">Sötét</string>
+    <string name="settings_developer">Fejlesztő</string>
+    <string name="settings_advertisement">Hirdetések</string>
+    <string name="settings_advertisement_info">A hirdetések segítenek ingyenesen tartani az alkalmazást. Az eltávolításukhoz válts Premiumra.</string>
+    <string name="settings_privacy_policy">Adatvédelmi irányelvek</string>
+    <string name="settings_version">Verzió: %1$s</string>
+</resources>

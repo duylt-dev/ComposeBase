@@ -5,13 +5,11 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 
-// AppNavHost uses these instead of navigate() and popBackStack().
-//
-// `from` is the screen that asks. Once it is no longer on top, its request is a repeated tap and is
-// ignored. Do not check for RESUMED instead: a screen returning from the background receives its
-// waiting effects while only STARTED, and the navigation would be lost.
-
-/** Opens [destination] on top of [from]. */
+/**
+ * Opens [destination] on top of [from].
+ *
+ * AppNavHost uses the functions of this file instead of `navigate()` and `popBackStack()`.
+ */
 fun NavHostController.navigateFrom(from: NavBackStackEntry, destination: Any) {
     if (isOnTop(from)) navigate(destination)
 }
@@ -46,5 +44,11 @@ fun NavHostController.switchTab(destination: Any) {
     }
 }
 
+/**
+ * False once the asking screen is no longer on top: its request is then a repeated tap.
+ *
+ * Do not check for RESUMED instead: a screen returning from the background receives its waiting
+ * effects while only STARTED, and the navigation would be lost.
+ */
 private fun NavHostController.isOnTop(entry: NavBackStackEntry): Boolean =
     currentBackStackEntry?.id == entry.id

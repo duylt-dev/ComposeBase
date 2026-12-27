@@ -1,12 +1,12 @@
 package pion.tech.composebase.feature.posts
 
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import pion.tech.composebase.core.mvi.MviViewModel
 import pion.tech.composebase.domain.model.toAppError
 import pion.tech.composebase.domain.usecase.ObservePostsUseCase
 import pion.tech.composebase.domain.usecase.RefreshPostsUseCase
+import javax.inject.Inject
 
 @HiltViewModel
 class PostsViewModel @Inject constructor(
@@ -31,7 +31,12 @@ class PostsViewModel @Inject constructor(
         }
     }
 
-    /** Without [force] the API is only called when the cache has expired. */
+    /**
+     * Without [force] the API is only called when the cache has expired.
+     *
+     * Waits for the first cache read: offline the API fails sooner, and `onError` has to know whether
+     * there are posts on screen. With posts the error is a snackbar, without them a full-screen message.
+     */
     private fun refresh(force: Boolean) {
         if (currentState.isRefreshing) return
         setState { copy(isRefreshing = true, error = null) }
@@ -39,11 +44,9 @@ class PostsViewModel @Inject constructor(
             onError = { throwable ->
                 val error = throwable.toAppError()
                 setState { copy(isRefreshing = false, error = error) }
-                // With cached posts on screen the error is a snackbar, not a full-screen message.
                 if (currentState.hasPosts) sendEffect(PostsEffect.ShowError(error))
             },
         ) {
-            // Offline the API fails before the cache is read, and onError has to know if there is one.
             state.first { it.posts != null }
             refreshPosts(force)
             setState { copy(isRefreshing = false) }

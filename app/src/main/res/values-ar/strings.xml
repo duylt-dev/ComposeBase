@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">رجوع</string>
+    <string name="common_close">إغلاق</string>
+    <string name="common_continue">متابعة</string>
+    <string name="common_next">التالي</string>
+    <string name="common_retry">إعادة المحاولة</string>
+
+    <string name="error_network">لا يوجد اتصال. تحقق من الشبكة وحاول مرة أخرى.</string>
+    <string name="error_no_browser">لا يوجد تطبيق يمكنه فتح هذا الرابط.</string>
+    <string name="error_server">أرجع الخادم خطأ (%1$d).</string>
+    <string name="error_unknown">حدث خطأ ما.</string>
+
+    <string name="posts_title">المنشورات</string>
+    <string name="posts_empty">لا توجد منشورات بعد.</string>
+
+    <string name="post_detail_title">المنشور</string>
+    <string name="post_detail_not_found">لم يعد هذا المنشور متاحًا.</string>
+
+    <string name="language_title">اختر لغتك</string>
+
+    <string name="onboarding_welcome_title">مرحبًا</string>
+    <string name="onboarding_welcome_body">كل ما تحتاجه في تطبيق واحد بسيط.</string>
+    <string name="onboarding_offline_title">يعمل دون اتصال</string>
+    <string name="onboarding_offline_body">يبقى المحتوى المحفوظ متاحًا دون اتصال.</string>
+    <string name="onboarding_personal_title">اجعله يناسبك</string>
+    <string name="onboarding_personal_body">غيّر اللغة والمظهر في أي وقت.</string>
+    <string name="onboarding_start">ابدأ الآن</string>
+
+    <string name="iap_title">الاشتراك في Premium</string>
+    <string name="iap_subtitle">افتح كل ما يقدمه التطبيق.</string>
+    <string name="iap_benefit_no_ads">بدون إعلانات</string>
+    <string name="iap_benefit_all_features">جميع الميزات متاحة</string>
+    <string name="iap_benefit_support">دعم ذو أولوية</string>
+    <string name="iap_weekly">أسبوعي</string>
+    <string name="iap_monthly">شهري</string>
+    <string name="iap_yearly">سنوي</string>
+    <string name="iap_lifetime">مدى الحياة</string>
+    <string name="iap_free_trial">فترة تجريبية مجانية، الأيام: %1$d</string>
+    <string name="iap_continue_free">المتابعة مجانًا</string>
+    <string name="iap_renew_note">تتجدد الاشتراكات تلقائيًا. يمكنك الإلغاء في أي وقت من Google Play.</string>
+    <string name="iap_restore">استعادة</string>
+    <string name="iap_terms">شروط الاستخدام</string>
+    <string name="iap_unavailable">عمليات الشراء غير متاحة بعد.</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_system">حسب النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_developer">المطوّر</string>
+    <string name="settings_advertisement">الإعلانات</string>
+    <string name="settings_advertisement_info">تساعد الإعلانات في إبقاء التطبيق مجانيًا. اشترك في Premium لإزالتها.</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_version">الإصدار %1$s</string>
+</resources>

@@ -1,9 +1,5 @@
 package pion.tech.composebase.data.cache
 
-import java.io.IOException
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -12,6 +8,10 @@ import pion.tech.composebase.data.testing.DirectTransactionRunner
 import pion.tech.composebase.data.testing.InMemoryCacheMetadataDao
 import pion.tech.composebase.data.testing.MutableClock
 import pion.tech.composebase.domain.model.AppException
+import java.io.IOException
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 
 class CacheRefresherTest {
 

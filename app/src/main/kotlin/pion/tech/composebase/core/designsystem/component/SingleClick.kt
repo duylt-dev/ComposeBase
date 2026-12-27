@@ -14,9 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import pion.tech.composebase.core.util.ClickGuard
 
-// Each component guards only itself. Buttons meant to be tapped fast (+/-, keypad) use Material directly.
-
-/** Wraps [onClick] so that rapid taps run it once. For components without an App* version. */
+/**
+ * Wraps [onClick] so that rapid taps run it once. For components without an App* version.
+ *
+ * Each component guards only itself. Buttons meant to be tapped fast (+/-, keypad) use Material directly.
+ */
 @Composable
 fun rememberSingleClick(onClick: () -> Unit): () -> Unit {
     val currentOnClick by rememberUpdatedState(onClick)

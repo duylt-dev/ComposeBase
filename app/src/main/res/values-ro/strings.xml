@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Înapoi</string>
+    <string name="common_close">Închide</string>
+    <string name="common_continue">Continuă</string>
+    <string name="common_next">Înainte</string>
+    <string name="common_retry">Încearcă din nou</string>
+
+    <string name="error_network">Nu există conexiune. Verifică rețeaua și încearcă din nou.</string>
+    <string name="error_no_browser">Nicio aplicație nu poate deschide acest link.</string>
+    <string name="error_server">Serverul a returnat o eroare (%1$d).</string>
+    <string name="error_unknown">Ceva nu a mers bine.</string>
+
+    <string name="posts_title">Postări</string>
+    <string name="posts_empty">Nu există încă postări.</string>
+
+    <string name="post_detail_title">Postare</string>
+    <string name="post_detail_not_found">Această postare nu mai este disponibilă.</string>
+
+    <string name="language_title">Alege limba</string>
+
+    <string name="onboarding_welcome_title">Bun venit</string>
+    <string name="onboarding_welcome_body">Tot ce ai nevoie într-o singură aplicație simplă.</string>
+    <string name="onboarding_offline_title">Funcționează offline</string>
+    <string name="onboarding_offline_body">Conținutul salvat rămâne disponibil fără conexiune.</string>
+    <string name="onboarding_personal_title">Adapteaz-o stilului tău</string>
+    <string name="onboarding_personal_body">Schimbă limba și tema oricând.</string>
+    <string name="onboarding_start">Începe</string>
+
+    <string name="iap_title">Treci la Premium</string>
+    <string name="iap_subtitle">Deblochează tot ce poate face aplicația.</string>
+    <string name="iap_benefit_no_ads">Fără reclame</string>
+    <string name="iap_benefit_all_features">Toate funcțiile deblocate</string>
+    <string name="iap_benefit_support">Asistență prioritară</string>
+    <string name="iap_weekly">Săptămânal</string>
+    <string name="iap_monthly">Lunar</string>
+    <string name="iap_yearly">Anual</string>
+    <string name="iap_lifetime">Pe viață</string>
+    <string name="iap_free_trial">Perioadă gratuită, zile: %1$d</string>
+    <string name="iap_continue_free">Continuă gratuit</string>
+    <string name="iap_renew_note">Abonamentele se reînnoiesc automat. Anulează oricând în Google Play.</string>
+    <string name="iap_restore">Restabilește</string>
+    <string name="iap_terms">Termeni de utilizare</string>
+    <string name="iap_unavailable">Achizițiile nu sunt încă disponibile.</string>
+
+    <string name="settings_title">Setări</string>
+    <string name="settings_language">Limbă</string>
+    <string name="settings_theme">Temă</string>
+    <string name="settings_theme_system">Ca sistemul</string>
+    <string name="settings_theme_light">Luminoasă</string>
+    <string name="settings_theme_dark">Întunecată</string>
+    <string name="settings_developer">Dezvoltator</string>
+    <string name="settings_advertisement">Publicitate</string>
+    <string name="settings_advertisement_info">Reclamele ajută aplicația să rămână gratuită. Treci la Premium pentru a le elimina.</string>
+    <string name="settings_privacy_policy">Politica de confidențialitate</string>
+    <string name="settings_version">Versiunea %1$s</string>
+</resources>

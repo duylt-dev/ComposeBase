@@ -12,8 +12,6 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import java.time.Clock
-import javax.inject.Singleton
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import pion.tech.composebase.data.local.AppDatabase
@@ -26,14 +24,19 @@ import pion.tech.composebase.data.remote.api.PostApiService
 import pion.tech.composebase.data.remote.createJson
 import pion.tech.composebase.data.remote.createOkHttpClient
 import pion.tech.composebase.data.remote.createRetrofit
+import pion.tech.composebase.data.repository.LanguageRepositoryImpl
 import pion.tech.composebase.data.repository.PostRepositoryImpl
+import pion.tech.composebase.data.repository.SamplePremiumRepository
 import pion.tech.composebase.data.repository.SettingsRepositoryImpl
+import pion.tech.composebase.domain.repository.LanguageRepository
 import pion.tech.composebase.domain.repository.PostRepository
+import pion.tech.composebase.domain.repository.PremiumRepository
 import pion.tech.composebase.domain.repository.SettingsRepository
 import retrofit2.Retrofit
+import java.time.Clock
+import javax.inject.Singleton
 
-// :app must also provide NetworkConfig and CacheConfig.
-
+/** :app must also provide [NetworkConfig] and `CacheConfig`. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal object NetworkModule {
@@ -70,7 +73,7 @@ internal object LocalModule {
     @Provides
     fun provideCacheMetadataDao(database: AppDatabase): CacheMetadataDao = database.cacheMetadataDao()
 
-    // Must stay a singleton: DataStore throws when one file has two instances.
+    /** Must stay a singleton: DataStore throws when one file has two instances. */
     @Provides
     @Singleton
     fun provideDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
@@ -93,4 +96,10 @@ internal interface BindingModule {
     @Binds
     @Singleton
     fun bindSettingsRepository(impl: SettingsRepositoryImpl): SettingsRepository
+
+    @Binds
+    fun bindLanguageRepository(impl: LanguageRepositoryImpl): LanguageRepository
+
+    @Binds
+    fun bindPremiumRepository(impl: SamplePremiumRepository): PremiumRepository
 }

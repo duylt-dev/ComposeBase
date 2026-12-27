@@ -43,4 +43,15 @@ class SettingsViewModelTest {
         }
         assertEquals(ThemeMode.SYSTEM, viewModel.state.value.themeMode)
     }
+
+    @Test
+    fun `an info row opens its dialog and dismissing closes it`() {
+        val viewModel = viewModel()
+
+        viewModel.onIntent(SettingsIntent.DeveloperClicked)
+        assertEquals(SettingsDialog.DEVELOPER, viewModel.state.value.dialog)
+
+        viewModel.onIntent(SettingsIntent.DialogDismissed)
+        assertEquals(null, viewModel.state.value.dialog)
+    }
 }

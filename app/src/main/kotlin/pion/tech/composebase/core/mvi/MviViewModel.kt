@@ -32,7 +32,7 @@ abstract class MviViewModel<S : UiState, I : UiIntent, E : UiEffect>(
     private val _state = MutableStateFlow(initialState)
     val state: StateFlow<S> = _state.asStateFlow()
 
-    // A Channel, not a SharedFlow: effects sent while the screen is stopped wait for it to return.
+    /** A Channel, not a SharedFlow: effects sent while the screen is stopped wait for it to return. */
     private val _effects = Channel<E>(Channel.BUFFERED)
     val effects: Flow<E> = _effects.receiveAsFlow()
 

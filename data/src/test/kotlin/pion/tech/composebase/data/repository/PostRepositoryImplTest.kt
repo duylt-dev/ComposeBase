@@ -1,6 +1,5 @@
 package pion.tech.composebase.data.repository
 
-import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -28,6 +27,7 @@ import pion.tech.composebase.data.testing.MutableClock
 import pion.tech.composebase.domain.model.AppError
 import pion.tech.composebase.domain.model.AppException
 import pion.tech.composebase.domain.model.Post
+import kotlin.time.Duration.Companion.minutes
 
 /** Runs the real Retrofit stack against a local server; only the DAO is replaced. */
 class PostRepositoryImplTest {

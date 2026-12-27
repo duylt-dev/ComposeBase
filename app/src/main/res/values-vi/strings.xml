@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Compose Base</string>
-
     <string name="common_back">Quay lại</string>
+    <string name="common_close">Đóng</string>
+    <string name="common_continue">Tiếp tục</string>
+    <string name="common_next">Tiếp</string>
     <string name="common_retry">Thử lại</string>
 
     <string name="error_network">Không có kết nối. Kiểm tra mạng rồi thử lại.</string>
+    <string name="error_no_browser">Không có ứng dụng nào mở được liên kết này.</string>
     <string name="error_server">Máy chủ trả về lỗi (%1$d).</string>
     <string name="error_unknown">Đã có lỗi xảy ra.</string>
 
@@ -15,9 +17,41 @@
     <string name="post_detail_title">Bài viết</string>
     <string name="post_detail_not_found">Bài viết này không còn nữa.</string>
 
+    <string name="language_title">Chọn ngôn ngữ</string>
+
+    <string name="onboarding_welcome_title">Chào mừng bạn</string>
+    <string name="onboarding_welcome_body">Mọi thứ bạn cần trong một ứng dụng đơn giản.</string>
+    <string name="onboarding_offline_title">Dùng được khi mất mạng</string>
+    <string name="onboarding_offline_body">Nội dung đã lưu vẫn xem được khi không có kết nối.</string>
+    <string name="onboarding_personal_title">Theo ý bạn</string>
+    <string name="onboarding_personal_body">Đổi ngôn ngữ và giao diện bất cứ lúc nào.</string>
+    <string name="onboarding_start">Bắt đầu</string>
+
+    <string name="iap_title">Nâng cấp Premium</string>
+    <string name="iap_subtitle">Mở khoá mọi tính năng của ứng dụng.</string>
+    <string name="iap_benefit_no_ads">Không quảng cáo</string>
+    <string name="iap_benefit_all_features">Mở khoá mọi tính năng</string>
+    <string name="iap_benefit_support">Ưu tiên hỗ trợ</string>
+    <string name="iap_weekly">Hằng tuần</string>
+    <string name="iap_monthly">Hằng tháng</string>
+    <string name="iap_yearly">Hằng năm</string>
+    <string name="iap_lifetime">Trọn đời</string>
+    <string name="iap_free_trial">Số ngày dùng thử miễn phí: %1$d</string>
+    <string name="iap_continue_free">Tiếp tục miễn phí</string>
+    <string name="iap_renew_note">Gói đăng ký tự động gia hạn. Huỷ bất cứ lúc nào trong Google Play.</string>
+    <string name="iap_restore">Khôi phục</string>
+    <string name="iap_terms">Điều khoản sử dụng</string>
+    <string name="iap_unavailable">Chưa thể mua hàng.</string>
+
     <string name="settings_title">Cài đặt</string>
+    <string name="settings_language">Ngôn ngữ</string>
     <string name="settings_theme">Giao diện</string>
     <string name="settings_theme_system">Theo hệ thống</string>
     <string name="settings_theme_light">Sáng</string>
     <string name="settings_theme_dark">Tối</string>
+    <string name="settings_developer">Nhà phát triển</string>
+    <string name="settings_advertisement">Quảng cáo</string>
+    <string name="settings_advertisement_info">Quảng cáo giúp ứng dụng luôn miễn phí. Nâng cấp Premium để gỡ quảng cáo.</string>
+    <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="settings_version">Phiên bản %1$s</string>
 </resources>

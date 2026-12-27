@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Πίσω</string>
+    <string name="common_close">Κλείσιμο</string>
+    <string name="common_continue">Συνέχεια</string>
+    <string name="common_next">Επόμενο</string>
+    <string name="common_retry">Δοκιμάστε ξανά</string>
+
+    <string name="error_network">Δεν υπάρχει σύνδεση. Ελέγξτε το δίκτυο και δοκιμάστε ξανά.</string>
+    <string name="error_no_browser">Καμία εφαρμογή δεν μπορεί να ανοίξει αυτόν τον σύνδεσμο.</string>
+    <string name="error_server">Ο διακομιστής επέστρεψε σφάλμα (%1$d).</string>
+    <string name="error_unknown">Κάτι πήγε στραβά.</string>
+
+    <string name="posts_title">Αναρτήσεις</string>
+    <string name="posts_empty">Δεν υπάρχουν ακόμη αναρτήσεις.</string>
+
+    <string name="post_detail_title">Ανάρτηση</string>
+    <string name="post_detail_not_found">Αυτή η ανάρτηση δεν είναι πλέον διαθέσιμη.</string>
+
+    <string name="language_title">Επιλέξτε γλώσσα</string>
+
+    <string name="onboarding_welcome_title">Καλώς ορίσατε</string>
+    <string name="onboarding_welcome_body">Όλα όσα χρειάζεστε σε μία απλή εφαρμογή.</string>
+    <string name="onboarding_offline_title">Λειτουργεί εκτός σύνδεσης</string>
+    <string name="onboarding_offline_body">Το αποθηκευμένο περιεχόμενο είναι διαθέσιμο και χωρίς σύνδεση.</string>
+    <string name="onboarding_personal_title">Προσαρμόστε την</string>
+    <string name="onboarding_personal_body">Αλλάξτε γλώσσα και θέμα όποτε θέλετε.</string>
+    <string name="onboarding_start">Ξεκινήστε</string>
+
+    <string name="iap_title">Αποκτήστε Premium</string>
+    <string name="iap_subtitle">Ξεκλειδώστε όλες τις δυνατότητες της εφαρμογής.</string>
+    <string name="iap_benefit_no_ads">Χωρίς διαφημίσεις</string>
+    <string name="iap_benefit_all_features">Όλες οι λειτουργίες ξεκλείδωτες</string>
+    <string name="iap_benefit_support">Υποστήριξη κατά προτεραιότητα</string>
+    <string name="iap_weekly">Εβδομαδιαία</string>
+    <string name="iap_monthly">Μηνιαία</string>
+    <string name="iap_yearly">Ετήσια</string>
+    <string name="iap_lifetime">Εφ\' όρου ζωής</string>
+    <string name="iap_free_trial">Δωρεάν δοκιμή, ημέρες: %1$d</string>
+    <string name="iap_continue_free">Συνέχεια δωρεάν</string>
+    <string name="iap_renew_note">Οι συνδρομές ανανεώνονται αυτόματα. Ακυρώστε όποτε θέλετε στο Google Play.</string>
+    <string name="iap_restore">Επαναφορά</string>
+    <string name="iap_terms">Όροι χρήσης</string>
+    <string name="iap_unavailable">Οι αγορές δεν είναι ακόμη διαθέσιμες.</string>
+
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_language">Γλώσσα</string>
+    <string name="settings_theme">Θέμα</string>
+    <string name="settings_theme_system">Όπως το σύστημα</string>
+    <string name="settings_theme_light">Ανοιχτό</string>
+    <string name="settings_theme_dark">Σκούρο</string>
+    <string name="settings_developer">Προγραμματιστής</string>
+    <string name="settings_advertisement">Διαφημίσεις</string>
+    <string name="settings_advertisement_info">Οι διαφημίσεις βοηθούν την εφαρμογή να παραμένει δωρεάν. Αποκτήστε Premium για να τις καταργήσετε.</string>
+    <string name="settings_privacy_policy">Πολιτική απορρήτου</string>
+    <string name="settings_version">Έκδοση %1$s</string>
+</resources>

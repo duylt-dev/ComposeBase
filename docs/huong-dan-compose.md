@@ -131,7 +131,8 @@ Modifier.padding(16.dp).singleClickable { }   // Phần padding không bấm đ�
 - [ ] Nút dùng `App*` hoặc `singleClickable`, trừ nút cần bấm nhanh.
 - [ ] Việc gửi dữ liệu có cờ loading trong ViewModel, và `onError` tắt cờ đó.
 - [ ] Không gọi API hay chuyển màn hình trực tiếp trong thân composable.
-- [ ] `LazyColumn` có `key`.
+- [ ] `LazyColumn` có `key`; đã đọc [quy tắc hiệu năng](huong-dan-hieu-nang.md).
 - [ ] Màu, chữ, khoảng cách lấy từ theme và `Spacing`.
 - [ ] Có preview, xem được ở cả giao diện sáng và tối.
+- [ ] Chuỗi mới có đủ trong 24 ngôn ngữ; đã xem thử màn hình bằng tiếng Ả Rập (phải sang trái).
 - [ ] Đã xoay màn hình, và đã đưa app xuống nền rồi mở lại.

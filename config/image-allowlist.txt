@@ -1,0 +1,4 @@
+# PNG or JPG files that may stay in res/, one path from the project root per line.
+# Say why above each one. Example:
+#   The store requires this exact file.
+#   app/src/main/res/drawable-nodpi/partner_logo.png

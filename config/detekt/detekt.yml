@@ -1,0 +1,88 @@
+# On top of detekt's defaults (buildUponDefaultConfig). Explained in docs/huong-dan-lint.md.
+
+pion:
+  active: true
+  DocumentationCommentOnly:
+    active: true
+  MaxFileCodeLines:
+    active: true
+    maxLines: 200
+  LayerBoundary:
+    active: true
+    excludes: ['**/lint-rules/**', '**/test/**', '**/androidTest/**', '**/*.kts']
+    # Rename it together with the package.
+    rootPackage: 'pion.tech.composebase'
+  MviContract:
+    active: true
+    excludes: ['**/lint-rules/**', '**/test/**', '**/androidTest/**']
+  MviViewModelShape:
+    active: true
+    excludes: ['**/lint-rules/**', '**/test/**', '**/androidTest/**']
+  MviScreenPurity:
+    active: true
+    excludes: ['**/lint-rules/**', '**/test/**', '**/androidTest/**']
+  LazyItemsNeedKey:
+    active: true
+
+# The measurable part of SOLID: one job per class, small interfaces, few dependencies.
+complexity:
+  LargeClass:
+    allowedLines: 200
+  LongMethod:
+    allowedLines: 60
+    ignoreAnnotated: ['Test']
+  LongParameterList:
+    allowedFunctionParameters: 6
+    allowedConstructorParameters: 6
+    ignoreDefaultParameters: true
+  TooManyFunctions:
+    allowedFunctionsPerInterface: 8
+    ignorePrivate: true
+    ignoreAnnotatedFunctions: ['Preview', 'PreviewLightDark']
+
+exceptions:
+  # MviViewModel.launchSafely and apiCall are the two places that turn any failure into state.
+  TooGenericExceptionCaught:
+    excludes: ['**/core/mvi/MviViewModel.kt', '**/data/remote/ApiCall.kt', '**/test/**', '**/androidTest/**']
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  # Route files hold one function; helpers such as SingleClick.kt group several.
+  MatchingDeclarationName:
+    active: true
+    mustBeFirst: false
+
+style:
+  ForbiddenImport:
+    active: true
+    forbiddenImports:
+      - value: 'androidx.compose.runtime.collectAsState'
+        reason: 'Use collectAsStateWithLifecycle: it stops collecting in the background.'
+      - value: 'androidx.compose.runtime.toMutableStateList'
+        reason: 'Lists live in UiState.'
+      - value: 'androidx.compose.material.*'
+        reason: 'The app uses Material 3.'
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreNamedArgument: true
+    ignoreAnnotated: ['Preview', 'PreviewLightDark']
+  ReturnCount:
+    max: 3
+    excludeGuardClauses: true
+  StringShouldBeRawString:
+    active: false
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview', 'PreviewLightDark']
+
+# Formatting. `./gradlew detekt --auto-correct` fixes these. Off: rules that only rewrap correct code.
+ktlint:
+  BlankLineBetweenWhenConditions:
+    active: false
+  ClassSignature:
+    active: false
+  FunctionSignature:
+    active: false
+  # Documentation comments are the only ones allowed, so they may also sit inside a body.
+  Kdoc:
+    active: false
