@@ -37,7 +37,7 @@ internal fun MainActivityRule.passOpeningFlow() {
 internal fun MainActivityRule.pickEnglish() {
     awaitText(ENGLISH)
     onAllNodesWithText(ENGLISH)[0].performClick()
-    onNodeWithText(text(R.string.common_continue)).performClick()
+    onNodeWithContentDescription(text(R.string.common_continue)).performClick()
     awaitText(ENGLISH_WELCOME)
 }
 

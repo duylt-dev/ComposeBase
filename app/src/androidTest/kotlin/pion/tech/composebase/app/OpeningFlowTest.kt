@@ -68,7 +68,7 @@ class OpeningFlowTest {
         compose.waitForIdle()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(nativeName))
         compose.onAllNodes(hasText(nativeName))[0].performClick()
-        compose.onNodeWithText(compose.text(continueLabel)).performClick()
+        compose.onNodeWithContentDescription(compose.text(continueLabel)).performClick()
     }
 
     private companion object {

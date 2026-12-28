@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import pion.tech.composebase.core.ads.preloadNativeAd
 import pion.tech.composebase.core.mvi.CollectEffects
 
 /** Without [onNavigateBack], as in the first-open flow, there is no back button. */
@@ -19,6 +20,7 @@ fun LanguageRoute(
 
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
+            is LanguageEffect.PreloadAd -> preloadNativeAd(effect.placement)
             LanguageEffect.NavigateNext -> onFinish()
             LanguageEffect.NavigateBack -> onNavigateBack?.invoke()
         }

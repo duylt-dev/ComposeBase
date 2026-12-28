@@ -9,9 +9,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import pion.tech.composebase.domain.usecase.GetLanguagesUseCase
-import pion.tech.composebase.domain.usecase.GetSelectedLanguageUseCase
-import pion.tech.composebase.domain.usecase.SetLanguageUseCase
 import pion.tech.composebase.testing.FakeLanguageRepository
 import pion.tech.composebase.testing.MainDispatcherRule
 
@@ -20,16 +17,10 @@ class LanguageViewModelTest {
     @get:Rule
     val mainDispatcher = MainDispatcherRule()
 
-    private fun viewModel(repository: FakeLanguageRepository) = LanguageViewModel(
-        GetLanguagesUseCase(repository),
-        GetSelectedLanguageUseCase(repository),
-        SetLanguageUseCase(repository),
-    )
-
     @Test
     fun `nothing is picked on the first open and continue does nothing`() {
         val repository = FakeLanguageRepository()
-        val viewModel = viewModel(repository)
+        val viewModel = createLanguageViewModel(repository)
 
         viewModel.onIntent(LanguageIntent.ContinueClicked)
 
@@ -40,13 +31,13 @@ class LanguageViewModelTest {
 
     @Test
     fun `the saved language is picked on later opens`() {
-        assertEquals("vi", viewModel(FakeLanguageRepository("vi")).state.value.selectedTag)
+        assertEquals("vi", createLanguageViewModel(FakeLanguageRepository("vi")).state.value.selectedTag)
     }
 
     @Test
     fun `continue saves the picked language, then navigates`() = runTest {
         val repository = FakeLanguageRepository()
-        val viewModel = viewModel(repository)
+        val viewModel = createLanguageViewModel(repository)
 
         viewModel.effects.test {
             viewModel.onIntent(LanguageIntent.LanguageClicked("vi"))
@@ -59,7 +50,7 @@ class LanguageViewModelTest {
     @Test
     fun `continue is ignored while saving`() {
         val repository = FakeLanguageRepository("en").apply { saveResult = CompletableDeferred() }
-        val viewModel = viewModel(repository)
+        val viewModel = createLanguageViewModel(repository)
 
         repeat(3) { viewModel.onIntent(LanguageIntent.ContinueClicked) }
 
@@ -72,7 +63,7 @@ class LanguageViewModelTest {
         val repository = FakeLanguageRepository("en").apply {
             saveResult = CompletableDeferred<Unit>().apply { completeExceptionally(IllegalStateException()) }
         }
-        val viewModel = viewModel(repository)
+        val viewModel = createLanguageViewModel(repository)
 
         viewModel.effects.test {
             viewModel.onIntent(LanguageIntent.ContinueClicked)
