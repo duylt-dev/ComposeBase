@@ -1,5 +1,8 @@
 package pion.tech.composebase.feature.splash
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import app.cash.turbine.TurbineTestContext
 import app.cash.turbine.test
 import kotlinx.coroutines.CompletableDeferred
@@ -99,6 +102,28 @@ class SplashNativeAfterInterstitialTest {
             expectNoEvents()
 
             passTime(1.milliseconds)
+            assertEquals(SplashEffect.NavigateNext, awaitItem())
+        }
+    }
+
+    /** The library removes the ad with its activity and reports nothing. */
+    @Test
+    fun `a rotation while the native ad is open does not block the app`() = runTest {
+        val activity =
+            object : LifecycleOwner {
+                override val lifecycle = LifecycleRegistry.createUnsafe(this)
+            }
+        activity.lifecycle.currentState = Lifecycle.State.RESUMED
+        viewModel.effects.test {
+            closeInterstitial(this@runTest)
+            viewModel.onIntent(SplashIntent.AdOpened(SplashAdFormat.NATIVE_INTERSTITIAL))
+            activity.lifecycle.runOnDestroy {
+                viewModel.onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.NATIVE_INTERSTITIAL))
+            }
+            passTime(LONG_TIME)
+            expectNoEvents()
+
+            activity.lifecycle.currentState = Lifecycle.State.DESTROYED
             assertEquals(SplashEffect.NavigateNext, awaitItem())
         }
     }

@@ -5,6 +5,9 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import com.pion.libads.adhelper.getDisplayConfig
 import com.pion.libads.adhelper.loadNativeInterstitialAd
 import com.pion.libads.adhelper.showInterstitialAd
@@ -80,10 +83,27 @@ private fun showSplashAdByFormat(
                 activity = activity,
                 timeout = SplashViewModel.NATIVE_LOAD_TIMEOUT.inWholeMilliseconds,
                 isShowLoadingDialog = false,
-                onAdShow = onAdShow,
+                onAdShow = {
+                    onAdShow()
+                    (activity as? LifecycleOwner)?.lifecycle?.runOnDestroy {
+                        onIntent(SplashIntent.AdClosedOrFailed(format))
+                    }
+                },
                 onAdDone = onAdDone,
             )
     }
+}
+
+/**
+ * The native ad is a dialog of the activity. When a rotation destroys the activity, the library removes the ad and
+ * reports nothing, so without this the splash would never end.
+ */
+internal fun Lifecycle.runOnDestroy(action: () -> Unit) {
+    addObserver(
+        object : DefaultLifecycleObserver {
+            override fun onDestroy(owner: LifecycleOwner) = action()
+        },
+    )
 }
 
 /** Loads while the interstitial is open, so the native ad follows without a wait. Loads nothing when it is off. */
