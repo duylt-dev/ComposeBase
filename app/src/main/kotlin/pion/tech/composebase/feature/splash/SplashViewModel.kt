@@ -47,7 +47,10 @@ class SplashViewModel @Inject constructor(
     override fun onIntent(intent: SplashIntent) {
         launchSafely {
             when (intent) {
-                is SplashIntent.AdLoadStarted -> startAdCallbackTimeout()
+                is SplashIntent.AdLoadStarted -> {
+                    if (intent.format == SplashAdFormat.NATIVE_INTERSTITIAL) isNativeRequested = true
+                    startAdCallbackTimeout()
+                }
                 is SplashIntent.AdOpened -> adCallbackTimeoutJob?.cancel()
                 is SplashIntent.AdClosedOrFailed -> showNextAdOrLeaveSplash(closedAd = intent.format)
             }

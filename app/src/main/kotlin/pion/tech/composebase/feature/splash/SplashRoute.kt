@@ -9,6 +9,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.pion.libads.adhelper.getDisplayConfig
+import com.pion.libads.adhelper.isAdReadyToShow
 import com.pion.libads.adhelper.loadNativeInterstitialAd
 import com.pion.libads.adhelper.showInterstitialAd
 import com.pion.libads.adhelper.showNativeInterstitialAd
@@ -40,6 +41,9 @@ fun SplashRoute(
 /**
  * Asks the ads library to load the ad of [format] and show it over [activity], then reports each step through
  * [onIntent]. `onAdDone` also follows a failure, so `onAdFailed` is not needed.
+ *
+ * A native ad that is ready opens under the interstitial, so closing that one uncovers it and not the splash. One that
+ * is still loading waits for the view model, which asks for it when the interstitial is closed.
  */
 private fun showSplashAdByFormat(
     activity: Activity?,
@@ -73,7 +77,12 @@ private fun showSplashAdByFormat(
                 activity = activity,
                 timeout = timeout,
                 isShowLoadingDialog = false,
-                onAdShow = onAdShow,
+                onAdShow = {
+                    onAdShow()
+                    if (isAdReadyToShow(AdPlacements.SPLASH_AFTER_INTER_NATIVE_SPACE)) {
+                        showSplashAdByFormat(activity, SplashAdFormat.NATIVE_INTERSTITIAL, onIntent)
+                    }
+                },
                 onAdDone = onAdDone,
             )
         }

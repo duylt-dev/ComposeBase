@@ -68,6 +68,22 @@ class SplashNativeAfterInterstitialTest {
     }
 
     @Test
+    fun `a native ad opened under the interstitial is not asked for again`() = runTest {
+        viewModel.effects.test {
+            requestInterstitial(this@runTest)
+            viewModel.onIntent(SplashIntent.AdOpened(SplashAdFormat.INTERSTITIAL))
+            viewModel.onIntent(SplashIntent.AdLoadStarted(SplashAdFormat.NATIVE_INTERSTITIAL))
+            viewModel.onIntent(SplashIntent.AdOpened(SplashAdFormat.NATIVE_INTERSTITIAL))
+            viewModel.onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.INTERSTITIAL))
+            passTime(LONG_TIME)
+            expectNoEvents()
+
+            viewModel.onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.NATIVE_INTERSTITIAL))
+            assertEquals(SplashEffect.NavigateNext, awaitItem())
+        }
+    }
+
+    @Test
     fun `a repeated callback asks for one native ad`() = runTest {
         viewModel.effects.test {
             closeInterstitial(this@runTest)
