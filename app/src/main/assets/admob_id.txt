@@ -1,0 +1,17 @@
+{
+  "network": "google",
+  "appId": "ca-app-pub-3940256099942544~3347511713",
+  "package": "pion.tech.composebase",
+  "listAds": [
+    {
+      "spaceName": "splash_openad",
+      "adsType": "open_app",
+      "id": "ca-app-pub-3940256099942544/9257395921"
+    },
+    {
+      "spaceName": "splash_interstitial",
+      "adsType": "interstitial",
+      "id": "ca-app-pub-3940256099942544/1033173712"
+    }
+  ]
+}

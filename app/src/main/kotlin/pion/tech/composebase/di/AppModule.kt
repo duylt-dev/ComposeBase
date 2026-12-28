@@ -6,6 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import pion.tech.composebase.BuildConfig
 import pion.tech.composebase.app.GlobalApp
+import pion.tech.composebase.data.ads.AdsConfig
 import pion.tech.composebase.data.cache.CacheConfig
 import pion.tech.composebase.data.remote.NetworkConfig
 
@@ -21,4 +22,6 @@ object AppModule {
     @Provides
     fun provideCacheConfig() =
         CacheConfig(isEnabled = !BuildConfig.DEBUG, defaultMaxAge = GlobalApp.CACHE_MAX_AGE)
+
+    @Provides fun provideAdsConfig() = AdsConfig(admobAppId = BuildConfig.ADMOB_APP_ID, isDebug = BuildConfig.DEBUG)
 }

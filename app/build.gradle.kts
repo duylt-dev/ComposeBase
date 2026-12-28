@@ -6,7 +6,22 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.google.services) apply false
 }
+
+/** Ads and the consent form would cover the screens that the tests on a device look for. */
+val isUiTest =
+    gradle.startParameter.taskNames.run {
+        any { "AndroidTest" in it || "connectedCheck" in it } && none { "Release" in it }
+    }
+
+/** Without the file the app still builds and runs. It only has no ads. */
+if (!isUiTest && file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+}
+
+/** Google's test app ID. A real app replaces it, together with the IDs in assets/admob_id.txt. */
+val admobAppId = "ca-app-pub-3940256099942544~3347511713"
 
 android {
     namespace = "pion.tech.composebase"
@@ -22,6 +37,9 @@ android {
 
         /** Must end with "/". Override it per build type when staging and production differ. */
         buildConfigField("String", "BASE_URL", "\"https://jsonplaceholder.typicode.com/\"")
+
+        buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
+        manifestPlaceholders["admobAppId"] = admobAppId
     }
 
     buildTypes {
@@ -107,6 +125,7 @@ dependencies {
     implementation(libs.hilt.lifecycle.viewmodel.compose)
     ksp(libs.hilt.compiler)
     implementation(libs.timber)
+    implementation(libs.dolphin.ads)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
 

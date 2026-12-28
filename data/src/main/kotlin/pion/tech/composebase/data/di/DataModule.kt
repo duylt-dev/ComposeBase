@@ -24,9 +24,11 @@ import pion.tech.composebase.data.remote.api.PostApiService
 import pion.tech.composebase.data.remote.createJson
 import pion.tech.composebase.data.remote.createOkHttpClient
 import pion.tech.composebase.data.remote.createRetrofit
+import pion.tech.composebase.data.repository.AdsRepositoryImpl
 import pion.tech.composebase.data.repository.LanguageRepositoryImpl
 import pion.tech.composebase.data.repository.PostRepositoryImpl
 import pion.tech.composebase.data.repository.SettingsRepositoryImpl
+import pion.tech.composebase.domain.repository.AdsRepository
 import pion.tech.composebase.domain.repository.LanguageRepository
 import pion.tech.composebase.domain.repository.PostRepository
 import pion.tech.composebase.domain.repository.SettingsRepository
@@ -34,7 +36,7 @@ import retrofit2.Retrofit
 import java.time.Clock
 import javax.inject.Singleton
 
-/** :app must also provide [NetworkConfig] and `CacheConfig`. */
+/** :app must also provide [NetworkConfig], `CacheConfig` and `AdsConfig`. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal object NetworkModule {
@@ -95,6 +97,9 @@ internal interface BindingModule {
     @Singleton
     fun bindSettingsRepository(impl: SettingsRepositoryImpl): SettingsRepository
 
-    @Binds
-    fun bindLanguageRepository(impl: LanguageRepositoryImpl): LanguageRepository
+    /** Must stay a singleton: it remembers whether the ads library was initialized. */
+    @Binds @Singleton
+    fun bindAdsRepository(impl: AdsRepositoryImpl): AdsRepository
+
+    @Binds fun bindLanguageRepository(impl: LanguageRepositoryImpl): LanguageRepository
 }

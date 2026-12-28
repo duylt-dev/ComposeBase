@@ -64,7 +64,7 @@ Code nằm trong module `:lint-rules`, bật tắt trong `config/detekt/detekt.y
 
 Kiểm tra key dựa trên mẫu chữ nên không bắt được mọi trường hợp. Quyền do thư viện tự thêm cũng không bị phát hiện; người duyệt cần để ý khi có thư viện mới.
 
-`checkStoreReady` chạy trước `bundleRelease`: chặn khi còn dữ liệu trong `:mock`, chuỗi nháp hoặc địa chỉ mẫu.
+`checkStoreReady` chạy trước `bundleRelease`: chặn khi còn dữ liệu trong `:mock`, chuỗi nháp, địa chỉ mẫu, mã quảng cáo test của Google, hoặc khi thiếu `app/google-services.json`.
 
 ### Clean Architecture
 

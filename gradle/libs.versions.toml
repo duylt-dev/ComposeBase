@@ -24,6 +24,9 @@ room = "2.8.5"
 # 3.7 needs Compose 1.13 and compileSdk 37.1. Raise it together with composeBom.
 coil = "3.6.3"
 coroutines = "1.11.0"
+dolphinAds = "1.0.4-alpha38"
+googleServices = "4.6.0"
+ump = "4.0.0"
 hilt = "2.61"
 hiltCompose = "1.4.0"
 javaxInject = "1"
@@ -64,6 +67,9 @@ androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 
+dolphin-ads = { module = "com.github.piontech96:Dolphin-Ads", version.ref = "dolphinAds" }
+ump = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
+
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 hilt-lifecycle-viewmodel-compose = { module = "androidx.hilt:hilt-lifecycle-viewmodel-compose", version.ref = "hiltCompose" }
@@ -97,6 +103,7 @@ turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

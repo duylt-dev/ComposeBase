@@ -1,0 +1,22 @@
+{
+  "disableAllConfig": false,
+  "disableOpenApp": false,
+  "disableInterstitial": false,
+  "disableNative": false,
+  "disableNativeFullScreen": false,
+  "disableNativeInterstitial": false,
+  "disableBanner": false,
+  "disableBannerAdaptive": false,
+  "disableBannerLarge": false,
+  "disableBannerInline": false,
+  "disableBannerCollapsible": false,
+  "disableRewardVideo": false,
+  "disableRewardInter": false,
+  "listConfig": [
+    {
+      "configName": "splash",
+      "isOn": true,
+      "type": "open_app"
+    }
+  ]
+}

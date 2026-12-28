@@ -1,6 +1,7 @@
 package pion.tech.composebase.lint.guard
 
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -12,6 +13,8 @@ class GuardrailsTest {
 
     private fun write(path: String, text: String) =
         File(folder.root, path).apply { parentFile.mkdirs() }.writeText(text)
+
+    @Before fun addFirebase() = write("app/google-services.json", "{}")
 
     private fun gate() = Guardrails(ProjectFiles(folder.root)).problems().size
 
@@ -88,6 +91,21 @@ class GuardrailsTest {
         write("app/src/main/res/values/strings_draft.xml", "<string name=\"a\" translatable=\"false\">A</string>")
         write("app/src/main/AppLinks.kt", "const val TERMS = \"https://example.com/terms\"")
         assertEquals(4, store())
+        assertEquals(0, gate())
+    }
+
+    @Test
+    fun `test ad IDs block the store build only`() {
+        write("app/build.gradle.kts", "val admobAppId = \"ca-app-pub-3940256099942544~3347511713\"")
+        write("app/src/main/assets/admob_id.txt", "\"id\": \"ca-app-pub-3940256099942544/9257395921\"")
+        assertEquals(2, store())
+        assertEquals(0, gate())
+    }
+
+    @Test
+    fun `a store build without Firebase would have no ads`() {
+        File(folder.root, "app/google-services.json").delete()
+        assertEquals(1, store())
         assertEquals(0, gate())
     }
 }

@@ -18,6 +18,7 @@ BA và PO dựng màn hình bằng AI: đọc [Hướng dẫn cho BA và PO](doc
 | JDK chạy Gradle | 17 trở lên |
 | Android SDK | Platform 37 |
 | Android Studio | Bản hỗ trợ AGP 9.4 |
+| Token JitPack | Dòng `authToken=<token>` trong `local.properties`. Thiếu thì không build được, xem [Quảng cáo](#quảng-cáo) |
 | minSdk / targetSdk / compileSdk | 28 / 36 / 37 |
 
 ## Chạy project
@@ -54,7 +55,7 @@ Nếu Gradle báo không tìm thấy SDK, mở project bằng Android Studio m�
    Script đổi package và `applicationId` ở mọi module, chuyển thư mục code và schema Room, đổi `rootProject.name` và `app_name`, rồi sắp xếp lại import. Gõ nhầm tên thì hoàn tác bằng `git reset --hard && git clean -fd` rồi chạy lại.
 2. Chạy `./gradlew gate` để chắc chắn project mới build được.
 3. Xoá thư mục `.git`, chạy `git init` để bắt đầu lịch sử mới. Làm sau bước 1, vì script cần git.
-4. Đổi `BASE_URL` trong `app/build.gradle.kts`. Giá trị phải kết thúc bằng `/`.
+4. Đổi `BASE_URL` trong `app/build.gradle.kts`. Giá trị phải kết thúc bằng `/`. Thay Firebase và mã quảng cáo theo mục [Quảng cáo](#quảng-cáo).
 5. Thay hai link mẫu trong `core/util/AppLinks.kt`.
 6. Đổi icon (`ic_launcher_foreground.xml`, `colors.xml`) và màu thương hiệu (`core/designsystem/theme/Color.kt`).
 7. Thêm cấu hình ký cho bản release. Không commit keystore và mật khẩu; `.gitignore` đã chặn `*.jks`, `*.keystore`, `keystore.properties`.
@@ -165,6 +166,33 @@ App có 24 ngôn ngữ, đổi được trong app và trong cài đặt hệ th�
 Màn hình Premium mới có giao diện. Giá là dữ liệu mẫu trong `MockPremiumRepository` (`:mock`); bấm mua hoặc khôi phục chỉ hiện thông báo chưa hỗ trợ.
 
 Khi gắn Google Play Billing: viết một class mới cài đặt `PremiumRepository` trong `:data`, chuyển dòng `@Binds` từ `MockModule.kt` sang `DataModule.kt`, rồi thêm use case mua và khôi phục cho `IapViewModel`. `bundleRelease` báo lỗi khi vẫn còn giá mẫu.
+
+## Quảng cáo
+
+App dùng thư viện nội bộ Dolphin-Ads. Màn Splash hiện tối đa một quảng cáo: hiện logo, đợi thư viện sẵn sàng, rồi tải quảng cáo. Mỗi bước có giới hạn thời gian đặt ở cuối `SplashViewModel`; lỗi hay hết giờ thì app đi tiếp. Người dùng chưa trả lời form xin đồng ý (GDPR) thì không có quảng cáo.
+
+| Cần có | Đặt ở đâu |
+|---|---|
+| Token JitPack của Pion, có quyền đọc Dolphin-Ads | `authToken=<token>` trong `local.properties`; trên GitHub là secret `JITPACK_TOKEN`. Lỗi `403` khi tải thư viện là token không có quyền |
+| Firebase | `app/google-services.json`, có cả `applicationId` và bản `.dev` (debug). Thiếu file thì app vẫn chạy nhưng không có quảng cáo |
+| AdMob App ID | `admobAppId` trong `app/build.gradle.kts` và `appId` trong `admob_id.txt` |
+| Mã từng quảng cáo | `app/src/main/assets/admob_id.txt` |
+| Bật, tắt, đổi loại | `app/src/main/assets/config_show_ads.txt` |
+
+Remote Config có key `admob_id` hoặc `config_show_ads` thì giá trị đó thay cho file trong `assets`. Config `splash` nhận `type` là `open_app` hoặc `interstitial`; `isOn: false` thì tắt. AdMob không khuyến khích interstitial ngay lúc mở app, nên giữ `open_app` nếu không có lý do riêng.
+
+Bản debug luôn dùng quảng cáo test của Google và hỏi form xin đồng ý như ở châu Âu; trả lời rồi thì xoá dữ liệu app mới hiện lại. Mã trong base cũng là mã test, và `bundleRelease` báo lỗi khi vẫn còn mã này.
+
+Thư viện tự thêm các quyền sau vào app: `AD_ID`, `ACCESS_ADSERVICES_*`, `POST_NOTIFICATIONS`, `ACCESS_NETWORK_STATE`, `READ_BASIC_PHONE_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `BILLING`, và quyền đọc nguồn cài đặt. Cần khai báo quảng cáo và dữ liệu thu thập trên Play Console.
+
+Trước khi phát hành, app mới còn phải làm hai việc mà base chưa có:
+
+- **Khoá AppsFlyer:** `initAds` trong `AdsRepositoryImpl` chưa truyền `appFlyerKey`, nên thư viện dùng khoá có sẵn của nó và gửi lượt cài, doanh thu về tài khoản của khoá đó, kể cả khi không có Firebase. Truyền khoá riêng của app.
+- **Đổi lại lựa chọn đồng ý:** người dùng ở châu Âu cần một nút trong Settings để mở lại form. Thư viện có sẵn `isNeedToShowConsent()` và `showConsentForm()`.
+
+UI test (`connectedDebugAndroidTest`) luôn build không có Firebase, để form và quảng cáo không che màn hình cần kiểm tra.
+
+Không thấy quảng cáo? Xem `adb logcat -s CHECKINITADS AdsController AdsRepository`.
 
 ## Dữ liệu mẫu
 

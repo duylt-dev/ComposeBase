@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+# Dolphin-Ads is a private JitPack package. See README, section "Quảng cáo".
+env:
+  JITPACK_TOKEN: ${{ secrets.JITPACK_TOKEN }}
+
 # A newer push to the same branch makes the older run pointless.
 concurrency:
   group: gate-${{ github.ref }}
