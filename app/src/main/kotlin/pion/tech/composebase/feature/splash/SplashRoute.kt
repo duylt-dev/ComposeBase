@@ -24,7 +24,7 @@ fun SplashRoute(
 
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
-            is SplashEffect.ShowAd -> showSplashAdAbleToChangeType(activity, effect.format, viewModel::onIntent)
+            is SplashEffect.ShowAd -> showSplashAdByFormat(activity, effect.format, viewModel::onIntent)
             SplashEffect.NavigateNext -> onFinish()
         }
     }
@@ -33,10 +33,10 @@ fun SplashRoute(
 }
 
 /**
- * Loads the ad and shows it over [activity], reporting each step through [onIntent].
- * `onAdDone` also follows a failure, so `onAdFailed` is not needed.
+ * Asks the ads library to load the ad of [format] and show it over [activity], then reports each step through
+ * [onIntent]. `onAdDone` also follows a failure, so `onAdFailed` is not needed.
  */
-private fun showSplashAdAbleToChangeType(
+private fun showSplashAdByFormat(
     activity: Activity?,
     format: SplashAdFormat,
     onIntent: (SplashIntent) -> Unit,
@@ -122,6 +122,6 @@ private fun preloadNativeAfterInterstitial() {
  * )
  * ```
  */
-internal fun showSplashAdNormal(onIntent: (SplashIntent) -> Unit) {
+internal fun showSplashAdInFixedOrder(onIntent: (SplashIntent) -> Unit) {
     onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.NATIVE_INTERSTITIAL))
 }
