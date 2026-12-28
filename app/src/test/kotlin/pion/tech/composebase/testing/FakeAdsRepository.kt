@@ -4,11 +4,22 @@ import kotlinx.coroutines.CompletableDeferred
 import pion.tech.composebase.domain.model.SplashAdFormat
 import pion.tech.composebase.domain.repository.AdsRepository
 
-class FakeAdsRepository : AdsRepository {
+class FakeAdsRepository(private val configsOn: Set<String> = emptySet()) : AdsRepository {
     /** Replace with an incomplete one while the ads library is not ready. */
     var splashAdFormat = CompletableDeferred<SplashAdFormat?>(null)
+
+    /** Replace with an incomplete one while the consent form is open. */
+    var adsAllowed = CompletableDeferred(true)
 
     override fun initializeAds() = Unit
 
     override suspend fun awaitSplashAdFormat(): SplashAdFormat? = splashAdFormat.await()
+
+    override suspend fun awaitAdsAllowed(): Boolean = adsAllowed.await()
+
+    override fun isAdOn(configName: String): Boolean = configName in configsOn
+
+    companion object {
+        val LANGUAGE_CONFIGS = setOf("language1.1", "language1.2", "language2.1", "language2.2")
+    }
 }

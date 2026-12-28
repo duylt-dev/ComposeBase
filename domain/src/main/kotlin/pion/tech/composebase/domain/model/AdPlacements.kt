@@ -7,4 +7,10 @@ object AdPlacements {
     const val SPLASH_INTERSTITIAL_SPACE = "splash_interstitial"
     const val SPLASH_AFTER_INTER_CONFIG = "splash_afterinter"
     const val SPLASH_AFTER_INTER_NATIVE_SPACE = "splash_afterinter_native"
+
+    val LANGUAGE_BOTTOM_FIRST = NativeAdPlacement("language1.1", listOf("language1.1_native1", "language1.1_native2"))
+    val LANGUAGE_BOTTOM_REPLACEMENT =
+        NativeAdPlacement("language1.2", listOf("language1.2_native1", "language1.2_native2"))
+    val LANGUAGE_TOP_FIRST = NativeAdPlacement("language2.1", listOf("language2.1_native"))
+    val LANGUAGE_TOP_REPLACEMENT = NativeAdPlacement("language2.2", listOf("language2.2_native"))
 }

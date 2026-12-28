@@ -42,13 +42,29 @@ internal class AdsRepositoryImpl @Inject constructor(
     }
 
     override suspend fun awaitSplashAdFormat(): SplashAdFormat? {
-        if (!isInitialized) return null
-        isAdsReadyFlow().first { it }
+        if (!awaitLibraryReady()) return null
         val format = getDisplayConfig(AdPlacements.SPLASH_CONFIG).toSplashAdFormat()
-        val consent = UserMessagingPlatform.getConsentInformation(application)
-        val isAllowed = format != null && awaitConsent(consent::getConsentStatus, consent::canRequestAds)
+        val isAllowed = format != null && awaitAdsAllowed()
         if (config.isDebug) Log.i(TAG, "Splash ad: $format, allowed by consent: $isAllowed")
         return format.takeIf { isAllowed }
+    }
+
+    override suspend fun awaitAdsAllowed(): Boolean {
+        if (!awaitLibraryReady()) return false
+        val consent = UserMessagingPlatform.getConsentInformation(application)
+        return awaitConsent(consent::getConsentStatus, consent::canRequestAds)
+    }
+
+    override fun isAdOn(configName: String): Boolean = getDisplayConfig(configName)?.isOn == true
+
+    /**
+     * Suspends until the library has loaded its configs, which may never happen.
+     *
+     * @return false at once when the library failed to initialize.
+     */
+    private suspend fun awaitLibraryReady(): Boolean {
+        if (isInitialized) isAdsReadyFlow().first { it }
+        return isInitialized
     }
 
     private companion object {

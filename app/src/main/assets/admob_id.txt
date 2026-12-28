@@ -17,6 +17,36 @@
       "spaceName": "splash_afterinter_native",
       "adsType": "native_interstitial",
       "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "language1.1_native1",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "language1.1_native2",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "language1.2_native1",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "language1.2_native2",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "language2.1_native",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "language2.2_native",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
     }
   ]
 }

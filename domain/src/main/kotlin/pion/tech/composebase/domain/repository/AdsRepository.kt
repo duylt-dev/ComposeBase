@@ -17,4 +17,15 @@ interface AdsRepository {
      * @return null when ads are off, not allowed by the user, or failed to initialize.
      */
     suspend fun awaitSplashAdFormat(): SplashAdFormat?
+
+    /**
+     * Suspends until the library is ready and the user has answered the consent form. Either may never
+     * happen, so nothing the user waits for may depend on it.
+     *
+     * @return false when the user did not allow ads, or the library failed to initialize.
+     */
+    suspend fun awaitAdsAllowed(): Boolean
+
+    /** False when the config is missing or turned off. Ask only after [awaitAdsAllowed] returned true. */
+    fun isAdOn(configName: String): Boolean
 }
