@@ -1,13 +1,12 @@
 package pion.tech.composebase.core.ads
 
+import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
-import android.view.ViewGroup.LayoutParams.MATCH_PARENT
-import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
@@ -16,6 +15,7 @@ import androidx.core.view.isGone
 import com.pion.libads.adhelper.destroyNativeAd
 import com.pion.libads.adhelper.loadNativeAd
 import com.pion.libads.adhelper.showNativeAd
+import pion.tech.composebase.R
 import pion.tech.composebase.domain.model.NativeAdPlacement
 
 /**
@@ -27,8 +27,11 @@ fun preloadNativeAd(placement: NativeAdPlacement) {
 }
 
 /**
- * Shows [placement], and requests it from the network when it was not preloaded. The library sets the height
- * from the template in the config. The ad is destroyed when this leaves the composition.
+ * Shows [placement], and requests it from the network when it was not preloaded. A loading view fills the place
+ * until the first ad arrives. When [placement] changes, the ad on the screen stays until the new one is ready.
+ *
+ * The library sets the height from the template in the config. A collapsible template pushes its neighbours away
+ * instead of covering them. The ad is destroyed when this leaves the composition.
  *
  * @param onCloseOrFail called when there is nothing to show: remove this from the screen.
  */
@@ -39,33 +42,49 @@ fun NativeAd(
     onCloseOrFail: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val currentOnClick by rememberUpdatedState(onClick)
-    val currentOnCloseOrFail by rememberUpdatedState(onCloseOrFail)
-    key(placement) {
-        AndroidView(
-            factory = { context ->
-                FrameLayout(context).apply {
-                    layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
-                    doOnAttach {
-                        showNativeAdIn(
-                            container = this,
-                            placement = placement,
-                            onClick = { currentOnClick() },
-                            onCloseOrFail = { currentOnCloseOrFail() },
-                        )
-                    }
-                }
-            },
-            modifier = modifier.fillMaxWidth(),
-            onRelease = { destroyNativeAd(listSpaceName = placement.spaceNames, viewGroupAds = it) },
-        )
+    AdSlot(placement = placement, onCloseOrFail = onCloseOrFail, modifier = modifier) { ad, onAdShow, onAdCloseOrFail ->
+        NativeAdView(placement = ad, onShow = onAdShow, onClick = onClick, onCloseOrFail = onAdCloseOrFail)
     }
 }
+
+/** Draws one ad. It never changes to another placement: [AdSlot] draws a new one instead. */
+@Composable
+private fun NativeAdView(
+    placement: NativeAdPlacement,
+    onShow: () -> Unit,
+    onClick: () -> Unit,
+    onCloseOrFail: () -> Unit,
+) {
+    val currentOnShow by rememberUpdatedState(onShow)
+    val currentOnClick by rememberUpdatedState(onClick)
+    val currentOnCloseOrFail by rememberUpdatedState(onCloseOrFail)
+    AndroidView(
+        factory = { context ->
+            val root = LayoutInflater.from(context).inflate(R.layout.native_ad, FrameLayout(context), false)
+            val container = root.nativeAdContainer()
+            container.doOnAttach {
+                showNativeAdIn(
+                    container = container,
+                    placement = placement,
+                    onShow = { currentOnShow() },
+                    onClick = { currentOnClick() },
+                    onCloseOrFail = { currentOnCloseOrFail() },
+                )
+            }
+            root
+        },
+        modifier = Modifier.fillMaxWidth(),
+        onRelease = { destroyNativeAd(listSpaceName = placement.spaceNames, viewGroupAds = it.nativeAdContainer()) },
+    )
+}
+
+private fun View.nativeAdContainer(): ViewGroup = findViewById(R.id.native_ad_container)
 
 /** A failure reported by a detached [container] belongs to a screen that is gone, so it is dropped. */
 private fun showNativeAdIn(
     container: ViewGroup,
     placement: NativeAdPlacement,
+    onShow: () -> Unit,
     onClick: () -> Unit,
     onCloseOrFail: () -> Unit,
 ) {
@@ -74,6 +93,7 @@ private fun showNativeAdIn(
         configName = placement.configName,
         listSpaceName = placement.spaceNames,
         viewGroupAds = container,
+        onAdShow = onShow,
         onAdFailed = { _, _ -> if (container.isAttachedToWindow) onCloseOrFail() },
         onAdClicked = {
             reportIfClosed()

@@ -183,6 +183,17 @@ App dùng thư viện nội bộ Dolphin-Ads. Màn Splash hiện logo, đợi th
 
 Remote Config có key `admob_id` hoặc `config_show_ads` thì giá trị đó thay cho file trong `assets`, nên thêm quảng cáo mới phải thêm ở cả hai nơi. Khi tải Remote Config thất bại, thư viện không đọc `admob_id.txt` và lần mở đó không có quảng cáo. Config `splash` nhận `type` là `open_app` hoặc `interstitial`; `isOn: false` thì tắt. AdMob không khuyến khích interstitial ngay lúc mở app, nên giữ `open_app` nếu không có lý do riêng.
 
+Màn Language có hai ô native. Chọn ngôn ngữ hoặc bấm vào quảng cáo thì cả hai ô đổi sang quảng cáo thay thế, một lần:
+
+| Ô | Lúc vào màn | Quảng cáo thay thế |
+|---|---|---|
+| Dưới danh sách | `language1.1` | `language1.2` |
+| Trên danh sách | `language2.1` | `language2.2` |
+
+Quảng cáo đầu tắt thì cả ô tắt, kể cả khi quảng cáo thay thế đang bật; luật này nằm ở `AwaitLanguageAdsUseCase`. Splash tải trước cặp `language1.x`. Quảng cáo thay thế hiện đè đúng chỗ quảng cáo đầu, nên trong config hai cái phải giống nhau về mẫu, màu và nút. Khi đổi `layoutTemplate`, chỉ để một ô dùng mẫu `_collapsible` (hai ô cùng mở rộng thì che hết danh sách), và ô trên cần mẫu có khung media, nếu không quảng cáo video bị chặn. Màn khác cần native thì dùng lại `NativeAd` và `preloadNativeAd` trong `core/ads`.
+
+Mã native test của AdMob có thể trả `No fill` trên máy ảo. Khi đó thử với mã demo `/21775744923/example/native` của Google.
+
 Bản debug luôn dùng quảng cáo test của Google và hỏi form xin đồng ý như ở châu Âu; trả lời rồi thì xoá dữ liệu app mới hiện lại. Mã trong base cũng là mã test, và `bundleRelease` báo lỗi khi vẫn còn mã này.
 
 Thư viện tự thêm các quyền sau vào app: `AD_ID`, `ACCESS_ADSERVICES_*`, `POST_NOTIFICATIONS`, `ACCESS_NETWORK_STATE`, `READ_BASIC_PHONE_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `BILLING`, và quyền đọc nguồn cài đặt. Cần khai báo quảng cáo và dữ liệu thu thập trên Play Console.

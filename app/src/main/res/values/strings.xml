@@ -8,6 +8,7 @@
     <string name="common_continue">Continue</string>
     <string name="common_next">Next</string>
     <string name="common_retry">Try again</string>
+    <string name="ads_loading">Loading ads</string>
 
     <string name="error_network">No connection. Check your network and try again.</string>
     <string name="error_no_browser">No app can open this link.</string>

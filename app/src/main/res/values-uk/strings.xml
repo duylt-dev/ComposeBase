@@ -5,6 +5,7 @@
     <string name="common_continue">Продовжити</string>
     <string name="common_next">Далі</string>
     <string name="common_retry">Повторити</string>
+    <string name="ads_loading">Завантаження реклами</string>
 
     <string name="error_network">Немає з\'єднання. Перевірте мережу й повторіть спробу.</string>
     <string name="error_no_browser">Немає застосунку, який може відкрити це посилання.</string>

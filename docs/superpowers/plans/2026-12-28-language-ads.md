@@ -14,7 +14,7 @@
 
 | Nguyên tắc | Trong plan này |
 |---|---|
-| YAGNI | Không có bộ đếm giờ, hộp thoại xác nhận, tải trước Onboarding, chữ "đang tải quảng cáo" |
+| YAGNI | Không có bộ đếm giờ, hộp thoại xác nhận, tải trước Onboarding |
 | KISS | Luật "không có 1.1 thì không có 1.2" nằm ngay trong kiểu dữ liệu: `AdWithReplacement.first` không được null |
 | DRY | Một `awaitLibraryReady` cho mọi hàm đợi thư viện; một composable `NativeAd` cho cả hai ô, một hàm `preloadNativeAd` cho Splash và Language |
 | SSOT | Tên config và space chỉ ở `AdPlacements`; luật chỉ ở `AwaitLanguageAdsUseCase`; cờ tự đóng do thư viện đọc, app chỉ xem khung chứa đã bị ẩn chưa |
@@ -248,11 +248,12 @@ private suspend fun awaitLibraryReady(): Boolean {
 | `configName` | Màu CTA | `ctaRatio` / bo góc | Nền / chữ | `isCloseWhenClick` | `isCloseWhenClickNativeCollapsible` |
 |---|---|---|---|---|---|
 | `language1.1` | `#E5240B`, `#E5240B` | `100:16` / 6 | `#121212` / `#FFFFFF` | false | false |
-| `language1.2` | `#45E500`, `#45E500` | `100:16` / 6 | `#121212` / `#FFFFFF` | true | false |
+| `language1.2` | `#E5240B`, `#E5240B` | `100:16` / 6 | `#121212` / `#FFFFFF` | true | false |
 | `language2.1` | `#2F8FE6`, `#304574` | `100:40` / 5 | `#F5F5F5` / `#2E2E2E` | false | false |
 | `language2.2` | `#2F8FE6`, `#304574` | `100:40` / 10 | `#F5F5F5` / `#2E2E2E` | true | true |
 
 Riêng `language2.2` có thêm `"nativeStrokeWidth": 1.5` và `"nativeStrokeColor": "#3300BB"`.
+  Đổi sau khi chạy trên máy (xem spec): 2.1 và 2.2 dùng `medium_medialeft_iconright_ctaright`; 1.2 giống hệt 1.1 và 2.2 giống hệt 2.1 về màu, nút và viền.
 - [ ] **Step 7:** Chạy lại lệnh ở Step 3 → PASS. `./gradlew gate` → `BUILD SUCCESSFUL`.
 - [ ] **Step 8: Commit** `feat(ads): decide which ads the language screen may use`
 
@@ -767,5 +768,7 @@ compose.onNodeWithContentDescription(compose.text(continueLabel)).performClick()
 | D9 | Màn hình nhỏ, phần mở rộng của quảng cáo đang mở | Vẫn thấy và bấm được dấu ✓, vẫn cuộn được danh sách |
 | D10 | Tắt quảng cáo Splash; máy bay | Vẫn tải trước 1.x; không mạng thì ô ẩn, chọn được ngôn ngữ |
 
+- [ ] **Step 3b: Ô "Loading ads"** (dev báo thiếu, đã duyệt cách làm). `TextView` xám nằm sẵn trong khung chứa của `res/layout/native_ad.xml`, chuỗi `ads_loading` ở đủ 24 ngôn ngữ. Test đỏ trước: `NativeAdLayoutTest` đòi chữ này lấp đầy chiều cao mà thư viện đặt cho khung. Trên máy ảo: thấy ô khi mạng chậm, ô biến mất khi quảng cáo hiện, cả khung ẩn khi tải lỗi, đổi quảng cáo và xoay máy vẫn đúng.
+- [ ] **Step 3c: Đổi quảng cáo không để lộ** (dev báo). `NativeAd` gồm `AdSlot(placement, onCloseOrFail, modifier, ad)` giữ quảng cáo đang hiện ở trên cho tới khi quảng cáo mới báo đã hiện, và `NativeAdView` vẽ một quảng cáo. Test đỏ trước, `AdSlotTest`: đổi thì cái cũ còn tới khi cái mới hiện; cái mới lỗi thì cái cũ ở lại và không báo mất; cái cũ chưa hiện thì bị bỏ ngay; không có gì để hiện thì báo mất. Config 1.2 và 2.2 lấy màu, nút của 1.1 và 2.1.
 - [ ] **Step 4:** Ghi kết quả thật vào spec, kể cả ca chưa chạy được. `./gradlew gate` → `BUILD SUCCESSFUL`.
 - [ ] **Step 5: Commit** `docs(ads): record the language ad checks`

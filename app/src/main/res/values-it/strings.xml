@@ -5,6 +5,7 @@
     <string name="common_continue">Continua</string>
     <string name="common_next">Avanti</string>
     <string name="common_retry">Riprova</string>
+    <string name="ads_loading">Caricamento annuncio</string>
 
     <string name="error_network">Nessuna connessione. Controlla la rete e riprova.</string>
     <string name="error_no_browser">Nessuna app può aprire questo link.</string>

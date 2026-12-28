@@ -3,4 +3,6 @@
     <color name="splash_background">#1F4FD8</color>
     <color name="splash_content">#FFFFFF</color>
     <color name="ic_launcher_background">#1F4FD8</color>
+    <color name="ads_loading_background">#D8D8D8</color>
+    <color name="ads_loading_text">#000000</color>
 </resources>

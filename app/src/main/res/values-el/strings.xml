@@ -5,6 +5,7 @@
     <string name="common_continue">Συνέχεια</string>
     <string name="common_next">Επόμενο</string>
     <string name="common_retry">Δοκιμάστε ξανά</string>
+    <string name="ads_loading">Φόρτωση διαφήμισης</string>
 
     <string name="error_network">Δεν υπάρχει σύνδεση. Ελέγξτε το δίκτυο και δοκιμάστε ξανά.</string>
     <string name="error_no_browser">Καμία εφαρμογή δεν μπορεί να ανοίξει αυτόν τον σύνδεσμο.</string>

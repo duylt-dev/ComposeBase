@@ -5,6 +5,7 @@
     <string name="common_continue">ادامه</string>
     <string name="common_next">بعدی</string>
     <string name="common_retry">تلاش دوباره</string>
+    <string name="ads_loading">در حال بارگیری آگهی</string>
 
     <string name="error_network">اتصال برقرار نیست. شبکه را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="error_no_browser">هیچ برنامه‌ای نمی‌تواند این پیوند را باز کند.</string>

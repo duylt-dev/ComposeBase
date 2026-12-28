@@ -42,6 +42,29 @@ Bố cục, dev chọn A: nút Continue thành dấu ✓ trên thanh tiêu đề
 - Ô có 2 mã thì thư viện thử lần lượt.
 - Bấm vào 1.2 hoặc 2.2 khi `isCloseWhenClick` bật, hoặc thu gọn khi `isCloseWhenClickNativeCollapsible` bật: ô đó ẩn hẳn, xoay máy cũng không hiện lại.
 
+## Đổi quảng cáo không để lộ
+
+Dev yêu cầu: 1.2 phải hiện đè lên 1.1 (2.2 lên 2.1), người dùng không thấy khung trống, "Loading ads" hay danh sách nhảy.
+
+| Cách | Đánh đổi |
+|---|---|
+| **Tải quảng cáo mới ngay dưới quảng cáo cũ, sẵn sàng thì gỡ cái cũ (chọn)** | Quảng cáo cũ ở nguyên tới phút cuối; cái mới tải lỗi thì cái cũ vẫn còn |
+| Dùng chung một khung như Satellite2 | Ít code hơn. 1.1 tải chậm hơn 1.2 thì tới sau và đè mất 1.2; 1.2 lỗi thì mất luôn 1.1 |
+| Bỏ khung cũ, dựng khung mới (bản đầu) | Nháy khung trống, đây là lỗi dev báo |
+
+- 1.1 chưa kịp hiện mà đã phải đổi: bỏ 1.1, ô vẫn là "Loading ads" cho tới khi 1.2 hiện.
+- 1.2 trong config giống hệt 1.1 về mẫu, màu và nút; 2.2 giống 2.1. Remote Config cũng phải đặt như vậy.
+- 1.2 luôn bung to như Satellite2, kể cả khi người dùng đã thu gọn 1.1 (dev chọn).
+- Ảnh và chữ vẫn đổi vì là quảng cáo khác; nhãn "Ad" giữ nguyên.
+
+## Ô "Loading ads"
+
+Trong lúc quảng cáo đang tải, thư viện đã giữ chỗ nhưng để trống. Khung chứa của `NativeAd` vì vậy có sẵn một ô xám `#D8D8D8`, chữ đen "Loading ads" ở giữa, như Satellite2. Thư viện thay nó bằng quảng cáo; tải lỗi thì cả khung ẩn.
+
+- Có ở cả hai ô khi chưa có quảng cáo nào hiện, và ở mọi màn dùng `NativeAd` sau này.
+- Chưa được phép tải (Premium, form đồng ý chưa trả lời) thì không có ô này, để chữ không treo mãi.
+- Không vẽ bằng Compose: phải thêm state và tự đoán lúc quảng cáo hiện hay lỗi (dev chọn cách trên).
+
 ## Luật
 
 | Tình huống | Tải trước | Hiện |
@@ -49,6 +72,7 @@ Bố cục, dev chọn A: nút Continue thành dấu ✓ trên thanh tiêu đề
 | Config 1.1 tắt hoặc thiếu, 1.2 bật | Không tải cả hai | Ẩn ô, chọn ngôn ngữ cũng không hiện 1.2 |
 | 1.1 bật, 1.2 tắt | Chỉ 1.1 | 1.1, chọn xong thì ẩn ô |
 | 1.1 bật nhưng tải lỗi | Cả hai | Ẩn ô, chọn xong vẫn thử 1.2 |
+| 1.1 đang hiện, 1.2 tải lỗi | Cả hai | Giữ 1.1 |
 | Premium, chưa được đồng ý, thư viện lỗi | Không | Ẩn cả hai ô, màn dùng bình thường |
 
 Cặp 2.1/2.2 theo cùng luật.
@@ -74,12 +98,13 @@ Cặp 2.1/2.2 theo cùng luật.
 
 ## Ràng buộc từ thư viện
 
-Đọc từ bytecode alpha38, **chưa chạy thử**:
+Đọc từ bytecode alpha38, đã đối chiếu khi chạy trên máy ảo:
 
 - `showNativeAd` bản nhiều mã đòi khung chứa đã gắn vào cửa sổ và màn ít nhất ở `STARTED`, nếu không thì ẩn quảng cáo. Composable chỉ gọi sau khi khung đã gắn.
 - Thư viện huỷ native theo Activity, không theo màn Compose. Composable gọi `destroyNativeAd` khi ô bị gỡ.
 - Bấm ✓ làm Activity tạo lại và Language hiện lại thoáng qua. ViewModel bỏ quảng cáo ở cả hai ô từ lúc bắt đầu lưu, lưu lỗi thì hiện lại; nhờ vậy không có yêu cầu thừa.
-- Mẫu `medium_icon_left_cta_right_collapsible` cao 140dp, nên hai ô chiếm khoảng 280dp. Máy nhỏ còn ít chỗ cho danh sách; đổi mẫu nhỏ hơn bằng config, không cần sửa code.
+- Mẫu `_collapsible` đòi khung chứa nằm trong `ConstraintLayout`, nếu không thì báo lỗi 101. `NativeAd` dựng từ `res/layout/native_ad.xml`, và app khai báo `constraintlayout` 2.2.0 như Satellite2.
+- Chỉ ô đáy dùng mẫu `_collapsible`. Ô trên dùng `medium_medialeft_iconright_ctaright`, khác Satellite2: hai ô cùng mở rộng thì che hết danh sách, còn mẫu không có khung media thì video bị chặn.
 
 ## Người viết tự quyết
 
@@ -108,3 +133,28 @@ Unit test:
 | S2 | Chưa được phép tải trong lúc ở Splash | Không phát, Splash vẫn rời đúng giờ |
 
 Sau đó `./gradlew gate`, UI test, và chạy trên máy: đủ 4 quảng cáo; tắt 1.1 rồi 2.1; đếm yêu cầu tải trong logcat khi mở app và khi bấm ✓; xoay máy; mở từ Settings; phần mở rộng của quảng cáo không che dấu ✓.
+
+## Kết quả chạy thử
+
+Máy ảo Pixel 4a, Android 15, 2026-12-28. Bản tạm tắt `isDebug` để không bị ép hỏi form như ở châu Âu; config nạp thẳng vào Remote Config của máy ảo; mã quảng cáo là mã demo `/21775744923/example/native`, vì mã native test của AdMob trả `No fill` trên máy này. Đếm yêu cầu tải bằng logcat.
+
+| Ca | Kết quả |
+|---|---|
+| Mở app, xoay máy ở Splash, có hoặc không có interstitial | Mỗi mã 1.x tải trước đúng một lần |
+| Chọn ngôn ngữ, chọn lần nữa | Hiện 1.2 và 2.2 một lần, lần sau không tải thêm |
+| Tắt 1.1, rồi tắt 2.1 | Ô đó không tải, không hiện, chọn ngôn ngữ cũng không có 1.2 hay 2.2 |
+| Bấm 1.1 rồi quay lại app | Cả hai ô sang quảng cáo thay thế |
+| Bấm 1.2 | Ô đáy ẩn, xoay máy vẫn ẩn |
+| Quay màn hình lúc 1.1 sang 1.2, 2.1 sang 2.2 | Khung không trống, không có "Loading ads", danh sách không nhảy. Quảng cáo ảnh đổi trong một khung hình |
+| 1.2 và 2.2 tải lỗi | 1.1 và 2.1 ở nguyên |
+| Thu gọn 1.1 rồi chọn ngôn ngữ | 1.2 bung to |
+| Mạng chậm, chọn ngôn ngữ khi chưa có quảng cáo | "Loading ads" ở cả hai ô, sau đó hiện 1.2 và 2.2; 1.1 tới muộn không đè lên |
+| Xoay máy lúc đang tải, và sau khi đổi | Quảng cáo hiện lại đúng cái đang hiện |
+| Mất mạng | Hai ô ẩn, danh sách dùng bình thường |
+| Bấm ✓ | Sang Onboarding, không có yêu cầu tải thừa |
+| Mở từ Settings, bấm ← và ✓ | Có quảng cáo, ngôn ngữ đổi đúng |
+| Màn 360×640dp | 1.1 đang mở rộng che hết danh sách; thu gọn thì thấy hai dòng. Dấu ✓ không bị che |
+
+**Còn lộ:** quảng cáo thay thế là video thì ô video trắng khoảng 1 đến 1,5 giây trên máy ảo, vì thư viện không báo lúc video vẽ xong. Không giữ quảng cáo cũ đè lên lâu hơn, để tránh hai quảng cáo chồng nhau. Muốn hết hẳn thì tắt loại video cho mã 1.2 và 2.2 trên AdMob.
+
+**Chưa chạy:** máy thật, mã quảng cáo thật, và bản release.

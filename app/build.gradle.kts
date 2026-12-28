@@ -126,6 +126,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.timber)
     implementation(libs.dolphin.ads)
+    implementation(libs.androidx.constraintlayout)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
 

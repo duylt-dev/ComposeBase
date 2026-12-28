@@ -5,6 +5,7 @@
     <string name="common_continue">Tiếp tục</string>
     <string name="common_next">Tiếp</string>
     <string name="common_retry">Thử lại</string>
+    <string name="ads_loading">Đang tải quảng cáo</string>
 
     <string name="error_network">Không có kết nối. Kiểm tra mạng rồi thử lại.</string>
     <string name="error_no_browser">Không có ứng dụng nào mở được liên kết này.</string>

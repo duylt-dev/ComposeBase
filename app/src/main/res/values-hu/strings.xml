@@ -5,6 +5,7 @@
     <string name="common_continue">Folytatás</string>
     <string name="common_next">Tovább</string>
     <string name="common_retry">Újra</string>
+    <string name="ads_loading">Hirdetés betöltése</string>
 
     <string name="error_network">Nincs kapcsolat. Ellenőrizd a hálózatot, és próbáld újra.</string>
     <string name="error_no_browser">Egyik alkalmazás sem tudja megnyitni ezt a linket.</string>

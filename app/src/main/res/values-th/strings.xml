@@ -5,6 +5,7 @@
     <string name="common_continue">ดำเนินการต่อ</string>
     <string name="common_next">ถัดไป</string>
     <string name="common_retry">ลองอีกครั้ง</string>
+    <string name="ads_loading">กำลังโหลดโฆษณา</string>
 
     <string name="error_network">ไม่มีการเชื่อมต่อ ตรวจสอบเครือข่ายแล้วลองอีกครั้ง</string>
     <string name="error_no_browser">ไม่มีแอปที่เปิดลิงก์นี้ได้</string>

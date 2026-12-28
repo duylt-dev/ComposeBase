@@ -51,7 +51,7 @@
       "configName": "language1.2",
       "isOn": true,
       "type": "native",
-      "ctaGradientListColor": ["#45E500", "#45E500"],
+      "ctaGradientListColor": ["#E5240B", "#E5240B"],
       "textCTAColor": "#FFFFFF",
       "ctaRatio": "100:16",
       "ctaConnerRadius": 6,
@@ -70,12 +70,11 @@
       "textCTAColor": "#FFFFFF",
       "ctaRatio": "100:40",
       "ctaConnerRadius": 5,
-      "layoutTemplate": "medium_icon_left_cta_right_collapsible",
+      "layoutTemplate": "medium_medialeft_iconright_ctaright",
       "backGroundColor": "#F5F5F5",
       "textContentColor": "#2E2E2E",
       "isPreloadAfterShow": false,
-      "isCloseWhenClick": false,
-      "isCloseWhenClickNativeCollapsible": false
+      "isCloseWhenClick": false
     },
     {
       "configName": "language2.2",
@@ -84,15 +83,12 @@
       "ctaGradientListColor": ["#2F8FE6", "#304574"],
       "textCTAColor": "#FFFFFF",
       "ctaRatio": "100:40",
-      "ctaConnerRadius": 10,
-      "layoutTemplate": "medium_icon_left_cta_right_collapsible",
+      "ctaConnerRadius": 5,
+      "layoutTemplate": "medium_medialeft_iconright_ctaright",
       "backGroundColor": "#F5F5F5",
       "textContentColor": "#2E2E2E",
       "isPreloadAfterShow": false,
-      "isCloseWhenClick": true,
-      "isCloseWhenClickNativeCollapsible": true,
-      "nativeStrokeWidth": 1.5,
-      "nativeStrokeColor": "#3300BB"
+      "isCloseWhenClick": true
     }
   ]
 }

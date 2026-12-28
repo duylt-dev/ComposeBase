@@ -5,6 +5,7 @@
     <string name="common_continue">Davom etish</string>
     <string name="common_next">Keyingi</string>
     <string name="common_retry">Qayta urinish</string>
+    <string name="ads_loading">Reklama yuklanmoqda</string>
 
     <string name="error_network">Aloqa yo‘q. Tarmoqni tekshirib, qayta urinib ko‘ring.</string>
     <string name="error_no_browser">Bu havolani ocha oladigan ilova yo‘q.</string>

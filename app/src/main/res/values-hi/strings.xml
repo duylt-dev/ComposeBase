@@ -5,6 +5,7 @@
     <string name="common_continue">जारी रखें</string>
     <string name="common_next">आगे</string>
     <string name="common_retry">फिर से कोशिश करें</string>
+    <string name="ads_loading">विज्ञापन लोड हो रहा है</string>
 
     <string name="error_network">कनेक्शन नहीं है। अपना नेटवर्क जांचें और फिर से कोशिश करें।</string>
     <string name="error_no_browser">कोई ऐप इस लिंक को नहीं खोल सकता।</string>
