@@ -7,6 +7,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import pion.tech.composebase.core.mvi.MviViewModel
 import pion.tech.composebase.domain.model.SplashAdFormat
+import pion.tech.composebase.domain.usecase.AwaitLanguageAdsUseCase
 import pion.tech.composebase.domain.usecase.AwaitSplashAdFormatUseCase
 import javax.inject.Inject
 import kotlin.time.Duration
@@ -20,18 +21,26 @@ import kotlin.time.Duration.Companion.seconds
 @HiltViewModel
 class SplashViewModel @Inject constructor(
     private val awaitSplashAdFormat: AwaitSplashAdFormatUseCase,
+    private val awaitLanguageAds: AwaitLanguageAdsUseCase,
 ) : MviViewModel<SplashState, SplashIntent, SplashEffect>(SplashState()) {
 
     private var adCallbackTimeoutJob: Job? = null
     private var isNativeRequested = false
 
     init {
+        launchSafely { preloadLanguageAdsWhenAllowed() }
         launchSafely(onError = { leaveSplash() }) {
             val logo = launch { delay(MIN_DURATION) }
             val format = withTimeoutOrNull(ADS_READY_TIMEOUT) { awaitSplashAdFormat() }
             logo.join()
             if (format == null) leaveSplash() else sendEffect(SplashEffect.ShowAd(format))
         }
+    }
+
+    /** Runs beside the splash ad, so an unanswered consent form never keeps the user here. */
+    private suspend fun preloadLanguageAdsWhenAllowed() {
+        val bottomAd = awaitLanguageAds().bottom ?: return
+        sendEffect(SplashEffect.PreloadLanguageAds(listOfNotNull(bottomAd.first, bottomAd.replacement)))
     }
 
     /** Launched, because the ads library may call back on another thread. */

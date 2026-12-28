@@ -3,6 +3,7 @@ package pion.tech.composebase.feature.splash
 import pion.tech.composebase.core.mvi.UiEffect
 import pion.tech.composebase.core.mvi.UiIntent
 import pion.tech.composebase.core.mvi.UiState
+import pion.tech.composebase.domain.model.NativeAdPlacement
 import pion.tech.composebase.domain.model.SplashAdFormat
 
 /** [isLoading] is false once the splash is over. Add fields when it shows real loading progress. */
@@ -25,6 +26,9 @@ sealed interface SplashIntent : UiIntent {
 sealed interface SplashEffect : UiEffect {
     /** The screen shows the ad, because the ads library needs an Activity, and reports back with intents. */
     data class ShowAd(val format: SplashAdFormat) : SplashEffect
+
+    /** Sent at most once per splash. The ads at the top are left to the language screen. */
+    data class PreloadLanguageAds(val placements: List<NativeAdPlacement>) : SplashEffect
 
     data object NavigateNext : SplashEffect
 }

@@ -9,11 +9,8 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
-import pion.tech.composebase.domain.usecase.AwaitSplashAdFormatUseCase
-import pion.tech.composebase.domain.usecase.ObserveIsPremiumUseCase
 import pion.tech.composebase.feature.splash.SplashViewModel.Companion.MIN_DURATION
 import pion.tech.composebase.testing.FakeAdsRepository
-import pion.tech.composebase.testing.FakePremiumStatusRepository
 import pion.tech.composebase.testing.MainDispatcherRule
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -25,9 +22,8 @@ class SplashPremiumTest {
     @Test
     fun `a Premium user waits for the logo only`() = runTest {
         val ads = FakeAdsRepository().apply { splashAdFormat = CompletableDeferred() }
-        val observeIsPremium = ObserveIsPremiumUseCase(FakePremiumStatusRepository(isPremium = true))
 
-        SplashViewModel(AwaitSplashAdFormatUseCase(ads, observeIsPremium)).effects.test {
+        createSplashViewModel(ads, isPremium = true).effects.test {
             advanceTimeBy(MIN_DURATION)
             runCurrent()
             assertEquals(SplashEffect.NavigateNext, expectMostRecentItem())

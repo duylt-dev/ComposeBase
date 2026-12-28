@@ -13,6 +13,7 @@ import com.pion.libads.adhelper.loadNativeInterstitialAd
 import com.pion.libads.adhelper.showInterstitialAd
 import com.pion.libads.adhelper.showNativeInterstitialAd
 import com.pion.libads.adhelper.showOpenAppAd
+import pion.tech.composebase.core.ads.preloadNativeAd
 import pion.tech.composebase.core.mvi.CollectEffects
 import pion.tech.composebase.domain.model.AdPlacements
 import pion.tech.composebase.domain.model.SplashAdFormat
@@ -27,6 +28,7 @@ fun SplashRoute(
 
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
+            is SplashEffect.PreloadLanguageAds -> effect.placements.forEach(::preloadNativeAd)
             is SplashEffect.ShowAd -> showSplashAdByFormat(activity, effect.format, viewModel::onIntent)
             SplashEffect.NavigateNext -> onFinish()
         }
