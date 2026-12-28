@@ -13,9 +13,11 @@ import org.junit.Rule
 import org.junit.Test
 import pion.tech.composebase.domain.model.SplashAdFormat
 import pion.tech.composebase.domain.usecase.AwaitSplashAdFormatUseCase
+import pion.tech.composebase.domain.usecase.ObserveIsPremiumUseCase
 import pion.tech.composebase.feature.splash.SplashViewModel.Companion.AD_CALLBACK_TIMEOUT
 import pion.tech.composebase.feature.splash.SplashViewModel.Companion.MIN_DURATION
 import pion.tech.composebase.testing.FakeAdsRepository
+import pion.tech.composebase.testing.FakePremiumStatusRepository
 import pion.tech.composebase.testing.MainDispatcherRule
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -30,7 +32,9 @@ class SplashNativeAfterInterstitialTest {
         FakeAdsRepository().apply {
             splashAdFormat = CompletableDeferred(SplashAdFormat.INTERSTITIAL)
         }
-    private val viewModel by lazy { SplashViewModel(AwaitSplashAdFormatUseCase(ads)) }
+    private val viewModel by lazy {
+        SplashViewModel(AwaitSplashAdFormatUseCase(ads, ObserveIsPremiumUseCase(FakePremiumStatusRepository())))
+    }
 
     private fun TestScope.passTime(duration: Duration) {
         advanceTimeBy(duration)

@@ -167,6 +167,8 @@ Màn hình Premium mới có giao diện. Giá là dữ liệu mẫu trong `Mock
 
 Khi gắn Google Play Billing: viết một class mới cài đặt `PremiumRepository` trong `:data`, chuyển dòng `@Binds` từ `MockModule.kt` sang `DataModule.kt`, rồi thêm use case mua và khôi phục cho `IapViewModel`. `bundleRelease` báo lỗi khi vẫn còn giá mẫu.
 
+Cần biết user có Premium không thì inject `ObserveIsPremiumUseCase`, không gọi thẳng thư viện quảng cáo. User Premium không có quảng cáo ở Splash.
+
 ## Quảng cáo
 
 App dùng thư viện nội bộ Dolphin-Ads. Màn Splash hiện logo, đợi thư viện sẵn sàng, rồi tải và hiện một quảng cáo; nếu đó là interstitial và config `splash_afterinter` đang bật thì thêm một native toàn màn hình. Mỗi bước có giới hạn thời gian đặt ở cuối `SplashViewModel`; lỗi hay hết giờ thì app đi tiếp. Người dùng chưa trả lời form xin đồng ý (GDPR) thì không có quảng cáo.

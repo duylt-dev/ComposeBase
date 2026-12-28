@@ -27,10 +27,12 @@ import pion.tech.composebase.data.remote.createRetrofit
 import pion.tech.composebase.data.repository.AdsRepositoryImpl
 import pion.tech.composebase.data.repository.LanguageRepositoryImpl
 import pion.tech.composebase.data.repository.PostRepositoryImpl
+import pion.tech.composebase.data.repository.PremiumStatusRepositoryImpl
 import pion.tech.composebase.data.repository.SettingsRepositoryImpl
 import pion.tech.composebase.domain.repository.AdsRepository
 import pion.tech.composebase.domain.repository.LanguageRepository
 import pion.tech.composebase.domain.repository.PostRepository
+import pion.tech.composebase.domain.repository.PremiumStatusRepository
 import pion.tech.composebase.domain.repository.SettingsRepository
 import retrofit2.Retrofit
 import java.time.Clock
@@ -100,6 +102,8 @@ internal interface BindingModule {
     /** Must stay a singleton: it remembers whether the ads library was initialized. */
     @Binds @Singleton
     fun bindAdsRepository(impl: AdsRepositoryImpl): AdsRepository
+
+    @Binds fun bindPremiumStatusRepository(impl: PremiumStatusRepositoryImpl): PremiumStatusRepository
 
     @Binds fun bindLanguageRepository(impl: LanguageRepositoryImpl): LanguageRepository
 }
