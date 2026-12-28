@@ -15,7 +15,7 @@
 | Nguyên tắc | Trong plan này |
 |---|---|
 | YAGNI | Không có bộ đếm giờ, hộp thoại xác nhận, tải trước Onboarding, chữ "đang tải quảng cáo" |
-| KISS | Luật "không có 1.1 thì không có 1.2" nằm ngay trong kiểu dữ liệu: `AdTurns.first` không được null |
+| KISS | Luật "không có 1.1 thì không có 1.2" nằm ngay trong kiểu dữ liệu: `AdWithReplacement.first` không được null |
 | DRY | Một composable `NativeAd` cho cả hai ô, một hàm `preloadNativeAd` cho Splash và Language |
 | SSOT | Tên config và space chỉ ở `AdPlacements`; luật chỉ ở `AwaitLanguageAdsUseCase`; cờ tự đóng do thư viện đọc, app chỉ xem khung chứa đã bị ẩn chưa |
 
@@ -39,7 +39,7 @@
 
 | File | Nhiệm vụ |
 |---|---|
-| `domain/.../model/NativeAdPlacement.kt` (mới) | `NativeAdPlacement`, `AdTurns`, `LanguageAds` |
+| `domain/.../model/NativeAdPlacement.kt` (mới) | `NativeAdPlacement`, `AdWithReplacement`, `LanguageAds` |
 | `domain/.../usecase/AwaitLanguageAdsUseCase.kt` (mới) | Luật bật, tắt |
 | `domain/.../model/AdPlacements.kt`, `repository/AdsRepository.kt` | 4 vị trí mới, 2 hàm mới |
 | `data/.../repository/AdsRepositoryImpl.kt` | Làm 2 hàm đó |
@@ -64,13 +64,11 @@
 /** One native ad. [spaceNames] are tried in order until one of them has an ad. */
 data class NativeAdPlacement(val configName: String, val spaceNames: List<String>)
 
-/** The ads that take turns in one place of a screen. There is no [next] without a [first]. */
-data class AdTurns(val first: NativeAdPlacement, val next: NativeAdPlacement?) {
-    val placements: List<NativeAdPlacement> get() = listOfNotNull(first, next)
-}
+/** The ads of one place on a screen. A [replacement] cannot exist without the ad it replaces. */
+data class AdWithReplacement(val first: NativeAdPlacement, val replacement: NativeAdPlacement?)
 
 /** The native ads around the language list. Null: that place has no ad. */
-data class LanguageAds(val top: AdTurns? = null, val bottom: AdTurns? = null)
+data class LanguageAds(val top: AdWithReplacement? = null, val bottom: AdWithReplacement? = null)
 ```
 
 Thêm vào `AdPlacements`:
@@ -78,10 +76,10 @@ Thêm vào `AdPlacements`:
 ```kotlin
 val LANGUAGE_BOTTOM_FIRST =
     NativeAdPlacement("language1.1", listOf("language1.1_native1", "language1.1_native2"))
-val LANGUAGE_BOTTOM_NEXT =
+val LANGUAGE_BOTTOM_REPLACEMENT =
     NativeAdPlacement("language1.2", listOf("language1.2_native1", "language1.2_native2"))
 val LANGUAGE_TOP_FIRST = NativeAdPlacement("language2.1", listOf("language2.1_native"))
-val LANGUAGE_TOP_NEXT = NativeAdPlacement("language2.2", listOf("language2.2_native"))
+val LANGUAGE_TOP_REPLACEMENT = NativeAdPlacement("language2.2", listOf("language2.2_native"))
 ```
 
 Thêm vào `AdsRepository`:
@@ -127,20 +125,23 @@ class AwaitLanguageAdsUseCaseTest {
     @Test
     fun `both places get both ads`() = runTest {
         val expected = LanguageAds(
-            top = AdTurns(LANGUAGE_TOP_FIRST, LANGUAGE_TOP_NEXT),
-            bottom = AdTurns(LANGUAGE_BOTTOM_FIRST, LANGUAGE_BOTTOM_NEXT),
+            top = AdWithReplacement(LANGUAGE_TOP_FIRST, LANGUAGE_TOP_REPLACEMENT),
+            bottom = AdWithReplacement(LANGUAGE_BOTTOM_FIRST, LANGUAGE_BOTTOM_REPLACEMENT),
         )
         assertEquals(expected, languageAds(*ALL))
     }
 
     @Test
-    fun `no next ad without the first one`() = runTest {
+    fun `no replacement without the first ad`() = runTest {
         assertEquals(LanguageAds(), languageAds("language1.2", "language2.2"))
     }
 
     @Test
-    fun `the first ad works without the next one`() = runTest {
-        val expected = LanguageAds(AdTurns(LANGUAGE_TOP_FIRST, null), AdTurns(LANGUAGE_BOTTOM_FIRST, null))
+    fun `the first ad works without a replacement`() = runTest {
+        val expected = LanguageAds(
+            top = AdWithReplacement(LANGUAGE_TOP_FIRST, null),
+            bottom = AdWithReplacement(LANGUAGE_BOTTOM_FIRST, null),
+        )
         assertEquals(expected, languageAds("language1.1", "language2.1"))
     }
 
@@ -171,14 +172,14 @@ class AwaitLanguageAdsUseCase @Inject constructor(
     suspend operator fun invoke(): LanguageAds {
         if (observeIsPremium().first() || !repository.awaitAdsAllowed()) return LanguageAds()
         return LanguageAds(
-            top = adTurns(AdPlacements.LANGUAGE_TOP_FIRST, AdPlacements.LANGUAGE_TOP_NEXT),
-            bottom = adTurns(AdPlacements.LANGUAGE_BOTTOM_FIRST, AdPlacements.LANGUAGE_BOTTOM_NEXT),
+            top = adWithReplacement(AdPlacements.LANGUAGE_TOP_FIRST, AdPlacements.LANGUAGE_TOP_REPLACEMENT),
+            bottom = adWithReplacement(AdPlacements.LANGUAGE_BOTTOM_FIRST, AdPlacements.LANGUAGE_BOTTOM_REPLACEMENT),
         )
     }
 
-    /** A [first] ad that is off turns the whole place off, even when [next] is on. */
-    private fun adTurns(first: NativeAdPlacement, next: NativeAdPlacement): AdTurns? =
-        if (isOn(first)) AdTurns(first, next.takeIf(::isOn)) else null
+    /** A [first] ad that is off turns the whole place off, even when [replacement] is on. */
+    private fun adWithReplacement(first: NativeAdPlacement, replacement: NativeAdPlacement): AdWithReplacement? =
+        if (isOn(first)) AdWithReplacement(first, replacement.takeIf(::isOn)) else null
 
     private fun isOn(placement: NativeAdPlacement): Boolean = repository.isAdOn(placement.configName)
 }
@@ -206,9 +207,44 @@ override suspend fun awaitAdsAllowed(): Boolean {
 override fun isAdOn(configName: String): Boolean = getDisplayConfig(configName)?.isOn == true
 ```
 
-- [ ] **Step 6: Assets.**
-  - `admob_id.txt`: thêm 6 space của Step 1, `adsType` = `native`, `id` = `ca-app-pub-3940256099942544/2247696110`.
-  - `config_show_ads.txt`: thêm 4 config, `isOn` = `true`, `type` = `native`. Các trường còn lại chép từ config tương ứng trong `Satellite2/app/src/main/assets/config_show_ads.txt` (dòng 98–173). Không chép mã quảng cáo của Satellite2.
+- [ ] **Step 6: Assets.** `admob_id.txt`, thêm vào `listAds` 6 mục, chỉ khác `spaceName`: `language1.1_native1`, `language1.1_native2`, `language1.2_native1`, `language1.2_native2`, `language2.1_native`, `language2.2_native`.
+
+```json
+{
+  "spaceName": "language1.1_native1",
+  "adsType": "native",
+  "id": "ca-app-pub-3940256099942544/2247696110"
+}
+```
+
+`config_show_ads.txt`, thêm vào `listConfig` 4 mục theo mẫu dưới, khác nhau ở các cột trong bảng:
+
+```json
+{
+  "configName": "language1.1",
+  "isOn": true,
+  "type": "native",
+  "ctaGradientListColor": ["#E5240B", "#E5240B"],
+  "textCTAColor": "#FFFFFF",
+  "ctaRatio": "100:16",
+  "ctaConnerRadius": 6,
+  "layoutTemplate": "medium_icon_left_cta_right_collapsible",
+  "backGroundColor": "#121212",
+  "textContentColor": "#FFFFFF",
+  "isPreloadAfterShow": false,
+  "isCloseWhenClick": false,
+  "isCloseWhenClickNativeCollapsible": false
+}
+```
+
+| `configName` | Màu CTA | `ctaRatio` / bo góc | Nền / chữ | `isCloseWhenClick` | `isCloseWhenClickNativeCollapsible` |
+|---|---|---|---|---|---|
+| `language1.1` | `#E5240B`, `#E5240B` | `100:16` / 6 | `#121212` / `#FFFFFF` | false | false |
+| `language1.2` | `#45E500`, `#45E500` | `100:16` / 6 | `#121212` / `#FFFFFF` | true | false |
+| `language2.1` | `#2F8FE6`, `#304574` | `100:40` / 5 | `#F5F5F5` / `#2E2E2E` | false | false |
+| `language2.2` | `#2F8FE6`, `#304574` | `100:40` / 10 | `#F5F5F5` / `#2E2E2E` | true | true |
+
+Riêng `language2.2` có thêm `"nativeStrokeWidth": 1.5` và `"nativeStrokeColor": "#3300BB"`.
 - [ ] **Step 7:** Chạy lại lệnh ở Step 3 → PASS. `./gradlew gate` → `BUILD SUCCESSFUL`.
 - [ ] **Step 8: Commit** `feat(ads): decide which ads the language screen may use`
 
@@ -223,7 +259,7 @@ override fun isAdOn(configName: String): Boolean = getDisplayConfig(configName)?
 - Test: `app/src/test/.../feature/splash/SplashLanguageAdsPreloadTest.kt`
 
 **Interfaces:**
-- Consumes: `AwaitLanguageAdsUseCase`, `AdTurns.placements`, `FakeAdsRepository(configsOn)`.
+- Consumes: `AwaitLanguageAdsUseCase`, `FakeAdsRepository(configsOn)`.
 - Produces: `fun preloadNativeAd(placement: NativeAdPlacement)` trong `core.ads`; `SplashEffect.PreloadLanguageAds(placements: List<NativeAdPlacement>)`.
 
 - [ ] **Step 1: Test đỏ.** Thêm hàm dùng chung cho 4 file test của Splash, đặt cuối `SplashLanguageAdsPreloadTest.kt`; 3 file cũ thay chỗ tự tạo ViewModel bằng hàm này, giữ nguyên các assert.
@@ -246,7 +282,7 @@ class SplashLanguageAdsPreloadTest {
 
     private val ads = FakeAdsRepository(configsOn = setOf("language1.1", "language1.2", "language2.1", "language2.2"))
     private val preload =
-        SplashEffect.PreloadLanguageAds(listOf(LANGUAGE_BOTTOM_FIRST, LANGUAGE_BOTTOM_NEXT))
+        SplashEffect.PreloadLanguageAds(listOf(LANGUAGE_BOTTOM_FIRST, LANGUAGE_BOTTOM_REPLACEMENT))
 
     @Test
     fun `the ads are preloaded once, with any splash ad or none`() = runTest {
@@ -298,20 +334,46 @@ fun preloadNativeAd(placement: NativeAdPlacement) {
 }
 ```
 
-- [ ] **Step 4: Effect và ViewModel.** `SplashRoute`: `is SplashEffect.PreloadLanguageAds -> effect.placements.forEach(::preloadNativeAd)`.
+- [ ] **Step 4: Nối vào Splash**
+
+`SplashContract.kt`, thêm vào `SplashEffect`:
 
 ```kotlin
 /** Sent at most once per splash. The ads at the top are left to the language screen. */
 data class PreloadLanguageAds(val placements: List<NativeAdPlacement>) : SplashEffect
 ```
 
-`SplashViewModel` nhận thêm `private val awaitLanguageAds: AwaitLanguageAdsUseCase`. Dòng đầu của `init` là `launchSafely { requestLanguageAdsPreload() }`:
+`SplashViewModel.kt`, phần còn lại của `init` giữ nguyên:
 
 ```kotlin
-/** Runs beside the splash ad, so an unanswered consent form never keeps the user here. */
-private suspend fun requestLanguageAdsPreload() {
-    val turns = awaitLanguageAds().bottom ?: return
-    sendEffect(SplashEffect.PreloadLanguageAds(turns.placements))
+@HiltViewModel
+class SplashViewModel @Inject constructor(
+    private val awaitSplashAdFormat: AwaitSplashAdFormatUseCase,
+    private val awaitLanguageAds: AwaitLanguageAdsUseCase,
+) : MviViewModel<SplashState, SplashIntent, SplashEffect>(SplashState()) {
+
+    init {
+        launchSafely { preloadLanguageAdsWhenAllowed() }
+        launchSafely(onError = { leaveSplash() }) { /* như cũ */ }
+    }
+
+    /** Runs beside the splash ad, so an unanswered consent form never keeps the user here. */
+    private suspend fun preloadLanguageAdsWhenAllowed() {
+        val bottomAd = awaitLanguageAds().bottom ?: return
+        sendEffect(SplashEffect.PreloadLanguageAds(listOfNotNull(bottomAd.first, bottomAd.replacement)))
+    }
+}
+```
+
+`SplashRoute.kt`:
+
+```kotlin
+CollectEffects(viewModel.effects) { effect ->
+    when (effect) {
+        is SplashEffect.PreloadLanguageAds -> effect.placements.forEach(::preloadNativeAd)
+        is SplashEffect.ShowAd -> showSplashAdByFormat(activity, effect.format, viewModel::onIntent)
+        SplashEffect.NavigateNext -> onFinish()
+    }
 }
 ```
 
@@ -328,8 +390,8 @@ private suspend fun requestLanguageAdsPreload() {
 - Test: `app/src/test/.../feature/language/LanguageAdsTest.kt`
 
 **Interfaces:**
-- Consumes: `AwaitLanguageAdsUseCase`, `LanguageAds`, `AdTurns`, `preloadNativeAd`.
-- Produces: `LanguageState.topAd`, `bottomAd`; `LanguageIntent.AdClicked`, `AdRemoved(placement)`; `LanguageEffect.PreloadAd(placement)`; composable `NativeAd(placement, onClick, onRemove, modifier)`.
+- Consumes: `AwaitLanguageAdsUseCase`, `LanguageAds`, `AdWithReplacement`, `preloadNativeAd`.
+- Produces: `LanguageState.topAd`, `bottomAd`; `LanguageIntent.AdClicked`, `AdClosedOrFailed(placement)`; `LanguageEffect.PreloadAd(placement)`; composable `NativeAd(placement, onClick, onCloseOrFail, modifier)`.
 
 - [ ] **Step 1: Test đỏ**
 
@@ -355,36 +417,36 @@ class LanguageAdsTest {
     }
 
     @Test
-    fun `picking a language switches both ads once`() {
+    fun `picking a language replaces both ads once`() {
         assertAds(LANGUAGE_TOP_FIRST, LANGUAGE_BOTTOM_FIRST)
         listOf("vi", "en").forEach {
             viewModel.onIntent(LanguageIntent.LanguageClicked(it))
-            assertAds(LANGUAGE_TOP_NEXT, LANGUAGE_BOTTOM_NEXT)
+            assertAds(LANGUAGE_TOP_REPLACEMENT, LANGUAGE_BOTTOM_REPLACEMENT)
         }
     }
 
     @Test
-    fun `clicking an ad switches both ads`() {
+    fun `clicking an ad replaces both ads`() {
         viewModel.onIntent(LanguageIntent.AdClicked)
-        assertAds(LANGUAGE_TOP_NEXT, LANGUAGE_BOTTOM_NEXT)
+        assertAds(LANGUAGE_TOP_REPLACEMENT, LANGUAGE_BOTTOM_REPLACEMENT)
     }
 
     @Test
-    fun `a failed first ad still gives way to the next one`() {
-        viewModel.onIntent(LanguageIntent.AdRemoved(LANGUAGE_BOTTOM_FIRST))
+    fun `a failed first ad still gets its replacement`() {
+        viewModel.onIntent(LanguageIntent.AdClosedOrFailed(LANGUAGE_BOTTOM_FIRST))
         assertAds(LANGUAGE_TOP_FIRST, null)
 
         viewModel.onIntent(LanguageIntent.LanguageClicked("vi"))
-        viewModel.onIntent(LanguageIntent.AdRemoved(LANGUAGE_BOTTOM_FIRST))
-        assertAds(LANGUAGE_TOP_NEXT, LANGUAGE_BOTTOM_NEXT)
+        viewModel.onIntent(LanguageIntent.AdClosedOrFailed(LANGUAGE_BOTTOM_FIRST))
+        assertAds(LANGUAGE_TOP_REPLACEMENT, LANGUAGE_BOTTOM_REPLACEMENT)
     }
 
     @Test
-    fun `a removed next ad stays away`() {
+    fun `a closed replacement stays away`() {
         viewModel.onIntent(LanguageIntent.LanguageClicked("vi"))
-        viewModel.onIntent(LanguageIntent.AdRemoved(LANGUAGE_BOTTOM_NEXT))
+        viewModel.onIntent(LanguageIntent.AdClosedOrFailed(LANGUAGE_BOTTOM_REPLACEMENT))
         viewModel.onIntent(LanguageIntent.LanguageClicked("en"))
-        assertAds(LANGUAGE_TOP_NEXT, null)
+        assertAds(LANGUAGE_TOP_REPLACEMENT, null)
     }
 
     @Test
@@ -395,7 +457,7 @@ class LanguageAdsTest {
         assertTrue(viewModel.state.value.canContinue)
 
         ads.adsAllowed.complete(true)
-        assertAds(LANGUAGE_TOP_NEXT, LANGUAGE_BOTTOM_NEXT)
+        assertAds(LANGUAGE_TOP_REPLACEMENT, LANGUAGE_BOTTOM_REPLACEMENT)
     }
 
     @Test
@@ -406,7 +468,7 @@ class LanguageAdsTest {
         assertAds(null, null)
 
         languages.saveResult.completeExceptionally(IllegalStateException())
-        assertAds(LANGUAGE_TOP_NEXT, LANGUAGE_BOTTOM_NEXT)
+        assertAds(LANGUAGE_TOP_REPLACEMENT, LANGUAGE_BOTTOM_REPLACEMENT)
     }
 
     @Test
@@ -417,9 +479,9 @@ class LanguageAdsTest {
     }
 
     @Test
-    fun `the next ad at the top is preloaded once`() = runTest {
+    fun `the replacement at the top is preloaded once`() = runTest {
         viewModel.effects.test {
-            assertEquals(LanguageEffect.PreloadAd(LANGUAGE_TOP_NEXT), awaitItem())
+            assertEquals(LanguageEffect.PreloadAd(LANGUAGE_TOP_REPLACEMENT), awaitItem())
             viewModel.onIntent(LanguageIntent.LanguageClicked("vi"))
             expectNoEvents()
         }
@@ -438,17 +500,17 @@ data class LanguageState(
     /** Stays true after a successful save, until the screen is gone. */
     val isSaving: Boolean = false,
     val ads: LanguageAds = LanguageAds(),
-    val hasSwitchedAds: Boolean = false,
-    val removedAds: List<NativeAdPlacement> = emptyList(),
+    val hasReplacedAds: Boolean = false,
+    val closedOrFailedAds: List<NativeAdPlacement> = emptyList(),
 ) : UiState {
     val canContinue: Boolean get() = selectedTag != null && !isSaving
-    val topAd: NativeAdPlacement? get() = ads.top.adOnTurn()
-    val bottomAd: NativeAdPlacement? get() = ads.bottom.adOnTurn()
+    val topAd: NativeAdPlacement? get() = ads.top.currentAd()
+    val bottomAd: NativeAdPlacement? get() = ads.bottom.currentAd()
 
     /** None while saving: that restarts the Activity, and an ad requested now would never be seen. */
-    private fun AdTurns?.adOnTurn(): NativeAdPlacement? {
-        val placement = if (hasSwitchedAds) this?.next else this?.first
-        return placement?.takeUnless { isSaving || it in removedAds }
+    private fun AdWithReplacement?.currentAd(): NativeAdPlacement? {
+        val placement = if (hasReplacedAds) this?.replacement else this?.first
+        return placement?.takeUnless { isSaving || it in closedOrFailedAds }
     }
 }
 ```
@@ -459,26 +521,59 @@ Thêm Intent và Effect:
 data object AdClicked : LanguageIntent
 
 /** [placement] failed to load, or the library closed it after a tap. */
-data class AdRemoved(val placement: NativeAdPlacement) : LanguageIntent
+data class AdClosedOrFailed(val placement: NativeAdPlacement) : LanguageIntent
 
 /** Requests an ad that this screen shows later. */
 data class PreloadAd(val placement: NativeAdPlacement) : LanguageEffect
 ```
 
-- [ ] **Step 4: ViewModel.** Thêm `private val awaitLanguageAds: AwaitLanguageAdsUseCase`; cuối `init` gọi `launchSafely { loadAds() }`. Trong `save()`, bỏ dòng `setState { copy(isSaving = false) }` sau `setLanguage(tag)`; `onError` giữ nguyên.
+- [ ] **Step 4: `LanguageViewModel.kt`**
 
 ```kotlin
-is LanguageIntent.LanguageClicked -> setState { copy(selectedTag = intent.tag, hasSwitchedAds = true) }
-LanguageIntent.AdClicked -> setState { copy(hasSwitchedAds = true) }
-is LanguageIntent.AdRemoved -> setState { copy(removedAds = removedAds + intent.placement) }
-```
+@HiltViewModel
+class LanguageViewModel @Inject constructor(
+    getLanguages: GetLanguagesUseCase,
+    getSelectedLanguage: GetSelectedLanguageUseCase,
+    private val setLanguage: SetLanguageUseCase,
+    private val awaitLanguageAds: AwaitLanguageAdsUseCase,
+) : MviViewModel<LanguageState, LanguageIntent, LanguageEffect>(LanguageState()) {
 
-```kotlin
-/** The list never waits for this: the consent form may stay open for as long as the user likes. */
-private suspend fun loadAds() {
-    val ads = awaitLanguageAds()
-    setState { copy(ads = ads) }
-    ads.top?.next?.let { sendEffect(LanguageEffect.PreloadAd(it)) }
+    init {
+        setState { copy(languages = getLanguages(), selectedTag = getSelectedLanguage()) }
+        launchSafely { showAdsWhenAllowed() }
+    }
+
+    override fun onIntent(intent: LanguageIntent) {
+        when (intent) {
+            is LanguageIntent.LanguageClicked -> setState { copy(selectedTag = intent.tag, hasReplacedAds = true) }
+            LanguageIntent.ContinueClicked -> save()
+            LanguageIntent.BackClicked -> sendEffect(LanguageEffect.NavigateBack)
+            LanguageIntent.AdClicked -> setState { copy(hasReplacedAds = true) }
+            is LanguageIntent.AdClosedOrFailed ->
+                setState { copy(closedOrFailedAds = closedOrFailedAds + intent.placement) }
+        }
+    }
+
+    /** The list never waits for this: the consent form may stay open for as long as the user likes. */
+    private suspend fun showAdsWhenAllowed() {
+        val ads = awaitLanguageAds()
+        setState { copy(ads = ads) }
+        ads.top?.replacement?.let { sendEffect(LanguageEffect.PreloadAd(it)) }
+    }
+
+    /**
+     * Saving recreates the Activity. The effect may be sent while no screen is listening; it waits in
+     * the channel and the new screen receives it. Until then [LanguageState.isSaving] keeps the ads away.
+     */
+    private fun save() {
+        val tag = currentState.selectedTag
+        if (tag == null || !currentState.canContinue) return
+        setState { copy(isSaving = true) }
+        launchSafely(onError = { setState { copy(isSaving = false) } }) {
+            setLanguage(tag)
+            sendEffect(LanguageEffect.NavigateNext)
+        }
+    }
 }
 ```
 
@@ -486,20 +581,20 @@ private suspend fun loadAds() {
 
 ```kotlin
 /**
- * Loads and shows [placement]; the library sets the height from the template in the config.
- * The ad is destroyed when this leaves the composition.
+ * Shows [placement], and requests it from the network when it was not preloaded. The library sets the height
+ * from the template in the config. The ad is destroyed when this leaves the composition.
  *
- * @param onRemove the ad failed to load, or the library closed it after a tap. Stop composing this.
+ * @param onCloseOrFail called when there is nothing to show: remove this from the screen.
  */
 @Composable
 fun NativeAd(
     placement: NativeAdPlacement,
     onClick: () -> Unit,
-    onRemove: () -> Unit,
+    onCloseOrFail: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val currentOnClick by rememberUpdatedState(onClick)
-    val currentOnRemove by rememberUpdatedState(onRemove)
+    val currentOnCloseOrFail by rememberUpdatedState(onCloseOrFail)
     key(placement) {
         AndroidView(
             factory = { context ->
@@ -510,7 +605,7 @@ fun NativeAd(
                             container = this,
                             placement = placement,
                             onClick = { currentOnClick() },
-                            onRemove = { currentOnRemove() },
+                            onCloseOrFail = { currentOnCloseOrFail() },
                         )
                     }
                 }
@@ -526,29 +621,75 @@ private fun showNativeAdIn(
     container: ViewGroup,
     placement: NativeAdPlacement,
     onClick: () -> Unit,
-    onRemove: () -> Unit,
+    onCloseOrFail: () -> Unit,
 ) {
-    val removeIfClosed = { if (container.isGone) onRemove() }
+    val reportIfClosed = { if (container.isGone) onCloseOrFail() }
     showNativeAd(
         configName = placement.configName,
         listSpaceName = placement.spaceNames,
         viewGroupAds = container,
-        onAdFailed = { _, _ -> if (container.isAttachedToWindow) onRemove() },
+        onAdFailed = { _, _ -> if (container.isAttachedToWindow) onCloseOrFail() },
         onAdClicked = {
-            removeIfClosed()
+            reportIfClosed()
             onClick()
         },
-        onClickCloseNativeCollapsible = removeIfClosed,
+        onClickCloseNativeCollapsible = reportIfClosed,
     )
 }
 ```
 
-- [ ] **Step 6: Screen và Route.** `LanguageRoute`: `is LanguageEffect.PreloadAd -> preloadNativeAd(effect.placement)`. `LanguageScreen`:
-  - Bỏ `AppButton` ở đáy. `AppTopBar(actions = …)` có `AppIconButton(enabled = state.canContinue)` gửi `ContinueClicked`, icon `R.drawable.ic_check`, `contentDescription` = `R.string.common_continue`.
-  - Nội dung: `Column` có `LanguageAd(state.topAd, …, Modifier.padding(vertical = Spacing.medium))` rồi `LazyColumn` với `Modifier.weight(1f)`. Khoảng cách phía trên tách quảng cáo khỏi dấu ✓.
-  - `bottomBar`: chỉ `LanguageAd(state.bottomAd, …, Modifier.navigationBarsPadding())`.
+- [ ] **Step 6: `LanguageScreen.kt` và `LanguageRoute.kt`.** `LanguageRow` và preview giữ nguyên.
 
 ```kotlin
+@Composable
+internal fun LanguageScreen(
+    state: LanguageState,
+    canGoBack: Boolean,
+    onIntent: (LanguageIntent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            AppTopBar(
+                title = stringResource(R.string.language_title),
+                onBackClick = if (canGoBack) ({ onIntent(LanguageIntent.BackClicked) }) else null,
+                actions = {
+                    AppIconButton(
+                        onClick = { onIntent(LanguageIntent.ContinueClicked) },
+                        enabled = state.canContinue,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_check),
+                            contentDescription = stringResource(R.string.common_continue),
+                        )
+                    }
+                },
+            )
+        },
+        bottomBar = {
+            LanguageAd(state.bottomAd, onIntent, Modifier.navigationBarsPadding())
+        },
+    ) { innerPadding ->
+        Column(modifier = Modifier.padding(innerPadding)) {
+            LanguageAd(state.topAd, onIntent, Modifier.padding(vertical = Spacing.medium))
+            LazyColumn(modifier = Modifier.weight(1f).selectableGroup()) {
+                items(
+                    items = state.languages,
+                    key = AppLanguage::tag,
+                    contentType = { "language" },
+                ) { language ->
+                    LanguageRow(
+                        language = language,
+                        selected = language.tag == state.selectedTag,
+                        onClick = { onIntent(LanguageIntent.LanguageClicked(language.tag)) },
+                    )
+                }
+            }
+        }
+    }
+}
+
 /** Takes no space without an ad. */
 @Composable
 private fun LanguageAd(
@@ -560,13 +701,28 @@ private fun LanguageAd(
     NativeAd(
         placement = placement,
         onClick = { onIntent(LanguageIntent.AdClicked) },
-        onRemove = { onIntent(LanguageIntent.AdRemoved(placement)) },
+        onCloseOrFail = { onIntent(LanguageIntent.AdClosedOrFailed(placement)) },
         modifier = modifier,
     )
 }
 ```
 
-- [ ] **Step 7: UI test.** Ở hai chỗ ghi trong Files, đổi `onNodeWithText` của `common_continue` thành `onNodeWithContentDescription`.
+`LanguageRoute`, thêm một nhánh vào `when (effect)`:
+
+```kotlin
+is LanguageEffect.PreloadAd -> preloadNativeAd(effect.placement)
+```
+
+- [ ] **Step 7: UI test.** Nút Continue giờ là icon, nên tìm bằng mô tả:
+
+```kotlin
+// OpeningFlowRobot.kt, pickEnglish()
+onNodeWithContentDescription(text(R.string.common_continue)).performClick()
+
+// OpeningFlowTest.kt, pickLanguage()
+compose.onNodeWithContentDescription(compose.text(continueLabel)).performClick()
+```
+
 - [ ] **Step 8:** Chạy lại lệnh ở Step 2 → PASS. `./gradlew gate` → `BUILD SUCCESSFUL`. `./gradlew :app:connectedDebugAndroidTest` trên máy ảo → 0 lỗi.
 - [ ] **Step 9: Commit** `feat(ads): show native ads on the language screen`
 
@@ -581,9 +737,11 @@ private fun LanguageAd(
 | Tên | Vì sao |
 |---|---|
 | `awaitAdsAllowed`, `AwaitLanguageAdsUseCase` | `await` báo trước là hàm có thể treo lâu, giống `awaitSplashAdFormat` |
+| `showAdsWhenAllowed`, `preloadLanguageAdsWhenAllowed` | Nói rõ hàm đợi người dùng đồng ý; `loadAds` thì không |
 | `preloadNativeAd` | Có gọi mạng, nên không dùng `get` hay `prepare` |
-| `AdTurns`, `first`, `next` | Hai quảng cáo thay phiên ở một chỗ; "1.1" và "1.2" chỉ có nghĩa trong file config |
-| `hasSwitchedAds`, `AdRemoved` | Nói chuyện đã xảy ra, như `AdClosedOrFailed` ở Splash |
+| `AdWithReplacement`, `hasReplacedAds` | Cùng một từ "replace" từ model tới state; đọc là hiểu 1.2 thay cho 1.1 |
+| `AdClosedOrFailed`, `onCloseOrFail` | Trùng từ với `SplashIntent.AdClosedOrFailed`, vì cùng một chuyện |
+| `topAd`, `bottomAd`, `currentAd` | Quảng cáo đang hiện ở ô đó, null là không có |
 
 - [ ] **Step 2: README.** Thêm vào mục Quảng cáo: bảng 4 vị trí, luật "quảng cáo đầu tắt thì cả ô tắt", và Splash tải trước cặp 1.x.
 - [ ] **Step 3: Chạy trên máy ảo, bản debug.** Firebase chưa có config mới thì thay giá trị Remote Config trong bộ nhớ như lần thử Splash. Đếm yêu cầu tải bằng `adb logcat -s TESTERADSEVENT AdsRepository`.
