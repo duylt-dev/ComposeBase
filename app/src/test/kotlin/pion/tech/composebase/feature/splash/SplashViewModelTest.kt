@@ -110,8 +110,8 @@ class SplashViewModelTest {
         val viewModel = viewModel()
         viewModel.effects.test {
             awaitAd(this@runTest)
-            viewModel.onIntent(SplashIntent.AdRequested)
-            viewModel.onIntent(SplashIntent.AdFinished)
+            viewModel.onIntent(SplashIntent.AdLoadStarted(SplashAdFormat.APP_OPEN))
+            viewModel.onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.APP_OPEN))
             assertEquals(SplashEffect.NavigateNext, awaitItem())
         }
     }
@@ -122,7 +122,7 @@ class SplashViewModelTest {
         val viewModel = viewModel()
         viewModel.effects.test {
             awaitAd(this@runTest)
-            viewModel.onIntent(SplashIntent.AdRequested)
+            viewModel.onIntent(SplashIntent.AdLoadStarted(SplashAdFormat.APP_OPEN))
             passTime(AD_CALLBACK_TIMEOUT - 1.milliseconds)
             expectNoEvents()
 
@@ -137,12 +137,12 @@ class SplashViewModelTest {
         val viewModel = viewModel()
         viewModel.effects.test {
             awaitAd(this@runTest)
-            viewModel.onIntent(SplashIntent.AdRequested)
-            viewModel.onIntent(SplashIntent.AdShown)
+            viewModel.onIntent(SplashIntent.AdLoadStarted(SplashAdFormat.APP_OPEN))
+            viewModel.onIntent(SplashIntent.AdOpened(SplashAdFormat.APP_OPEN))
             passTime(LONG_TIME)
             expectNoEvents()
 
-            viewModel.onIntent(SplashIntent.AdFinished)
+            viewModel.onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.APP_OPEN))
             assertEquals(SplashEffect.NavigateNext, awaitItem())
         }
     }
@@ -153,13 +153,13 @@ class SplashViewModelTest {
         val viewModel = viewModel()
         viewModel.effects.test {
             awaitAd(this@runTest)
-            viewModel.onIntent(SplashIntent.AdRequested)
+            viewModel.onIntent(SplashIntent.AdLoadStarted(SplashAdFormat.APP_OPEN))
             passTime(AD_CALLBACK_TIMEOUT)
             assertEquals(SplashEffect.NavigateNext, awaitItem())
 
-            viewModel.onIntent(SplashIntent.AdShown)
-            viewModel.onIntent(SplashIntent.AdFinished)
-            viewModel.onIntent(SplashIntent.AdFinished)
+            viewModel.onIntent(SplashIntent.AdOpened(SplashAdFormat.APP_OPEN))
+            viewModel.onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.APP_OPEN))
+            viewModel.onIntent(SplashIntent.AdClosedOrFailed(SplashAdFormat.APP_OPEN))
             passTime(LONG_TIME)
             expectNoEvents()
         }

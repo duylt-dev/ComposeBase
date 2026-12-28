@@ -8,15 +8,18 @@ import pion.tech.composebase.domain.model.SplashAdFormat
 /** [isLoading] is false once the splash is over. Add fields when it shows real loading progress. */
 data class SplashState(val isLoading: Boolean = true) : UiState
 
+/** What just happened to the ad of [format]. */
 sealed interface SplashIntent : UiIntent {
-    /** The ads library was asked for the ad. It may still load for a while. */
-    data object AdRequested : SplashIntent
+    val format: SplashAdFormat
+
+    /** The ads library started to load the ad. It may take a while. */
+    data class AdLoadStarted(override val format: SplashAdFormat) : SplashIntent
 
     /** The ad covers the screen now, for as long as the user keeps it open. */
-    data object AdShown : SplashIntent
+    data class AdOpened(override val format: SplashAdFormat) : SplashIntent
 
     /** The user closed the ad, or it could not be shown. */
-    data object AdFinished : SplashIntent
+    data class AdClosedOrFailed(override val format: SplashAdFormat) : SplashIntent
 }
 
 sealed interface SplashEffect : UiEffect {

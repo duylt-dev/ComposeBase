@@ -6,14 +6,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import pion.tech.composebase.core.mvi.MviViewModel
+import pion.tech.composebase.domain.model.SplashAdFormat
 import pion.tech.composebase.domain.usecase.AwaitSplashAdFormatUseCase
 import javax.inject.Inject
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Shows the logo, then at most one ad, then leaves exactly once: a missing, broken or silent ad never keeps
- * the user here. Other work the app needs before its first screen goes next to the logo delay.
+ * Shows the logo, then one ad at most, or an interstitial with a native ad after it, then leaves exactly once:
+ * a missing, broken or silent ad never keeps the user here. Other work the app needs before its first screen
+ * goes next to the logo delay.
  */
 @HiltViewModel
 class SplashViewModel @Inject constructor(
@@ -21,6 +23,7 @@ class SplashViewModel @Inject constructor(
 ) : MviViewModel<SplashState, SplashIntent, SplashEffect>(SplashState()) {
 
     private var adCallbackTimeoutJob: Job? = null
+    private var isNativeRequested = false
 
     init {
         launchSafely(onError = { leaveSplash() }) {
@@ -35,9 +38,9 @@ class SplashViewModel @Inject constructor(
     override fun onIntent(intent: SplashIntent) {
         launchSafely {
             when (intent) {
-                SplashIntent.AdRequested -> startAdCallbackTimeout()
-                SplashIntent.AdShown -> adCallbackTimeoutJob?.cancel()
-                SplashIntent.AdFinished -> leaveSplash()
+                is SplashIntent.AdLoadStarted -> startAdCallbackTimeout()
+                is SplashIntent.AdOpened -> adCallbackTimeoutJob?.cancel()
+                is SplashIntent.AdClosedOrFailed -> showNextAdOrLeaveSplash(closedAd = intent.format)
             }
         }
     }
@@ -51,6 +54,22 @@ class SplashViewModel @Inject constructor(
             delay(AD_CALLBACK_TIMEOUT)
             leaveSplash()
         }
+    }
+
+    /** Only the interstitial has a next ad. */
+    private fun showNextAdOrLeaveSplash(closedAd: SplashAdFormat) {
+        when (closedAd) {
+            SplashAdFormat.INTERSTITIAL -> requestNativeAfterInterstitial()
+            SplashAdFormat.APP_OPEN, SplashAdFormat.NATIVE_INTERSTITIAL -> leaveSplash()
+        }
+    }
+
+    /** At most once, and never after leaving: a late callback must not open an ad over the next screen. */
+    private fun requestNativeAfterInterstitial() {
+        if (!currentState.isLoading || isNativeRequested) return
+        isNativeRequested = true
+        adCallbackTimeoutJob?.cancel()
+        sendEffect(SplashEffect.ShowAd(SplashAdFormat.NATIVE_INTERSTITIAL))
     }
 
     /** Only the first call counts: late and repeated ad callbacks must not navigate again. */
@@ -69,6 +88,9 @@ class SplashViewModel @Inject constructor(
 
         /** Given to the ads library, which reports a failure when it passes. */
         val AD_LOAD_TIMEOUT: Duration = 15.seconds
+
+        /** Shorter than [AD_LOAD_TIMEOUT]: the native ad has been loading since the interstitial was requested. */
+        val NATIVE_LOAD_TIMEOUT: Duration = 5.seconds
 
         /** Only passes when the library reports nothing at all, so it is longer than [AD_LOAD_TIMEOUT]. */
         val AD_CALLBACK_TIMEOUT: Duration = AD_LOAD_TIMEOUT + 1.seconds

@@ -17,6 +17,20 @@
       "configName": "splash",
       "isOn": true,
       "type": "open_app"
+    },
+    {
+      "configName": "splash_afterinter",
+      "isOn": false,
+      "type": "native_interstitial",
+      "ctaGradientListColor": ["#2F8FE6", "#304574"],
+      "textCTAColor": "#FFFFFF",
+      "ctaRatio": "100:40",
+      "ctaConnerRadius": 5,
+      "layoutTemplate": "nativefull_closebot_ctatop",
+      "backGroundColor": "#FFFFFF",
+      "textContentColor": "#2E2E2E",
+      "isPreloadAfterShow": false,
+      "isCloseWhenClick": false
     }
   ]
 }

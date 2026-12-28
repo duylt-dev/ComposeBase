@@ -169,7 +169,7 @@ Khi gắn Google Play Billing: viết một class mới cài đặt `PremiumRepo
 
 ## Quảng cáo
 
-App dùng thư viện nội bộ Dolphin-Ads. Màn Splash hiện tối đa một quảng cáo: hiện logo, đợi thư viện sẵn sàng, rồi tải quảng cáo. Mỗi bước có giới hạn thời gian đặt ở cuối `SplashViewModel`; lỗi hay hết giờ thì app đi tiếp. Người dùng chưa trả lời form xin đồng ý (GDPR) thì không có quảng cáo.
+App dùng thư viện nội bộ Dolphin-Ads. Màn Splash hiện logo, đợi thư viện sẵn sàng, rồi tải và hiện một quảng cáo; nếu đó là interstitial và config `splash_afterinter` đang bật thì thêm một native toàn màn hình. Mỗi bước có giới hạn thời gian đặt ở cuối `SplashViewModel`; lỗi hay hết giờ thì app đi tiếp. Người dùng chưa trả lời form xin đồng ý (GDPR) thì không có quảng cáo.
 
 | Cần có | Đặt ở đâu |
 |---|---|
