@@ -49,5 +49,6 @@ Giá trị Remote Config được thay ngay trong bộ nhớ của app trên má
 | 3 | Interstitial, `splash_afterinter` bật | **Chưa thấy native hiện.** Google trả `No fill` cho mã native test ở cả hai máy ảo (Android 15 và 10). Nhánh lỗi đạt: đóng interstitial khoảng 1 giây sau thì sang Language |
 | 4 | Như ca 3, bấm Home 20 giây rồi quay lại | Đạt với native bị `No fill`: interstitial vẫn còn, đóng thì sang Language, 25 giây sau không có quảng cáo nào đè lên |
 | 5 | Premium | Cờ đang là true: đạt, sang Language và không tải quảng cáo (bản tạm tự bật cờ lúc Splash chạy). Cờ lưu từ lần mở trước: thư viện xoá trước khi Splash đọc vì base chưa có `iap_id.json`, nên interstitial vẫn hiện |
+| 6 | Xoay máy khi native đang mở | Đạt, thử bằng một `Dialog` thay cho native vì không có native thật: sang Language. Trước khi sửa, app kẹt ở Splash, vì thư viện đóng native theo Activity mà không báo gì |
 
 Còn phải chạy: ca 3 trên máy nhận được native, và Premium với `iap_id.json` cùng một gói đã mua thật.
