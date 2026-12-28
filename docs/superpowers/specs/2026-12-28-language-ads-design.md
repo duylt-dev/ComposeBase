@@ -1,6 +1,6 @@
 # Quảng cáo ở màn Language: thiết kế
 
-Ngày: 2026-12-28 · Nhánh: `feat/ads_intergration` · Trạng thái: chờ dev duyệt · Nối tiếp `2026-12-28-splash-ads-design.md`
+Ngày: 2026-12-28 · Nhánh: `feat/ads_intergration` · Trạng thái: dev đã duyệt · Nối tiếp `2026-12-28-splash-ads-design.md`
 
 ## Mục đích
 
@@ -64,10 +64,11 @@ Cặp 2.1/2.2 theo cùng luật.
 
 | Nơi | Thay đổi |
 |---|---|
-| `:domain` | Tên config, space trong `AdPlacements`; model cho một ô gồm quảng cáo đầu và quảng cáo thay thế; `AdsRepository` thêm hàm chờ được phép tải và hàm đọc config native; `AwaitLanguageAdsUseCase` giữ luật, Splash và Language cùng gọi |
+| `:domain` | Tên config, space trong `AdPlacements`; model cho một ô gồm quảng cáo đầu và quảng cáo thay thế; `AdsRepository` thêm hàm chờ được phép tải và hàm hỏi config có bật không; `AwaitLanguageAdsUseCase` giữ luật, Splash và Language cùng gọi |
 | `:data` | `AdsRepositoryImpl` làm hai hàm trên, dùng lại phần chờ form đồng ý |
 | `feature/splash` | Effect `PreloadLanguageAds`, Route gọi `loadNativeAd` |
-| `feature/language` | State giữ quảng cáo của từng ô; Intent báo bấm và thu gọn; Effect tải trước 2.2; dấu ✓ trên `AppTopBar`; một composable hiện native, dùng cho cả hai ô |
+| `feature/language` | State suy ra quảng cáo của từng ô; Intent báo bấm và báo quảng cáo mất; Effect tải trước 2.2; dấu ✓ trên `AppTopBar` |
+| `core/ads` | Composable hiện native và hàm tải trước, vì Splash và Language cùng dùng |
 | `assets` | 4 config `language1.1`, `language1.2`, `language2.1`, `language2.2` và 6 space, mã test của Google, mẫu giống Satellite2 |
 | Test, README | Fake, unit test, UI test tìm ✓ qua mô tả "Continue"; mục Quảng cáo |
 
@@ -85,7 +86,7 @@ Cặp 2.1/2.2 theo cùng luật.
 - Tên config viết thường như `splash_afterinter`, khác Satellite2 (`Language1.1`, `Language2.1_naitve`). Không chép thẳng config của Satellite2 sang được.
 - Dấu ✓ mờ khi chưa chọn; Satellite2 thì ẩn.
 - Mở từ Settings vẫn có quảng cáo như Satellite2, và tải trước 2.2 (Satellite2 thì không).
-- Composable native để trong `feature/language`. Onboarding cần thì chuyển sang `core`.
+- App không đọc `isCloseWhenClick`. Thư viện tự ẩn khung chứa khi cờ bật, app thấy khung bị ẩn thì bỏ ô đó.
 
 ## Dev cần làm
 
@@ -100,7 +101,7 @@ Unit test:
 | L1 | 1.1 tắt, 1.2 bật; tương tự 2.x | Không có quảng cáo nào ở ô đó, danh sách tải trước cũng không có |
 | L2 | 1.1 bật, 1.2 tắt | Hiện 1.1, chọn ngôn ngữ thì ẩn ô |
 | L3 | Chọn ngôn ngữ, hoặc bấm 1.1 | Cả hai ô sang quảng cáo thay thế; chọn lần nữa không đổi |
-| L4 | Bấm 1.2 với `isCloseWhenClick` bật, tắt | Ẩn, giữ nguyên |
+| L4 | Thư viện đóng 1.2 sau khi bấm | Ô đáy ẩn, chọn ngôn ngữ khác cũng không hiện lại |
 | L5 | Premium, hoặc chưa được đồng ý | Không có quảng cáo, vẫn chọn được ngôn ngữ |
 | L6 | Đang lưu, lưu lỗi | Không có quảng cáo, hiện lại |
 | S1 | Splash tắt quảng cáo, open app, interstitial kèm native | `PreloadLanguageAds` phát đúng một lần |
