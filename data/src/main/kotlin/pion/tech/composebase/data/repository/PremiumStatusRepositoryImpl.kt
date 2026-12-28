@@ -9,7 +9,10 @@ import kotlinx.coroutines.flow.flow
 import pion.tech.composebase.domain.repository.PremiumStatusRepository
 import javax.inject.Inject
 
-/** The ads library keeps the flag: it checks past purchases when the app starts and saves the result. */
+/**
+ * The ads library keeps the flag. The app sets it with `setAdPremium` after a purchase, and at every start the library
+ * clears it again unless `iap_id.json` in assets lists a product the user owns.
+ */
 internal class PremiumStatusRepositoryImpl @Inject constructor() : PremiumStatusRepository {
 
     /** The library throws until it is initialized, for example in a build without Firebase. */

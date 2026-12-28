@@ -167,7 +167,7 @@ Màn hình Premium mới có giao diện. Giá là dữ liệu mẫu trong `Mock
 
 Khi gắn Google Play Billing: viết một class mới cài đặt `PremiumRepository` trong `:data`, chuyển dòng `@Binds` từ `MockModule.kt` sang `DataModule.kt`, rồi thêm use case mua và khôi phục cho `IapViewModel`. `bundleRelease` báo lỗi khi vẫn còn giá mẫu.
 
-Cần biết user có Premium không thì inject `ObserveIsPremiumUseCase`, không gọi thẳng thư viện quảng cáo. User Premium không có quảng cáo ở Splash.
+Cần biết user có Premium không thì inject `ObserveIsPremiumUseCase`, không gọi thẳng thư viện quảng cáo. User Premium không có quảng cáo ở Splash. Thư viện quảng cáo giữ cờ này: mua xong thì app gọi `setAdPremium(true)`, và app phải có `iap_id.json` trong `assets`. Thiếu file đó, thư viện xoá cờ ở mỗi lần mở app.
 
 ## Quảng cáo
 
@@ -181,7 +181,7 @@ App dùng thư viện nội bộ Dolphin-Ads. Màn Splash hiện logo, đợi th
 | Mã từng quảng cáo | `app/src/main/assets/admob_id.txt` |
 | Bật, tắt, đổi loại | `app/src/main/assets/config_show_ads.txt` |
 
-Remote Config có key `admob_id` hoặc `config_show_ads` thì giá trị đó thay cho file trong `assets`. Config `splash` nhận `type` là `open_app` hoặc `interstitial`; `isOn: false` thì tắt. AdMob không khuyến khích interstitial ngay lúc mở app, nên giữ `open_app` nếu không có lý do riêng.
+Remote Config có key `admob_id` hoặc `config_show_ads` thì giá trị đó thay cho file trong `assets`, nên thêm quảng cáo mới phải thêm ở cả hai nơi. Khi tải Remote Config thất bại, thư viện không đọc `admob_id.txt` và lần mở đó không có quảng cáo. Config `splash` nhận `type` là `open_app` hoặc `interstitial`; `isOn: false` thì tắt. AdMob không khuyến khích interstitial ngay lúc mở app, nên giữ `open_app` nếu không có lý do riêng.
 
 Bản debug luôn dùng quảng cáo test của Google và hỏi form xin đồng ý như ở châu Âu; trả lời rồi thì xoá dữ liệu app mới hiện lại. Mã trong base cũng là mã test, và `bundleRelease` báo lỗi khi vẫn còn mã này.
 
