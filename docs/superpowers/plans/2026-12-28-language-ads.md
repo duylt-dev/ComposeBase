@@ -16,7 +16,7 @@
 |---|---|
 | YAGNI | Không có bộ đếm giờ, hộp thoại xác nhận, tải trước Onboarding, chữ "đang tải quảng cáo" |
 | KISS | Luật "không có 1.1 thì không có 1.2" nằm ngay trong kiểu dữ liệu: `AdWithReplacement.first` không được null |
-| DRY | Một composable `NativeAd` cho cả hai ô, một hàm `preloadNativeAd` cho Splash và Language |
+| DRY | Một `awaitLibraryReady` cho mọi hàm đợi thư viện; một composable `NativeAd` cho cả hai ô, một hàm `preloadNativeAd` cho Splash và Language |
 | SSOT | Tên config và space chỉ ở `AdPlacements`; luật chỉ ở `AwaitLanguageAdsUseCase`; cờ tự đóng do thư viện đọc, app chỉ xem khung chứa đã bị ẩn chưa |
 
 ## Global Constraints
@@ -111,14 +111,18 @@ class FakeAdsRepository(private val configsOn: Set<String> = emptySet()) : AdsRe
     override suspend fun awaitSplashAdFormat(): SplashAdFormat? = splashAdFormat.await()
     override suspend fun awaitAdsAllowed(): Boolean = adsAllowed.await()
     override fun isAdOn(configName: String): Boolean = configName in configsOn
+
+    companion object {
+        val LANGUAGE_CONFIGS = setOf("language1.1", "language1.2", "language2.1", "language2.2")
+    }
 }
 ```
 
 ```kotlin
 class AwaitLanguageAdsUseCaseTest {
-    private suspend fun languageAds(vararg configsOn: String, isAllowed: Boolean = true, isPremium: Boolean = false) =
+    private suspend fun languageAds(configsOn: Set<String>, isAllowed: Boolean = true, isPremium: Boolean = false) =
         AwaitLanguageAdsUseCase(
-            FakeAdsRepository(configsOn.toSet()).apply { adsAllowed = CompletableDeferred(isAllowed) },
+            FakeAdsRepository(configsOn).apply { adsAllowed = CompletableDeferred(isAllowed) },
             ObserveIsPremiumUseCase(FakePremiumStatusRepository(isPremium)),
         )()
 
@@ -128,12 +132,12 @@ class AwaitLanguageAdsUseCaseTest {
             top = AdWithReplacement(LANGUAGE_TOP_FIRST, LANGUAGE_TOP_REPLACEMENT),
             bottom = AdWithReplacement(LANGUAGE_BOTTOM_FIRST, LANGUAGE_BOTTOM_REPLACEMENT),
         )
-        assertEquals(expected, languageAds(*ALL))
+        assertEquals(expected, languageAds(LANGUAGE_CONFIGS))
     }
 
     @Test
     fun `no replacement without the first ad`() = runTest {
-        assertEquals(LanguageAds(), languageAds("language1.2", "language2.2"))
+        assertEquals(LanguageAds(), languageAds(setOf("language1.2", "language2.2")))
     }
 
     @Test
@@ -142,17 +146,13 @@ class AwaitLanguageAdsUseCaseTest {
             top = AdWithReplacement(LANGUAGE_TOP_FIRST, null),
             bottom = AdWithReplacement(LANGUAGE_BOTTOM_FIRST, null),
         )
-        assertEquals(expected, languageAds("language1.1", "language2.1"))
+        assertEquals(expected, languageAds(setOf("language1.1", "language2.1")))
     }
 
     @Test
     fun `no ads for Premium users or without consent`() = runTest {
-        assertEquals(LanguageAds(), languageAds(*ALL, isPremium = true))
-        assertEquals(LanguageAds(), languageAds(*ALL, isAllowed = false))
-    }
-
-    private companion object {
-        val ALL = arrayOf("language1.1", "language1.2", "language2.1", "language2.2")
+        assertEquals(LanguageAds(), languageAds(LANGUAGE_CONFIGS, isPremium = true))
+        assertEquals(LanguageAds(), languageAds(LANGUAGE_CONFIGS, isAllowed = false))
     }
 }
 ```
@@ -189,8 +189,7 @@ class AwaitLanguageAdsUseCase @Inject constructor(
 
 ```kotlin
 override suspend fun awaitSplashAdFormat(): SplashAdFormat? {
-    if (!isInitialized) return null
-    isAdsReadyFlow().first { it }
+    if (!awaitLibraryReady()) return null
     val format = getDisplayConfig(AdPlacements.SPLASH_CONFIG).toSplashAdFormat()
     val isAllowed = format != null && awaitAdsAllowed()
     if (config.isDebug) Log.i(TAG, "Splash ad: $format, allowed by consent: $isAllowed")
@@ -198,13 +197,22 @@ override suspend fun awaitSplashAdFormat(): SplashAdFormat? {
 }
 
 override suspend fun awaitAdsAllowed(): Boolean {
-    if (!isInitialized) return false
-    isAdsReadyFlow().first { it }
+    if (!awaitLibraryReady()) return false
     val consent = UserMessagingPlatform.getConsentInformation(application)
     return awaitConsent(consent::getConsentStatus, consent::canRequestAds)
 }
 
 override fun isAdOn(configName: String): Boolean = getDisplayConfig(configName)?.isOn == true
+
+/**
+ * Suspends until the library has loaded its configs, which may never happen.
+ *
+ * @return false at once when the library failed to initialize.
+ */
+private suspend fun awaitLibraryReady(): Boolean {
+    if (isInitialized) isAdsReadyFlow().first { it }
+    return isInitialized
+}
 ```
 
 - [ ] **Step 6: Assets.** `admob_id.txt`, thêm vào `listAds` 6 mục, chỉ khác `spaceName`: `language1.1_native1`, `language1.1_native2`, `language1.2_native1`, `language1.2_native2`, `language2.1_native`, `language2.2_native`.
@@ -280,7 +288,7 @@ class SplashLanguageAdsPreloadTest {
 
     @get:Rule val mainDispatcher = MainDispatcherRule()
 
-    private val ads = FakeAdsRepository(configsOn = setOf("language1.1", "language1.2", "language2.1", "language2.2"))
+    private val ads = FakeAdsRepository(LANGUAGE_CONFIGS)
     private val preload =
         SplashEffect.PreloadLanguageAds(listOf(LANGUAGE_BOTTOM_FIRST, LANGUAGE_BOTTOM_REPLACEMENT))
 
@@ -401,7 +409,7 @@ class LanguageAdsTest {
     @get:Rule val mainDispatcher = MainDispatcherRule()
 
     private val languages = FakeLanguageRepository()
-    private val ads = FakeAdsRepository(configsOn = setOf("language1.1", "language1.2", "language2.1", "language2.2"))
+    private val ads = FakeAdsRepository(LANGUAGE_CONFIGS)
     private val viewModel by lazy {
         LanguageViewModel(
             GetLanguagesUseCase(languages),
