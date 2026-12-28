@@ -52,6 +52,7 @@ Dev yêu cầu: 1.2 phải hiện đè lên 1.1 (2.2 lên 2.1), người dùng k
 | Dùng chung một khung như Satellite2 | Ít code hơn. 1.1 tải chậm hơn 1.2 thì tới sau và đè mất 1.2; 1.2 lỗi thì mất luôn 1.1 |
 | Bỏ khung cũ, dựng khung mới (bản đầu) | Nháy khung trống, đây là lỗi dev báo |
 
+- 1.1 bị đóng trong lúc 1.2 đang tải: chỉ bỏ 1.1, 1.2 vẫn tải tiếp.
 - 1.1 chưa kịp hiện mà đã phải đổi: bỏ 1.1, ô vẫn là "Loading ads" cho tới khi 1.2 hiện.
 - 1.2 trong config giống hệt 1.1 về mẫu, màu và nút; 2.2 giống 2.1. Remote Config cũng phải đặt như vậy.
 - 1.2 luôn bung to như Satellite2, kể cả khi người dùng đã thu gọn 1.1 (dev chọn).
@@ -150,11 +151,14 @@ Máy ảo Pixel 4a, Android 15, 2026-12-28. Bản tạm tắt `isDebug` để kh
 | Thu gọn 1.1 rồi chọn ngôn ngữ | 1.2 bung to |
 | Mạng chậm, chọn ngôn ngữ khi chưa có quảng cáo | "Loading ads" ở cả hai ô, sau đó hiện 1.2 và 2.2; 1.1 tới muộn không đè lên |
 | Xoay máy lúc đang tải, và sau khi đổi | Quảng cáo hiện lại đúng cái đang hiện |
+| Bấm Home khi đang tải rồi mở lại app | Quảng cáo vẫn hiện |
 | Mất mạng | Hai ô ẩn, danh sách dùng bình thường |
 | Bấm ✓ | Sang Onboarding, không có yêu cầu tải thừa |
 | Mở từ Settings, bấm ← và ✓ | Có quảng cáo, ngôn ngữ đổi đúng |
 | Màn 360×640dp | 1.1 đang mở rộng che hết danh sách; thu gọn thì thấy hai dòng. Dấu ✓ không bị che |
 
 **Còn lộ:** quảng cáo thay thế là video thì ô video trắng khoảng 1 đến 1,5 giây trên máy ảo, vì thư viện không báo lúc video vẽ xong. Không giữ quảng cáo cũ đè lên lâu hơn, để tránh hai quảng cáo chồng nhau. Muốn hết hẳn thì tắt loại video cho mã 1.2 và 2.2 trên AdMob.
+
+**Lỗi còn mở, chờ dev chọn:** ở màn ngang, 1.1 mở rộng che kín cả màn hình, mất cả dấu ✓ và nút thu gọn; chỉ còn cách xoay dọc hoặc bấm Back. Satellite2 khoá màn dọc nên không gặp.
 
 **Chưa chạy:** máy thật, mã quảng cáo thật, và bản release.

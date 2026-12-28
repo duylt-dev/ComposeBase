@@ -80,7 +80,7 @@ private fun NativeAdView(
 
 private fun View.nativeAdContainer(): ViewGroup = findViewById(R.id.native_ad_container)
 
-/** A failure reported by a detached [container] belongs to a screen that is gone, so it is dropped. */
+/** What a detached [container] reports belongs to an ad that has left the screen, so it is dropped. */
 private fun showNativeAdIn(
     container: ViewGroup,
     placement: NativeAdPlacement,
@@ -93,7 +93,7 @@ private fun showNativeAdIn(
         configName = placement.configName,
         listSpaceName = placement.spaceNames,
         viewGroupAds = container,
-        onAdShow = onShow,
+        onAdShow = { if (container.isAttachedToWindow) onShow() },
         onAdFailed = { _, _ -> if (container.isAttachedToWindow) onCloseOrFail() },
         onAdClicked = {
             reportIfClosed()

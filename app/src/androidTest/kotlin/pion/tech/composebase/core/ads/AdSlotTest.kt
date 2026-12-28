@@ -55,6 +55,27 @@ class AdSlotTest {
     }
 
     @Test
+    fun closingTheOldAdLeavesTheReplacementLoading() {
+        compose.runOnIdle { onShow.getValue(first)() }
+        compose.runOnIdle { placement = replacement }
+        compose.runOnIdle { onFail.getValue(first)() }
+
+        compose.onNodeWithText("first").assertDoesNotExist()
+        compose.onNodeWithText("replacement").assertIsDisplayed()
+        assertEquals(0, closedOrFailedCount)
+    }
+
+    @Test
+    fun closingTheOldAdIsReportedWhenItsReplacementHasFailed() {
+        compose.runOnIdle { onShow.getValue(first)() }
+        compose.runOnIdle { placement = replacement }
+        compose.runOnIdle { onFail.getValue(replacement)() }
+        compose.runOnIdle { onFail.getValue(first)() }
+
+        compose.runOnIdle { assertEquals(1, closedOrFailedCount) }
+    }
+
+    @Test
     fun adThatNeverShowedIsDroppedAtOnce() {
         compose.runOnIdle { placement = replacement }
 
