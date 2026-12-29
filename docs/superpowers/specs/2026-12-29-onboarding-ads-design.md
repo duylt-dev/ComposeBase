@@ -52,7 +52,7 @@ Language ✓ ─┬─ Confirm bật ─→ dialog Confirm + native language_con
 - Nội dung dialog cuộn được, nút Xác nhận và X luôn thấy, để quảng cáo cao không làm người dùng kẹt.
 - Không mang sang dòng chữ "app sẽ khởi động lại", vì nó chỉ dành cho `splash_refresh`.
 
-Ba cờ đọc từ Remote Config, **đúng tên key của Satellite2**: `isEnableConfirmLanguageDialog`, `isEnableChangeLanguageDialog` (mặc định tắt) và `maxTimeShowChangeLanguageScreen` (mili giây, thiếu key thì 5000; 0 trở xuống thì không hiện dialog Change).
+Ba cờ đọc từ Remote Config, **đúng tên key của Satellite2**: `isEnableConfirmLanguageDialog`, `isEnableChangeLanguageDialog` (mặc định tắt) và `maxTimeShowChangeLanguageScreen` (mili giây, thiếu key hoặc gõ sai thì 5000, quá 15000 thì tính là 15000; 0 trở xuống thì không hiện dialog Change).
 
 ## Trang của Onboarding
 
