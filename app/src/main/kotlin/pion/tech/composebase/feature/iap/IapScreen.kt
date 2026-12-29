@@ -93,7 +93,10 @@ private fun IapBottomBar(
             enabled = canBuy,
             modifier = Modifier.fillMaxWidth(),
         ) { Text(stringResource(R.string.common_continue)) }
-        AppTextButton(text = stringResource(R.string.iap_continue_free), onClick = { onIntent(IapIntent.CloseClicked) })
+        AppTextButton(
+            text = stringResource(R.string.iap_continue_free),
+            onClick = { onIntent(IapIntent.ContinueFreeClicked) },
+        )
         Text(
             text = stringResource(R.string.iap_renew_note),
             style = MaterialTheme.typography.bodySmall,

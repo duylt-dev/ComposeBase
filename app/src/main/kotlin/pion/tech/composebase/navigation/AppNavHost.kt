@@ -63,6 +63,7 @@ private fun NavGraphBuilder.openingFlow(navController: NavHostController) {
                     navController.replaceFrom(entry, PostsDestination)
                 }
             },
+            isInOpeningFlow = !isFromSettings,
         )
     }
 }
