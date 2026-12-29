@@ -58,3 +58,23 @@ Giữ log `DBG_NATIVE_ZOOM` để đo lại trên cùng máy HONOR, rồi xoá h
 | Xoay ngang | Khung lúc tải cao bằng quảng cáo đã thu gọn |
 
 Sau đó chạy `./gradlew gate` và các UI test trong `core/ads`.
+
+## Kết quả chạy thử
+
+HONOR ELA-LX2, Android 15, bản debug, quảng cáo test của Google, 2026-12-29. Trước khi sửa đo 2 lượt, sau khi sửa đo 4 lượt mở app.
+
+| | Trước | Sau |
+|---|---|---|
+| Chờ ở màn Language | 468 và 553ms | 1 đến 2ms |
+| Ô trên lúc tải | 38 → 360px | 360px ngay từ lần vẽ đầu |
+| Ô dưới lúc tải | 38 → 280px | 280px ngay từ lần vẽ đầu |
+| Ô dưới bung to | 685px | 685 hoặc 760px, tuỳ quảng cáo là video hay ảnh |
+
+| Ca | Kết quả |
+|---|---|
+| Thu gọn quảng cáo dưới | 760 → 280px, không bị cắt |
+| Chọn ngôn ngữ | 1.2 và 2.2 thay chỗ, hai khung giữ 280 và 360px cho tới lúc 1.2 bung to |
+| Chế độ máy bay | Cả hai ô ẩn, không để lại khoảng trống |
+| Xoay ngang | Ô dưới lúc tải 280px. Ô trên chỉ còn 200px vì màn không đủ cao; 1.2 bung to vẫn che kín màn, lỗi đã ghi ở thiết kế 2026-12-28 |
+
+**Chưa chạy:** quảng cáo thật, bản release, và mạng chậm (quảng cáo báo lỗi sau khi khung đã hiện một lúc).
