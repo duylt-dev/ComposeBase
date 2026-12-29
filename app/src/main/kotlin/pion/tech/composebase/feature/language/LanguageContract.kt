@@ -7,6 +7,7 @@ import pion.tech.composebase.domain.model.AdWithReplacement
 import pion.tech.composebase.domain.model.AppLanguage
 import pion.tech.composebase.domain.model.LanguageAds
 import pion.tech.composebase.domain.model.NativeAdPlacement
+import pion.tech.composebase.domain.model.currentAd
 
 data class LanguageState(
     val languages: List<AppLanguage> = emptyList(),
@@ -21,16 +22,14 @@ data class LanguageState(
     val canContinue: Boolean get() = selectedTag != null && !isSaving
 
     val topAd: NativeAdPlacement?
-        get() = ads.top.currentAd()
+        get() = ads.top.currentAdUnlessSaving()
 
     val bottomAd: NativeAdPlacement?
-        get() = ads.bottom.currentAd()
+        get() = ads.bottom.currentAdUnlessSaving()
 
     /** None while saving: that restarts the Activity, and an ad requested now would never be seen. */
-    private fun AdWithReplacement?.currentAd(): NativeAdPlacement? {
-        val placement = if (hasReplacedAds) this?.replacement else this?.first
-        return placement?.takeUnless { isSaving || it in closedOrFailedAds }
-    }
+    private fun AdWithReplacement?.currentAdUnlessSaving(): NativeAdPlacement? =
+        if (isSaving) null else currentAd(hasReplacedAds, closedOrFailedAds)
 }
 
 sealed interface LanguageIntent : UiIntent {

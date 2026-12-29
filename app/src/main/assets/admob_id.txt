@@ -47,6 +47,96 @@
       "spaceName": "language2.2_native",
       "adsType": "native",
       "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "language_confirm_native",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboard1.1_native1",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboard1.1_native2",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboard1.2_native1",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboard1.2_native2",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboard2_native",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboard3_native",
+      "adsType": "native",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull1.1_native1",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull1.1_native2",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull1.2_native1",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull1.2_native2",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull2.1_native1",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull2.1_native2",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull2.2_native1",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "onboardfull2.2_native2",
+      "adsType": "native_full_screen",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "afterinterstitial_native",
+      "adsType": "native_interstitial",
+      "id": "ca-app-pub-3940256099942544/2247696110"
+    },
+    {
+      "spaceName": "preload_interstitial_id1",
+      "adsType": "interstitial",
+      "id": "ca-app-pub-3940256099942544/1033173712"
+    },
+    {
+      "spaceName": "preload_interstitial_id2",
+      "adsType": "interstitial",
+      "id": "ca-app-pub-3940256099942544/1033173712"
     }
   ]
 }

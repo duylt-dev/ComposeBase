@@ -1,10 +1,12 @@
 package pion.tech.composebase.domain.usecase
 
 import kotlinx.coroutines.flow.first
-import pion.tech.composebase.domain.model.AdPlacements
-import pion.tech.composebase.domain.model.AdWithReplacement
+import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_BOTTOM_FIRST
+import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_BOTTOM_REPLACEMENT
+import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_CONFIRM
+import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_TOP_FIRST
+import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_TOP_REPLACEMENT
 import pion.tech.composebase.domain.model.LanguageAds
-import pion.tech.composebase.domain.model.NativeAdPlacement
 import pion.tech.composebase.domain.repository.AdsRepository
 import javax.inject.Inject
 
@@ -19,14 +21,9 @@ class AwaitLanguageAdsUseCase @Inject constructor(
     suspend operator fun invoke(): LanguageAds {
         if (observeIsPremium().first() || !repository.awaitAdsAllowed()) return LanguageAds()
         return LanguageAds(
-            top = adWithReplacement(AdPlacements.LANGUAGE_TOP_FIRST, AdPlacements.LANGUAGE_TOP_REPLACEMENT),
-            bottom = adWithReplacement(AdPlacements.LANGUAGE_BOTTOM_FIRST, AdPlacements.LANGUAGE_BOTTOM_REPLACEMENT),
+            top = repository.adWithReplacement(LANGUAGE_TOP_FIRST, LANGUAGE_TOP_REPLACEMENT),
+            bottom = repository.adWithReplacement(LANGUAGE_BOTTOM_FIRST, LANGUAGE_BOTTOM_REPLACEMENT),
+            confirm = LANGUAGE_CONFIRM.takeIf { repository.isAdOn(it.configName) },
         )
     }
-
-    /** A [first] ad that is off turns the whole place off, even when [replacement] is on. */
-    private fun adWithReplacement(first: NativeAdPlacement, replacement: NativeAdPlacement): AdWithReplacement? =
-        if (isOn(first)) AdWithReplacement(first, replacement.takeIf(::isOn)) else null
-
-    private fun isOn(placement: NativeAdPlacement): Boolean = repository.isAdOn(placement.configName)
 }

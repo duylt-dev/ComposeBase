@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_BOTTOM_FIRST
 import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_BOTTOM_REPLACEMENT
+import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_CONFIRM
 import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_TOP_FIRST
 import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_TOP_REPLACEMENT
 import pion.tech.composebase.domain.model.AdWithReplacement
@@ -46,6 +47,11 @@ class AwaitLanguageAdsUseCaseTest {
                 bottom = AdWithReplacement(LANGUAGE_BOTTOM_FIRST, null),
             )
         assertEquals(expected, languageAds(setOf("language1.1", "language2.1")))
+    }
+
+    @Test
+    fun `the confirm dialog has its own ad`() = runTest {
+        assertEquals(LanguageAds(confirm = LANGUAGE_CONFIRM), languageAds(setOf("language_confirm")))
     }
 
     @Test

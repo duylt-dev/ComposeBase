@@ -21,5 +21,17 @@ class FakeAdsRepository(private val configsOn: Set<String> = emptySet()) : AdsRe
 
     companion object {
         val LANGUAGE_CONFIGS = setOf("language1.1", "language1.2", "language2.1", "language2.2")
+        val ONBOARDING_CONFIGS =
+            setOf(
+                "onboard1.1",
+                "onboard1.2",
+                "onboard2",
+                "onboard3",
+                "onboardfull1.1",
+                "onboardfull1.2",
+                "onboardfull2.1",
+                "onboardfull2.2",
+                "onboardiap-x",
+            )
     }
 }
