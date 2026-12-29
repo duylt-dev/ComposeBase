@@ -98,7 +98,7 @@
       "textCTAColor": "#FFFFFF",
       "ctaRatio": "100:40",
       "ctaConnerRadius": 5,
-      "layoutTemplate": "medium_medialeft_iconright_ctaright",
+      "layoutTemplate": "larger_mediatop_iconleft_ctaright",
       "backGroundColor": "#F5F5F5",
       "textContentColor": "#2E2E2E",
       "isPreloadAfterShow": false,

@@ -151,7 +151,7 @@ Thêm vào `config_show_ads.txt` và `admob_id.txt` với mã test của Google.
 | `onboardfull1.2`, `onboardfull2.2` | Có | Giống hệt quảng cáo đầu về mẫu, màu và nút |
 | `onboardiap-x` | Có | `isShowNativeAfterInter: true` |
 | `afterinterstitial` | Có | `nativefull_icon_media_cta` |
-| `language_confirm` | Có | Satellite2 không có trong file. Dùng `medium_medialeft_iconright_ctaright` như `language2.1` |
+| `language_confirm` | Có | Satellite2 không có trong file. Dùng `larger_mediatop_iconleft_ctaright`: hộp thoại hẹp làm mẫu của `language2.1` mất nhãn "Ad", còn mẫu không có ô video thì thư viện chặn quảng cáo video |
 
 Hai cờ hành vi theo cách Language đang làm, không chép Satellite2: `isCloseWhenClick` là `false` ở quảng cáo đầu, `true` ở quảng cáo thay thế (Satellite2 bật ở `onboardfull1.1`, làm trống trang trước khi có quảng cáo thay thế). `isPreloadAfterShow` luôn `false`, để mỗi chỗ chỉ tải một lần. `onboard2`, `onboard3` giữ như Satellite2.
 
