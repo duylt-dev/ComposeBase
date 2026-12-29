@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import androidx.annotation.LayoutRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,11 +13,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.doOnAttach
 import androidx.core.view.isGone
+import androidx.core.view.updateLayoutParams
 import com.pion.libads.adhelper.destroyNativeAd
+import com.pion.libads.adhelper.getNativeTemplateByConfigName
 import com.pion.libads.adhelper.loadNativeAd
 import com.pion.libads.adhelper.showNativeAd
 import pion.tech.composebase.R
 import pion.tech.composebase.domain.model.NativeAdPlacement
+import com.pion.libads.R as LibAdsR
 
 /**
  * Requests every space of [placement] from the network, for a screen that opens later. The library skips a space
@@ -30,8 +34,9 @@ fun preloadNativeAd(placement: NativeAdPlacement) {
  * Shows [placement], and requests it from the network when it was not preloaded. A loading view fills the place
  * until the first ad arrives. When [placement] changes, the ad on the screen stays until the new one is ready.
  *
- * The library sets the height from the template in the config. A collapsible template pushes its neighbours away
- * instead of covering them. The ad is destroyed when this leaves the composition.
+ * The template in the config sets the height, and the loading view already has it. A collapsible template loads at
+ * its collapsed height, then expands and pushes its neighbours away instead of covering them. The ad is destroyed
+ * when this leaves the composition.
  *
  * @param onCloseOrFail called when there is nothing to show: remove this from the screen.
  */
@@ -62,6 +67,7 @@ private fun NativeAdView(
         factory = { context ->
             val root = LayoutInflater.from(context).inflate(R.layout.native_ad, FrameLayout(context), false)
             val container = root.nativeAdContainer()
+            container.reserveTemplateHeight(getNativeTemplateByConfigName(placement.configName)?.b)
             container.doOnAttach {
                 showNativeAdIn(
                     container = container,
@@ -79,6 +85,17 @@ private fun NativeAdView(
 }
 
 private fun View.nativeAdContainer(): ViewGroup = findViewById(R.id.native_ad_container)
+
+/**
+ * Gives this container the height that the library sets a moment later, so the loading view does not jump.
+ * Without a [templateLayout], or with one that has no height of its own, the container keeps its height.
+ */
+internal fun ViewGroup.reserveTemplateHeight(@LayoutRes templateLayout: Int?) {
+    if (templateLayout == null) return
+    val template = LayoutInflater.from(context).inflate(templateLayout, FrameLayout(context), false)
+    val content = template.findViewById<View>(LibAdsR.id.content_container) ?: return
+    updateLayoutParams { height = content.layoutParams.height }
+}
 
 /** What a detached [container] reports belongs to an ad that has left the screen, so it is dropped. */
 private fun showNativeAdIn(
