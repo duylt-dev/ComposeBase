@@ -52,7 +52,13 @@ fun NativeAd(
     }
 }
 
-/** Draws one ad. It never changes to another placement: [AdSlot] draws a new one instead. */
+/**
+ * Draws one ad. It never changes to another placement: [AdSlot] draws a new one instead.
+ *
+ * Ghi chú: Phần ratio nên được yêu cầu để cung cấp thông tin về khung ratio cố định sau
+ * (tránh lỗi height của Loading View và height của quảng cáo thật bị khác nhau quá lớn).
+ * Hiện tại đang bị mã hóa bởi Proguard.
+ */
 @Composable
 private fun NativeAdView(
     placement: NativeAdPlacement,
