@@ -8,7 +8,10 @@ import androidx.annotation.LayoutRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.doOnAttach
@@ -39,6 +42,8 @@ fun preloadNativeAd(placement: NativeAdPlacement) {
  * when this leaves the composition.
  *
  * @param onCloseOrFail called when there is nothing to show: remove this from the screen.
+ * @param canShow while false only the loading view is drawn: a pager prepares pages that nobody sees yet, and an
+ * ad shown there would count as an impression.
  */
 @Composable
 fun NativeAd(
@@ -46,14 +51,22 @@ fun NativeAd(
     onClick: () -> Unit,
     onCloseOrFail: () -> Unit,
     modifier: Modifier = Modifier,
+    canShow: Boolean = true,
 ) {
     AdSlot(placement = placement, onCloseOrFail = onCloseOrFail, modifier = modifier) { ad, onAdShow, onAdCloseOrFail ->
-        NativeAdView(placement = ad, onShow = onAdShow, onClick = onClick, onCloseOrFail = onAdCloseOrFail)
+        NativeAdView(
+            placement = ad,
+            canShow = canShow,
+            onShow = onAdShow,
+            onClick = onClick,
+            onCloseOrFail = onAdCloseOrFail,
+        )
     }
 }
 
 /**
- * Draws one ad. It never changes to another placement: [AdSlot] draws a new one instead.
+ * Draws one ad. It never changes to another placement: [AdSlot] draws a new one instead. An ad that was never
+ * requested is not destroyed either, so a preloaded one survives a swipe that turns back halfway.
  *
  * Ghi chú: Phần ratio nên được yêu cầu để cung cấp thông tin về khung ratio cố định sau
  * (tránh lỗi height của Loading View và height của quảng cáo thật bị khác nhau quá lớn).
@@ -62,10 +75,13 @@ fun NativeAd(
 @Composable
 private fun NativeAdView(
     placement: NativeAdPlacement,
+    canShow: Boolean,
     onShow: () -> Unit,
     onClick: () -> Unit,
     onCloseOrFail: () -> Unit,
 ) {
+    var adContainer by remember { mutableStateOf<ViewGroup?>(null) }
+    var isRequested by remember { mutableStateOf(false) }
     val currentOnShow by rememberUpdatedState(onShow)
     val currentOnClick by rememberUpdatedState(onClick)
     val currentOnCloseOrFail by rememberUpdatedState(onCloseOrFail)
@@ -74,20 +90,28 @@ private fun NativeAdView(
             val root = LayoutInflater.from(context).inflate(R.layout.native_ad, FrameLayout(context), false)
             val container = root.nativeAdContainer()
             container.reserveTemplateHeight(getNativeTemplateByConfigName(placement.configName)?.b)
-            container.doOnAttach {
-                showNativeAdIn(
-                    container = container,
-                    placement = placement,
-                    onShow = { currentOnShow() },
-                    onClick = { currentOnClick() },
-                    onCloseOrFail = { currentOnCloseOrFail() },
-                )
-            }
+            adContainer = container
             root
         },
         modifier = Modifier.fillMaxWidth(),
-        onRelease = { destroyNativeAd(listSpaceName = placement.spaceNames, viewGroupAds = it.nativeAdContainer()) },
+        onRelease = {
+            if (isRequested) {
+                destroyNativeAd(listSpaceName = placement.spaceNames, viewGroupAds = it.nativeAdContainer())
+            }
+        },
     )
+    LaunchOnceWhen(canShow && adContainer != null) {
+        isRequested = true
+        adContainer?.doOnAttach {
+            showNativeAdIn(
+                container = it as ViewGroup,
+                placement = placement,
+                onShow = { currentOnShow() },
+                onClick = { currentOnClick() },
+                onCloseOrFail = { currentOnCloseOrFail() },
+            )
+        }
+    }
 }
 
 private fun View.nativeAdContainer(): ViewGroup = findViewById(R.id.native_ad_container)

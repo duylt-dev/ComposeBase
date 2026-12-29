@@ -14,6 +14,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import pion.tech.composebase.core.ads.runOnDestroy
 import pion.tech.composebase.domain.model.SplashAdFormat
 import pion.tech.composebase.feature.splash.SplashViewModel.Companion.AD_CALLBACK_TIMEOUT
 import pion.tech.composebase.feature.splash.SplashViewModel.Companion.MIN_DURATION

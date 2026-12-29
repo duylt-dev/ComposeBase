@@ -27,7 +27,7 @@ internal fun AdSlot(
 ) {
     var shownPlacement by remember { mutableStateOf<NativeAdPlacement?>(null) }
     var lostPlacement by remember { mutableStateOf<NativeAdPlacement?>(null) }
-    Box(modifier) {
+    Box(modifier, propagateMinConstraints = true) {
         setOfNotNull(placement, shownPlacement).forEach { drawn ->
             key(drawn) {
                 ad(
