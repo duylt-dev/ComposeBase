@@ -25,7 +25,7 @@ IAP, dev chọn: **là trang cuối của Onboarding như Satellite2**, vuốt �
 
 ```
 Language ✓ ─┬─ Confirm bật ─→ dialog Confirm + native language_confirm ─→ Xác nhận
-            ├─ Change bật ──→ dialog Change, chờ maxTimeShowChangeLanguageScreen (5 giây)
+            ├─ Change bật ──→ dialog Change, chờ maxTimeShowChangeLanguageScreen (5 giây, tối đa 15)
             └─ cả hai tắt ──→ đi thẳng
    → lưu ngôn ngữ → Onboarding:
 

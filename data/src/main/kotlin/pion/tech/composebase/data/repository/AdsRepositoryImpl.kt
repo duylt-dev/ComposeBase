@@ -94,6 +94,8 @@ private val CONSENT_POLL_INTERVAL = 200.milliseconds
 /** On top of the 5 seconds of the library. Offline, this is what the first start waits for nothing. */
 private val CONSENT_UNKNOWN_TIMEOUT = 5.seconds
 
+private val MAX_CHANGE_DIALOG_DURATION = 15.seconds
+
 /**
  * The library waits 5 seconds for the consent form and then reports ready, even with the form still open or
  * not loaded yet. It keeps the form's result to itself, so [status] has to be polled.
@@ -111,9 +113,12 @@ internal suspend fun awaitConsent(status: () -> Int, canRequestAds: () -> Boolea
     return canRequestAds()
 }
 
-/** Milliseconds, as typed in the Firebase console. Remote Config returns an empty text for a missing key. */
+/**
+ * Milliseconds, as typed in the Firebase console. Remote Config returns an empty text for a missing key.
+ * Nobody can close that dialog, so a number with too many zeros is cut to [MAX_CHANGE_DIALOG_DURATION].
+ */
 internal fun String.toChangeDialogDuration(): Duration =
-    toLongOrNull()?.milliseconds ?: LanguageDialogFlags().changeDuration
+    toLongOrNull()?.milliseconds?.coerceAtMost(MAX_CHANGE_DIALOG_DURATION) ?: LanguageDialogFlags().changeDuration
 
 /** Null when the config is missing, turned off, or of a type the splash cannot show. */
 internal fun AdUnitDisplayConfig?.toSplashAdFormat(): SplashAdFormat? = when {

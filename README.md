@@ -198,7 +198,7 @@ Bấm ✓ ở Language trong luồng mở app có thể mở một dialog, để
 |---|---|
 | `isEnableConfirmLanguageDialog` | Hỏi lại ngôn ngữ, có native `language_confirm`. Bật cả hai thì dialog này thắng |
 | `isEnableChangeLanguageDialog` | Báo đang áp dụng ngôn ngữ, tự đóng khi hết giờ |
-| `maxTimeShowChangeLanguageScreen` | Thời gian của dialog trên, tính bằng mili giây. Thiếu thì 5000 |
+| `maxTimeShowChangeLanguageScreen` | Thời gian của dialog trên, tính bằng mili giây. Thiếu thì 5000, tối đa 15000 vì người dùng không đóng được dialog này |
 
 Onboarding có thêm hai trang quảng cáo, và trang cuối là Premium:
 

@@ -16,4 +16,11 @@ class ChangeDialogDurationTest {
         assertEquals(3.seconds, "3000".toChangeDialogDuration())
         assertEquals(Duration.ZERO, "0".toChangeDialogDuration())
     }
+
+    @Test
+    fun `a number with too many zeros never locks the user in`() {
+        listOf("50000", "5000000", "${Long.MAX_VALUE}").forEach {
+            assertEquals(15.seconds, it.toChangeDialogDuration())
+        }
+    }
 }
