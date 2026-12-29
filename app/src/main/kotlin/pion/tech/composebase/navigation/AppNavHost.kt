@@ -51,19 +51,14 @@ private fun NavGraphBuilder.openingFlow(navController: NavHostController) {
         }
     }
     composable<OnboardingDestination> { entry ->
-        OnboardingRoute(onFinish = { navController.replaceFrom(entry, IapDestination()) })
-    }
-    composable<IapDestination> { entry ->
-        val isFromSettings = entry.toRoute<IapDestination>().isFromSettings
-        IapRoute(
-            onClose = {
-                if (isFromSettings) {
-                    navController.navigateBackFrom(entry)
-                } else {
-                    navController.replaceFrom(entry, PostsDestination)
-                }
+        OnboardingRoute(
+            premiumPage = { isVisible ->
+                IapRoute(
+                    onClose = { navController.replaceFrom(entry, PostsDestination) },
+                    isInOpeningFlow = true,
+                    isVisible = isVisible,
+                )
             },
-            isInOpeningFlow = !isFromSettings,
         )
     }
 }
@@ -84,8 +79,9 @@ private fun NavGraphBuilder.mainScreens(navController: NavHostController) {
     composable<SettingsDestination> { entry ->
         SettingsRoute(
             onNavigateBack = { navController.navigateBackFrom(entry) },
-            onNavigateToPremium = { navController.navigateFrom(entry, IapDestination(isFromSettings = true)) },
+            onNavigateToPremium = { navController.navigateFrom(entry, IapDestination) },
             onNavigateToLanguage = { navController.navigateFrom(entry, LanguageDestination(isFromSettings = true)) },
         )
     }
+    composable<IapDestination> { entry -> IapRoute(onClose = { navController.navigateBackFrom(entry) }) }
 }

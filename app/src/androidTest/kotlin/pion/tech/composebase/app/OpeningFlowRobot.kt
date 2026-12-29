@@ -6,7 +6,6 @@ import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import pion.tech.composebase.R
@@ -30,7 +29,7 @@ internal fun MainActivityRule.passOpeningFlow() {
     pickEnglish()
     passOnboarding()
     awaitText(ENGLISH_PAYWALL)
-    onNodeWithContentDescription(text(R.string.common_close)).performClick()
+    clickDisplayed(text(R.string.iap_continue_free))
     awaitText(text(R.string.posts_title))
 }
 
@@ -41,14 +40,25 @@ internal fun MainActivityRule.pickEnglish() {
     awaitText(ENGLISH_WELCOME)
 }
 
-/** Pauses between taps: the Next button ignores a second tap inside its click interval. */
 internal fun MainActivityRule.passOnboarding() {
+    openLastContentPage()
+    clickDisplayed(text(R.string.onboarding_start))
+}
+
+/** Pauses between taps: the Next button ignores a second tap inside its click interval. */
+internal fun MainActivityRule.openLastContentPage() {
     listOf(R.string.onboarding_offline_title, R.string.onboarding_personal_title).forEach { nextTitle ->
-        onNodeWithText(text(R.string.common_next)).performClick()
+        clickDisplayed(text(R.string.common_next))
         awaitText(text(nextTitle))
         SystemClock.sleep(SINGLE_CLICK_INTERVAL.inWholeMilliseconds)
     }
-    onNodeWithText(text(R.string.onboarding_start)).performClick()
+}
+
+/** The pager may hold the same button on the next page, which is not on the screen yet. */
+private fun MainActivityRule.clickDisplayed(text: String) {
+    val nodes = onAllNodesWithText(text)
+    val index = nodes.fetchSemanticsNodes().indices.first { nodes[it].isDisplayed() }
+    nodes[index].performClick()
 }
 
 private const val TIMEOUT_MILLIS = 15_000L

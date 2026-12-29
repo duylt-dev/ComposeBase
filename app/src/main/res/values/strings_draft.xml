@@ -5,4 +5,5 @@
     <string name="language_confirm_title" translatable="false">Is this your language?</string>
     <string name="language_confirm_button" translatable="false">Confirm</string>
     <string name="language_applying" translatable="false">Setting up your language</string>
+    <string name="onboarding_swipe" translatable="false">Swipe to continue</string>
 </resources>

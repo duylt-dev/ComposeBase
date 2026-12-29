@@ -12,9 +12,8 @@ data class LanguageDestination(val isFromSettings: Boolean = false)
 @Serializable
 data object OnboardingDestination
 
-/** Opened from Settings it returns there; in the opening flow it continues to Home. */
-@Serializable
-data class IapDestination(val isFromSettings: Boolean = false)
+/** Opened from Settings. In the opening flow the paywall is the last page of onboarding. */
+@Serializable data object IapDestination
 
 /** Home of the base. Replace it with the first real screen of the app. */
 @Serializable

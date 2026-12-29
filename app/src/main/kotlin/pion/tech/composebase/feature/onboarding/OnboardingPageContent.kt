@@ -77,4 +77,8 @@ private val OnboardingPage.content: PageContent
             title = R.string.onboarding_personal_title,
             body = R.string.onboarding_personal_body,
         )
+        OnboardingPage.FULL_SCREEN_AD_1,
+        OnboardingPage.FULL_SCREEN_AD_2,
+        OnboardingPage.PREMIUM,
+        -> error("$this has no text or picture")
     }

@@ -118,12 +118,12 @@ private fun View.nativeAdContainer(): ViewGroup = findViewById(R.id.native_ad_co
 
 /**
  * Gives this container the height that the library sets a moment later, so the loading view does not jump.
- * Without a [templateLayout], or with one that has no height of its own, the container keeps its height.
+ * A full-screen template fills the parent. Without a [templateLayout] the container keeps its height.
  */
 internal fun ViewGroup.reserveTemplateHeight(@LayoutRes templateLayout: Int?) {
     if (templateLayout == null) return
     val template = LayoutInflater.from(context).inflate(templateLayout, FrameLayout(context), false)
-    val content = template.findViewById<View>(LibAdsR.id.content_container) ?: return
+    val content = template.findViewById(LibAdsR.id.content_container) ?: template
     updateLayoutParams { height = content.layoutParams.height }
 }
 

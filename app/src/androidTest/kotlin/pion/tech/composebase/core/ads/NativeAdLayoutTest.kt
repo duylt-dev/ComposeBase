@@ -62,17 +62,27 @@ class NativeAdLayoutTest {
     }
 
     @Test
-    fun templateWithoutAHeightLeavesTheContainerAsItIs() {
-        listOf(null, LibAdsR.layout.layout_nativefull_closebot_ctatop).forEach { templateLayout ->
-            container.reserveTemplateHeight(templateLayout)
+    fun withoutATemplateTheContainerStaysAsItIs() {
+        container.reserveTemplateHeight(null)
 
-            assertEquals(ViewGroup.LayoutParams.WRAP_CONTENT, container.layoutParams.height)
-        }
+        assertEquals(ViewGroup.LayoutParams.WRAP_CONTENT, container.layoutParams.height)
+    }
+
+    @Test
+    fun fullScreenAdFillsThePage() {
+        container.reserveTemplateHeight(LibAdsR.layout.layout_nativefull_media_icon_cta)
+        root.measure(
+            MeasureSpec.makeMeasureSpec(AD_WIDTH_PX, MeasureSpec.EXACTLY),
+            MeasureSpec.makeMeasureSpec(PAGE_HEIGHT_PX, MeasureSpec.EXACTLY),
+        )
+
+        assertEquals(PAGE_HEIGHT_PX, container.measuredHeight)
     }
 
     private companion object {
         const val AD_WIDTH_PX = 1080
         const val AD_HEIGHT_PX = 385
         const val EXPANDED_AD_HEIGHT_PX = 2000
+        const val PAGE_HEIGHT_PX = 1900
     }
 }

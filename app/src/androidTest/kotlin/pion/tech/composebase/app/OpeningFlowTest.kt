@@ -58,6 +58,16 @@ class OpeningFlowTest {
         compose.onNodeWithText(compose.text(R.string.settings_theme)).assertIsDisplayed()
     }
 
+    @Test
+    fun backOnTheLastContentPage_returnsToThePreviousPage() {
+        compose.pickEnglish()
+        compose.openLastContentPage()
+
+        Espresso.pressBack()
+
+        compose.awaitText(compose.text(R.string.onboarding_offline_title))
+    }
+
     private fun openLanguageFromSettings(settings: Int) {
         compose.onNodeWithContentDescription(compose.text(settings)).performClick()
         compose.onNodeWithText(compose.text(R.string.settings_language)).performClick()

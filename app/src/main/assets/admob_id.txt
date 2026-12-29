@@ -131,11 +131,13 @@
     {
       "spaceName": "preload_interstitial_id1",
       "adsType": "interstitial",
+      "buffer": 1,
       "id": "ca-app-pub-3940256099942544/1033173712"
     },
     {
       "spaceName": "preload_interstitial_id2",
       "adsType": "interstitial",
+      "buffer": 1,
       "id": "ca-app-pub-3940256099942544/1033173712"
     }
   ]
