@@ -26,6 +26,7 @@ room = "2.8.5"
 coil = "3.6.3"
 coroutines = "1.11.0"
 dolphinAds = "1.0.4-alpha38"
+firebaseBom = "33.7.0"
 googleServices = "4.6.0"
 ump = "4.0.0"
 hilt = "2.61"
@@ -70,6 +71,8 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" 
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 
 dolphin-ads = { module = "com.github.piontech96:Dolphin-Ads", version.ref = "dolphinAds" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-config = { module = "com.google.firebase:firebase-config" }
 ump = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
 
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }

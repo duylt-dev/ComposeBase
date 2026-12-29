@@ -1,5 +1,6 @@
 package pion.tech.composebase.domain.repository
 
+import pion.tech.composebase.domain.model.LanguageDialogFlags
 import pion.tech.composebase.domain.model.SplashAdFormat
 
 /** Everything the app knows about ads, except showing them: that needs an Activity. */
@@ -25,6 +26,13 @@ interface AdsRepository {
      * @return false when the user did not allow ads, or the library failed to initialize.
      */
     suspend fun awaitAdsAllowed(): Boolean
+
+    /**
+     * Suspends until the library has loaded Remote Config, which may never happen. Does not wait for consent.
+     *
+     * @return the default flags when the library failed to initialize.
+     */
+    suspend fun awaitLanguageDialogFlags(): LanguageDialogFlags
 
     /** False when the config is missing or turned off. Ask only after [awaitAdsAllowed] returned true. */
     fun isAdOn(configName: String): Boolean

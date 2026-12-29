@@ -48,6 +48,8 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
 
     implementation(libs.dolphin.ads)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.config)
     implementation(libs.ump)
 
     implementation(libs.hilt.android)

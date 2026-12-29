@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.View
 import com.google.android.ump.ConsentInformation.ConsentStatus
 import com.google.android.ump.UserMessagingPlatform
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.pion.libads.adhelper.getDisplayConfig
 import com.pion.libads.adhelper.initAds
 import com.pion.libads.adhelper.isAdsReadyFlow
@@ -15,9 +16,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import pion.tech.composebase.data.ads.AdsConfig
 import pion.tech.composebase.domain.model.AdPlacements
+import pion.tech.composebase.domain.model.LanguageDialogFlags
 import pion.tech.composebase.domain.model.SplashAdFormat
 import pion.tech.composebase.domain.repository.AdsRepository
 import javax.inject.Inject
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -58,6 +61,17 @@ internal class AdsRepositoryImpl @Inject constructor(
         return awaitConsent(consent::getConsentStatus, consent::canRequestAds)
     }
 
+    /** Reads what the library has fetched. A default set here could replace the ones of the library. */
+    override suspend fun awaitLanguageDialogFlags(): LanguageDialogFlags {
+        if (!awaitLibraryReady()) return LanguageDialogFlags()
+        val remoteConfig = FirebaseRemoteConfig.getInstance()
+        return LanguageDialogFlags(
+            isConfirmOn = remoteConfig.getBoolean("isEnableConfirmLanguageDialog"),
+            isChangeOn = remoteConfig.getBoolean("isEnableChangeLanguageDialog"),
+            changeDuration = remoteConfig.getString("maxTimeShowChangeLanguageScreen").toChangeDialogDuration(),
+        )
+    }
+
     override fun isAdOn(configName: String): Boolean = getDisplayConfig(configName)?.isOn == true
 
     /**
@@ -96,6 +110,10 @@ internal suspend fun awaitConsent(status: () -> Int, canRequestAds: () -> Boolea
     while (status() == ConsentStatus.REQUIRED) delay(CONSENT_POLL_INTERVAL)
     return canRequestAds()
 }
+
+/** Milliseconds, as typed in the Firebase console. Remote Config returns an empty text for a missing key. */
+internal fun String.toChangeDialogDuration(): Duration =
+    toLongOrNull()?.milliseconds ?: LanguageDialogFlags().changeDuration
 
 /** Null when the config is missing, turned off, or of a type the splash cannot show. */
 internal fun AdUnitDisplayConfig?.toSplashAdFormat(): SplashAdFormat? = when {
