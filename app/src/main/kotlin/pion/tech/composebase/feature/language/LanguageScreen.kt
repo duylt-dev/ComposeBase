@@ -72,6 +72,7 @@ internal fun LanguageScreen(
             }
         }
     }
+    LanguageDialogs(state, onIntent)
 }
 
 /** Takes no space without an ad. */

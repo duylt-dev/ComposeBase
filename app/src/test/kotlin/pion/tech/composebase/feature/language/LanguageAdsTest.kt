@@ -13,6 +13,8 @@ import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_TOP_FIRST
 import pion.tech.composebase.domain.model.AdPlacements.LANGUAGE_TOP_REPLACEMENT
 import pion.tech.composebase.domain.model.NativeAdPlacement
 import pion.tech.composebase.domain.usecase.AwaitLanguageAdsUseCase
+import pion.tech.composebase.domain.usecase.AwaitLanguageDialogUseCase
+import pion.tech.composebase.domain.usecase.AwaitOnboardingAdsUseCase
 import pion.tech.composebase.domain.usecase.GetLanguagesUseCase
 import pion.tech.composebase.domain.usecase.GetSelectedLanguageUseCase
 import pion.tech.composebase.domain.usecase.ObserveIsPremiumUseCase
@@ -112,10 +114,15 @@ class LanguageAdsTest {
 internal fun createLanguageViewModel(
     languages: FakeLanguageRepository,
     ads: FakeAdsRepository = FakeAdsRepository(),
-) =
-    LanguageViewModel(
+    isPremium: Boolean = false,
+): LanguageViewModel {
+    val observeIsPremium = ObserveIsPremiumUseCase(FakePremiumStatusRepository(isPremium))
+    return LanguageViewModel(
         GetLanguagesUseCase(languages),
         GetSelectedLanguageUseCase(languages),
         SetLanguageUseCase(languages),
-        AwaitLanguageAdsUseCase(ads, ObserveIsPremiumUseCase(FakePremiumStatusRepository())),
+        AwaitLanguageAdsUseCase(ads, observeIsPremium),
+        AwaitLanguageDialogUseCase(ads, observeIsPremium),
+        AwaitOnboardingAdsUseCase(ads, observeIsPremium),
     )
+}

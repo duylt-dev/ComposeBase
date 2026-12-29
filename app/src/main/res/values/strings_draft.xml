@@ -2,4 +2,7 @@
 <!-- Texts still being tried out, in one language. Each needs translatable="false".
      bundleRelease fails while any is left: move it to strings.xml and translate it first. -->
 <resources>
+    <string name="language_confirm_title" translatable="false">Is this your language?</string>
+    <string name="language_confirm_button" translatable="false">Confirm</string>
+    <string name="language_applying" translatable="false">Setting up your language</string>
 </resources>

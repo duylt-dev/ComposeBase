@@ -1,6 +1,7 @@
 package pion.tech.composebase.feature.language
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -17,6 +18,10 @@ fun LanguageRoute(
     viewModel: LanguageViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(viewModel) {
+        if (onNavigateBack == null) viewModel.onIntent(LanguageIntent.OpeningFlowStarted)
+    }
 
     CollectEffects(viewModel.effects) { effect ->
         when (effect) {
