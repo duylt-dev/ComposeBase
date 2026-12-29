@@ -29,6 +29,9 @@ internal class AdsRepositoryImpl @Inject constructor(
 
     private var isInitialized = false
 
+    /** The library works its answer out again on every call, and a screen that waits for it shows its ads late. */
+    private var isLibraryReady = false
+
     /** NO_ID: the library can only find the current screen of a NavHostFragment, and Compose has none. */
     override fun initializeAds() {
         isInitialized = runCatching {
@@ -63,7 +66,7 @@ internal class AdsRepositoryImpl @Inject constructor(
      * @return false at once when the library failed to initialize.
      */
     private suspend fun awaitLibraryReady(): Boolean {
-        if (isInitialized) isAdsReadyFlow().first { it }
+        if (isInitialized && !isLibraryReady) isLibraryReady = isAdsReadyFlow().first { it }
         return isInitialized
     }
 
