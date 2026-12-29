@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import pion.tech.composebase.R
 import pion.tech.composebase.core.ads.NativeAd
@@ -28,7 +29,7 @@ import pion.tech.composebase.domain.model.LanguageDialog
 
 @Composable
 internal fun LanguageDialogs(state: LanguageState, onIntent: (LanguageIntent) -> Unit) {
-    when (state.openDialog) {
+    when (state.visibleDialog) {
         LanguageDialog.Confirm -> ConfirmLanguageDialog(state, onIntent)
         is LanguageDialog.Change -> ChangeLanguageDialog()
         null -> Unit
@@ -48,7 +49,12 @@ private fun ConfirmLanguageDialog(state: LanguageState, onIntent: (LanguageInten
         modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(stringResource(R.string.language_confirm_title), style = MaterialTheme.typography.titleLarge)
+        Text(
+            text = stringResource(R.string.language_confirm_title),
+            modifier = Modifier.padding(horizontal = Spacing.medium),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.titleLarge,
+        )
         Text(state.selectedLanguage?.flag.orEmpty(), style = MaterialTheme.typography.displayMedium)
         Text(state.selectedLanguage?.nativeName.orEmpty(), style = MaterialTheme.typography.titleMedium)
     }

@@ -159,6 +159,6 @@ Máy ảo Pixel 4a, Android 15, 2026-12-28. Bản tạm tắt `isDebug` để kh
 
 **Còn lộ:** quảng cáo thay thế là video thì ô video trắng khoảng 1 đến 1,5 giây trên máy ảo, vì thư viện không báo lúc video vẽ xong. Không giữ quảng cáo cũ đè lên lâu hơn, để tránh hai quảng cáo chồng nhau. Muốn hết hẳn thì tắt loại video cho mã 1.2 và 2.2 trên AdMob.
 
-**Lỗi còn mở, chờ dev chọn:** ở màn ngang, 1.1 mở rộng che kín cả màn hình, mất cả dấu ✓ và nút thu gọn; chỉ còn cách xoay dọc hoặc bấm Back. Satellite2 khoá màn dọc nên không gặp.
+**Đã đóng ngày 2026-12-29 trên điện thoại:** ở màn ngang, 1.1 mở rộng che kín cả màn hình, mất cả dấu ✓ và nút thu gọn. App đã khoá màn dọc như Satellite2, xem `2026-12-29-onboarding-ads-design.md`. Android 16 bỏ qua khoá này trên tablet và máy gập, nên ở đó lỗi vẫn còn.
 
 **Chưa chạy:** máy thật, mã quảng cáo thật, và bản release.

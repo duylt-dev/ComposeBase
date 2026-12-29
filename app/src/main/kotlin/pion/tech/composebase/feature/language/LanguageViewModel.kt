@@ -59,7 +59,7 @@ class LanguageViewModel @Inject constructor(
         launchSafely {
             val dialog = awaitLanguageDialog()
             setState { copy(dialog = dialog) }
-            if (dialog == null) preloadOnboardingAds(isDialogOpen = false)
+            if (dialog == null) preloadOnboardingAds(includesFullScreenAds = false)
         }
         launchSafely { sendEffect(LanguageEffect.PreloadAd(state.mapNotNull { it.confirmAd }.first())) }
     }
@@ -68,7 +68,7 @@ class LanguageViewModel @Inject constructor(
         if (!currentState.canContinue || currentState.isDialogOpen) return
         val dialog = currentState.dialog ?: return save()
         setState { copy(isDialogOpen = true) }
-        launchSafely { preloadOnboardingAds(isDialogOpen = true) }
+        launchSafely { preloadOnboardingAds(includesFullScreenAds = true) }
         if (dialog is LanguageDialog.Change) {
             launchSafely {
                 delay(dialog.duration)
@@ -78,9 +78,9 @@ class LanguageViewModel @Inject constructor(
     }
 
     /** Only an open dialog gives the full-screen ads time to load. Otherwise onboarding requests them itself. */
-    private suspend fun preloadOnboardingAds(isDialogOpen: Boolean) {
+    private suspend fun preloadOnboardingAds(includesFullScreenAds: Boolean) {
         val ads = awaitOnboardingAds()
-        val fullScreenAds = if (isDialogOpen) listOf(ads.fullScreen1, ads.fullScreen2) else emptyList()
+        val fullScreenAds = if (includesFullScreenAds) listOf(ads.fullScreen1, ads.fullScreen2) else emptyList()
         (listOf(ads.page1) + fullScreenAds).filterNotNull().forEach { sendEffect(LanguageEffect.PreloadAd(it.first)) }
     }
 

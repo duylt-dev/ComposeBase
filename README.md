@@ -111,8 +111,8 @@ app/src/main/kotlin/pion/tech/composebase/
 └── feature/
     ├── splash/         màn hình chờ, tối thiểu 2 giây
     ├── language/       chọn ngôn ngữ, dùng cho cả lần mở app và Settings
-    ├── onboarding/     ba trang giới thiệu
-    ├── iap/            màn hình Premium (chỉ có UI)
+    ├── onboarding/     ba trang giới thiệu, xen hai trang quảng cáo, trang cuối là Premium
+    ├── iap/            màn hình Premium (chỉ có UI), mở từ Onboarding và Settings
     ├── posts/          danh sách: gọi API, cache, kéo để làm mới, xử lý lỗi
     ├── postdetail/     chi tiết: nhận tham số khi điều hướng
     └── settings/       Premium, ngôn ngữ, giao diện, thông tin, phiên bản
@@ -167,7 +167,7 @@ Màn hình Premium mới có giao diện. Giá là dữ liệu mẫu trong `Mock
 
 Khi gắn Google Play Billing: viết một class mới cài đặt `PremiumRepository` trong `:data`, chuyển dòng `@Binds` từ `MockModule.kt` sang `DataModule.kt`, rồi thêm use case mua và khôi phục cho `IapViewModel`. `bundleRelease` báo lỗi khi vẫn còn giá mẫu.
 
-Cần biết user có Premium không thì inject `ObserveIsPremiumUseCase`, không gọi thẳng thư viện quảng cáo. User Premium không có quảng cáo ở Splash. Thư viện quảng cáo giữ cờ này: mua xong thì app gọi `setAdPremium(true)`, và app phải có `iap_id.json` trong `assets`. Thiếu file đó, thư viện xoá cờ ở mỗi lần mở app.
+Cần biết user có Premium không thì inject `ObserveIsPremiumUseCase`, không gọi thẳng thư viện quảng cáo. User Premium không có quảng cáo nào. Thư viện quảng cáo giữ cờ này: mua xong thì app gọi `setAdPremium(true)`, và app phải có `iap_id.json` trong `assets`. Thiếu file đó, thư viện xoá cờ ở mỗi lần mở app.
 
 ## Quảng cáo
 
@@ -191,6 +191,27 @@ Màn Language có hai ô native. Chọn ngôn ngữ hoặc bấm vào quảng c�
 | Trên danh sách | `language2.1` | `language2.2` |
 
 Quảng cáo đầu tắt thì cả ô tắt, kể cả khi quảng cáo thay thế đang bật; luật này nằm ở `AwaitLanguageAdsUseCase`. Splash tải trước cặp `language1.x`. Quảng cáo thay thế hiện đè đúng chỗ quảng cáo đầu, nên trong config hai cái phải giống nhau về mẫu, màu và nút. Khi đổi `layoutTemplate`, chỉ để một ô dùng mẫu `_collapsible` (hai ô cùng mở rộng thì che hết danh sách), và ô trên cần mẫu có khung media, nếu không quảng cáo video bị chặn. Màn khác cần native thì dùng lại `NativeAd` và `preloadNativeAd` trong `core/ads`.
+
+Bấm ✓ ở Language trong luồng mở app có thể mở một dialog, để quảng cáo của Onboarding kịp tải. Ba cờ này là key riêng trên Remote Config, không nằm trong `config_show_ads`; thiếu thì coi như tắt:
+
+| Key | Ý nghĩa |
+|---|---|
+| `isEnableConfirmLanguageDialog` | Hỏi lại ngôn ngữ, có native `language_confirm`. Bật cả hai thì dialog này thắng |
+| `isEnableChangeLanguageDialog` | Báo đang áp dụng ngôn ngữ, tự đóng khi hết giờ |
+| `maxTimeShowChangeLanguageScreen` | Thời gian của dialog trên, tính bằng mili giây. Thiếu thì 5000 |
+
+Onboarding có thêm hai trang quảng cáo, và trang cuối là Premium:
+
+| Trang | Quảng cáo | Bấm vào thì đổi sang | Tải trước ở |
+|---|---|---|---|
+| 1 | `onboard1.1` | `onboard1.2` | Language |
+| 2 | `onboard2` | | Không tải trước |
+| Cả trang | `onboardfull1.1` | `onboardfull1.2` | Dialog của Language; không có dialog thì đầu Onboarding |
+| 3 | `onboard3` | | Đầu Onboarding |
+| Cả trang | `onboardfull2.1` | `onboardfull2.2` | Như trang trên |
+| Premium, bấm X | Interstitial `onboardiap-x`, rồi native `afterinterstitial` | | Đầu Onboarding |
+
+Trang quảng cáo chỉ có khi config `onboardfull` của nó bật, và biến mất khi quảng cáo lỗi. Hai trang này đang tắt trong base. Interstitial lấy từ hai mã `preload_interstitial_id1` và `preload_interstitial_id2`; mỗi mã phải có `buffer` trong `admob_id`, thiếu thì thư viện không tải. Bấm X khi chưa có interstitial thì thư viện hiện "LOADING ADS" tối đa 7 giây rồi về Home. Muốn thêm hay bớt quảng cáo của Onboarding thì sửa `AdPlacements` và `AwaitOnboardingAdsUseCase`.
 
 Mã native test của AdMob có thể trả `No fill` trên máy ảo. Khi đó thử với mã demo `/21775744923/example/native` của Google.
 

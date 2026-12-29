@@ -28,7 +28,7 @@ data class LanguageState(
     val selectedLanguage: AppLanguage?
         get() = languages.find { it.tag == selectedTag }
 
-    val openDialog: LanguageDialog?
+    val visibleDialog: LanguageDialog?
         get() = dialog.takeIf { isDialogOpen }
 
     val topAd: NativeAdPlacement?

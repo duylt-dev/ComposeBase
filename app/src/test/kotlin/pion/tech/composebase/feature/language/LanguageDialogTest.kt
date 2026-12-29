@@ -47,7 +47,7 @@ class LanguageDialogTest {
             assertEquals(LanguageEffect.PreloadAd(LANGUAGE_CONFIRM), awaitItem())
 
             viewModel.onIntent(LanguageIntent.ContinueClicked)
-            assertEquals(LanguageDialog.Confirm, viewModel.state.value.openDialog)
+            assertEquals(LanguageDialog.Confirm, viewModel.state.value.visibleDialog)
             assertEquals(allOnboardingPreloads, List(3) { awaitItem() })
             assertEquals(0, languages.saveCount)
 
@@ -63,7 +63,7 @@ class LanguageDialogTest {
         viewModel.onIntent(LanguageIntent.ContinueClicked)
         viewModel.onIntent(LanguageIntent.DialogDismissed)
 
-        assertNull(viewModel.state.value.openDialog)
+        assertNull(viewModel.state.value.visibleDialog)
         assertEquals(0, languages.saveCount)
         assertTrue(viewModel.state.value.canContinue)
     }
@@ -86,7 +86,7 @@ class LanguageDialogTest {
         viewModel.onIntent(LanguageIntent.ContinueClicked)
         viewModel.onIntent(LanguageIntent.DialogConfirmed)
 
-        assertNull(viewModel.state.value.openDialog)
+        assertNull(viewModel.state.value.visibleDialog)
         assertTrue(viewModel.state.value.canContinue)
     }
 

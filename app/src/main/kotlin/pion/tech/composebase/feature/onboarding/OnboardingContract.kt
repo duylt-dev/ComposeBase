@@ -38,6 +38,7 @@ data class OnboardingState(
     val canGoBack: Boolean
         get() = currentPage != OnboardingPage.WELCOME && currentPage != OnboardingPage.PREMIUM
 
+    /** The ad to draw on [page] now. Null when it has none, or lost it. */
     fun adOn(page: OnboardingPage): NativeAdPlacement? =
         ads.of(page).currentAd(isReplaced = page in pagesWithReplacedAd, closedOrFailedAds)
 }

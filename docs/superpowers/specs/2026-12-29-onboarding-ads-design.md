@@ -182,6 +182,36 @@ Unit test:
 
 Sau đó `./gradlew gate`, UI test, và chạy trên máy: từng dialog; cả hai trang Full; interstitial ở X; đếm yêu cầu tải trong logcat để chắc trang chưa mở không được tính là hiện; quảng cáo tải trong dialog có được dùng sau khi đổi ngôn ngữ; xoay máy ở dialog, ở interstitial và ở native sau interstitial; bấm Home lúc dialog Change đang đếm; chế độ máy bay; mở Language và IAP từ Settings.
 
+## Kết quả chạy thử
+
+Máy ảo Pixel 4a, Android 15, 2026-12-29. Cách chạy như bản Language: tạm tắt `isDebug` để không bị ép hỏi form, config nạp thẳng vào Remote Config của máy ảo, native dùng mã demo của Google. Đếm yêu cầu tải bằng logcat. UI test 33/33.
+
+| Ca | Kết quả |
+|---|---|
+| Dialog Confirm: X, chọn lại, ✓, Xác nhận | X ở lại Language; Xác nhận sang trang 1 đúng ngôn ngữ. Mở dialog lần hai chỉ tải lại `language_confirm` |
+| Dialog Change, bấm Home lúc đang đếm rồi mở lại | Không kẹt, sang trang 1 |
+| Quảng cáo tải trong dialog, sau khi đổi ngôn ngữ | `onboard1.1` và hai trang Full được dùng, không tải lại |
+| Đi hết sáu trang | Mỗi quảng cáo chỉ báo hiện khi trang đã mở. Bộ kiểm tra của Google không báo lỗi |
+| Vuốt nửa chừng rồi thả về | Không báo hiện, không tải thêm |
+| Bấm quảng cáo ở trang 1 và Full1, quay lại app | Thấy quảng cáo thay thế |
+| Mất mạng rồi quay lại Full1 | Tải lỗi, trang bị bỏ, thấy trang 3 |
+| IAP bấm X | Interstitial, native sau interstitial, rồi Home |
+| "Continue for free", Back, và X ở IAP mở từ Settings | Không có interstitial |
+| Đổi giao diện tối khi Confirm, interstitial, native sau interstitial đang mở | Dialog còn nguyên; hai quảng cáo kia mất hoặc đóng xong đều về Home |
+| Tắt `onboardiap-x`; tắt `afterinterstitial` | Không tải interstitial; interstitial đóng là về Home |
+| Chế độ máy bay từ đầu | Không có trang Full, đi hết luồng |
+| Màn 360×640dp, chữ to gấp đôi | Dialog và trang 1 thấy và bấm được mọi nút |
+| Language từ Settings, cờ Confirm bật | Không có dialog, về Settings |
+
+**Lỗi tìm ra khi chạy thử, đã sửa:** trang Full chỉ cao bằng nội dung nên không có ảnh; interstitial không bao giờ tải vì mã thiếu `buffer`; mẫu ban đầu của `language_confirm` mất nhãn "Ad"; Onboarding thiếu nền trong giao diện tối; tiêu đề dialog sát mép khi chữ to.
+
+**Còn lộ:**
+
+- Chưa có interstitial mà bấm X (thường là mất mạng) thì thư viện hiện "LOADING ADS" khoảng 7 giây rồi mới về Home. Đây là mặc định của thư viện, Satellite2 cũng vậy. Muốn ngắn hơn thì truyền `timeout` trong `showPreloadedInterstitial`.
+- Mẫu của `onboard1.1`, `onboard1.2`, `onboard3` (theo Satellite2) không có ô media, nên thư viện chặn quảng cáo video ở ba chỗ này và ô đó ẩn đi. Tắt loại video cho các mã này trên AdMob, hoặc đổi mẫu.
+
+**Chưa chạy:** trả lời form đồng ý khi đang ở Onboarding (chỉ có unit test), máy thật, mã quảng cáo thật, và bản release.
+
 ## Người viết tự quyết
 
 - Back và "Continue for free" không có interstitial. Satellite2 thì Back không làm gì.
